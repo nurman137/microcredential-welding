@@ -13,6 +13,16 @@ export const BADGES = {
   code: { ico: '📘', name: 'Melek Code', desc: 'Menjawab benar semua soal "Pakai code yang mana?"' },
   integritas: { ico: '🛡️', name: 'Integritas 100', desc: 'Menyelesaikan simulasi chat dengan pilihan profesional.' },
   trainee: { ico: '🏅', name: 'Inspector Trainee', desc: 'Skor kuis akhir Misi 1 ≥ 80.' },
+  hierarki: { ico: '🔤', name: 'Melek Bahasa Code', desc: 'Menyortir semua kalimat shall / should / may.' },
+  anatomi: { ico: '📖', name: 'Bedah Code', desc: 'Membuka semua bagian anatomi dokumen code.' },
+  navigator: { ico: '🧭', name: 'Code Navigator', desc: 'Skor Code Scavenger Hunt ≥ 80.' },
+  tq: { ico: '❓', name: 'Anti Asal Pilih', desc: 'Menjawab benar semua kasus konflik dokumen.' },
+  reader: { ico: '📘', name: 'Code Reader', desc: 'Skor kuis akhir Misi 2 ≥ 80.' },
+  ukur: { ico: '📏', name: 'Tangan Presisi', desc: 'Menyelesaikan semua simulasi pengukuran.' },
+  hakim: { ico: '⚖️', name: 'Hakim Las', desc: 'Semua keputusan benar di inspeksi 3D FW-07.' },
+  ar: { ico: '🃏', name: 'Accept/Reject Pro', desc: 'Benar ≥ 10 dari 12 di swipe Accept/Reject.' },
+  reporter: { ico: '🗂️', name: 'Laporan Rapi', desc: 'Laporan inspeksi lengkap & konsisten.' },
+  ready: { ico: '🎯', name: 'Acceptance Ready', desc: 'Skor kuis akhir Misi 3 ≥ 80.' },
 };
 
 let state = load();
@@ -34,12 +44,12 @@ export function onChange(fn) { listeners.add(fn); fn(state); }
 export function getState() { return state; }
 
 // key unik supaya XP tidak dobel saat halaman di-refresh
-export function award(key, amount, label) {
+export function award(key, amount, label, silent = false) {
   if (state.keys.includes(key)) return false;
   state.keys.push(key);
   state.xp += amount;
   save();
-  toast(`<span class="x">+${amount} XP</span> ${label || ''}`);
+  if (!silent) toast(`<span class="x">+${amount} XP</span> ${label || ''}`);
   return true;
 }
 

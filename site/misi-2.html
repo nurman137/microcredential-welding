@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 2 · Aturan Main: Code &amp; Standard | MataLas</title>
+<meta name="description" content="Codes and standards untuk welding inspector: materi interaktif Microcredential Paket 3 Inspeksi Visual.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="misi-2">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda MataLas">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas<small>Misi 2 · Codes &amp; Standards</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn bs-btn" type="button" data-bukusaku title="Ringkasan kriteria AWS, ISO, BKI">📘 <span class="hide-sm">Buku Saku</span></button>
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">Paket 3 · Misi 2 dari 3</span>
+      <h1>Aturan main: <span class="grad">Code &amp; Standard</span></h1>
+      <p class="lead">Wasit tanpa buku aturan cuma tukang tiup peluit. Di misi ini kamu belajar <b>membaca, mencari, dan memakai</b> code: AWS D1.1, ISO 5817, dan BKI Rules.</p>
+      <div class="tag-row">
+        <span class="chip p3">⏱ 8 JP</span>
+        <span class="chip">Senin, 4 Jan 2027</span>
+        <span class="chip">Lanjut ke Misi 3 besoknya</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="#kenapa">Mulai misi 🚀</a>
+        <button class="btn ghost" type="button" data-bukusaku>📘 Buka Buku Saku</button>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+
+<main>
+<!-- BAB 1 -->
+<section class="chapter" id="kenapa" data-title="1 · Kenapa harus tertulis?">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±30 menit</span></div>
+      <h2>Dua inspektur, satu las, dua keputusan 🤔</h2>
+      <p class="lead">Inspektur A bilang undercut 0,8 mm itu "aman". Inspektur B bilang "reject". Siapa yang benar? Tanpa aturan tertulis, <b>dua-duanya cuma pendapat</b>.</p>
+    </div>
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">⚽</span><h4>Sepak bola punya Laws of the Game</h4><p>Wasit di Batam dan di Madrid pakai aturan yang sama. Makanya keputusan bisa diprediksi &amp; diterima semua tim.</p></div>
+      <div class="card"><span class="emoji">📘</span><h4>Las punya code &amp; standard</h4><p>Dokumen tertulis yang disepakati: <b>apa</b> yang diperiksa, <b>bagaimana</b> caranya, dan <b>batas</b> diterima/ditolak.</p></div>
+      <div class="card"><span class="emoji">🤝</span><h4>Hasilnya: adil &amp; bisa dipertanggungjawabkan</h4><p>Keputusan inspektur bisa dicek ulang orang lain. Laporanmu menulis "sesuai AWS D1.1 Tabel 8.1", bukan "menurut saya".</p></div>
+    </div>
+    <div class="callout reveal"><span class="ico">🎯</span><p><b class="tag arc">Target Misi 2</b>Setelah misi ini kamu bisa: (1) membedakan regulasi, code, standard &amp; spesifikasi; (2) tahu code mana untuk produk apa; (3) menavigasi isi code dengan cepat; (4) tahu harus apa kalau dokumen bentrok.</p></div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Tanpa acuan tertulis, keputusan inspeksi = opini.</li><li>Code &amp; standard bikin keputusan konsisten dan bisa diaudit.</li></ul></div>
+  </div>
+</section>
+
+<!-- BAB 2 -->
+<section class="chapter" id="istilah" data-title="2 · Code vs Standard">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±60 menit</span></div>
+      <h2>Regulasi, code, standard, spesifikasi: apa bedanya?</h2>
+      <p class="lead">Istilahnya sering dipakai campur aduk. Padahal kekuatan "wajib"-nya beda-beda.</p>
+    </div>
+
+    <div class="grid c4" data-stagger>
+      <div class="card"><span class="emoji">⚖️</span><h4>Regulasi</h4><p>Aturan dari pemerintah/otoritas, misalnya terkait keselamatan, migas, atau pelayaran. Wajib secara hukum di wilayahnya.</p></div>
+      <div class="card"><span class="emoji">📘</span><h4><span class="term" data-t="code">Code</span></h4><p>Kumpulan persyaratan lengkap untuk satu jenis konstruksi, siap dijadikan "aturan wajib" di kontrak. Contoh: <b>AWS D1.1</b>, ASME Section VIII, BKI Rules.</p></div>
+      <div class="card"><span class="emoji">📐</span><h4><span class="term" data-t="standard">Standard</span></h4><p>Kesepakatan teknis tentang satu hal: istilah, metode uji, atau kriteria. Contoh: <b>ISO 5817</b> (level kualitas), ISO 6520-1 (penomoran cacat), ISO 17637 (inspeksi visual).</p></div>
+      <div class="card"><span class="emoji">📄</span><h4><span class="term" data-t="spec">Spesifikasi proyek</span></h4><p>Persyaratan khusus dari klien untuk proyek tertentu. Biasanya <b>merujuk</b> code/standard, dan bisa <b>menambah</b> syarat yang lebih ketat.</p></div>
+    </div>
+
+    <div class="callout fun reveal"><span class="ico">💡</span><p><b class="tag">Kunci penting</b>Standard pada dasarnya <b>sukarela</b>. Ia menjadi <b>wajib</b> ketika dirujuk oleh kontrak, spesifikasi, code, atau regulasi. Jadi pertanyaan pertama inspektur selalu: <i>"Dokumen apa yang disebut di kontrak?"</i></p></div>
+
+    <div class="sub">
+      <h3>🔺 Dari yang umum ke yang paling dekat dengan lapangan</h3>
+      <div class="pyr-wrap">
+        <div class="pyr2" data-stagger>
+          <div class="lvl2" style="width:40%;background:#2a1a3b;border-color:#b9a7ff66">Regulasi<small>pemerintah / otoritas</small></div>
+          <div class="lvl2" style="width:52%;background:#1b2c3a;border-color:#49c6f266">Kontrak &amp; spesifikasi proyek<small>menyebut dokumen yang berlaku</small></div>
+          <div class="lvl2" style="width:64%;background:#14303a;border-color:#49c6f288">Code<small>AWS D1.1 · ASME · BKI Rules</small></div>
+          <div class="lvl2" style="width:76%;background:#2a1f12;border-color:#ff7a1a66">Standard rujukan<small>ISO 5817 · ISO 6520-1 · ISO 17637</small></div>
+          <div class="lvl2" style="width:88%;background:#2a2412;border-color:#ffd16666">Prosedur<small>WPS · prosedur inspeksi &amp; NDT · ITP</small></div>
+          <div class="lvl2" style="width:100%;background:#13291f;border-color:#3ddc9766">Gambar &amp; instruksi kerja<small>yang dipegang fitter, welder &amp; inspektur</small></div>
+        </div>
+        <div class="prose reveal">
+          <p>Makin ke bawah, makin <b>spesifik</b> dan makin dekat ke pekerjaan sehari-hari. WPS yang kamu pakai di Paket 2 ada di lapisan "prosedur", dan ia harus sesuai dengan code di atasnya.</p>
+          <p class="muted">Catatan: urutan <b>prioritas resmi</b> kalau ada pertentangan ditentukan oleh <b>kontrak</b>. Piramida ini cuma peta untuk memahami posisi tiap dokumen. Lebih lanjut di Bab 7.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub" id="shall">
+      <h3>🔤 Game: shall, should, atau may?</h3>
+      <p class="muted">Code ditulis dalam Bahasa Inggris yang sangat presisi. Sortir kalimat contoh ini ke kotak yang tepat (klik kalimat → klik kotak).</p>
+      <div class="sorter">
+        <div class="sort-pool" aria-label="Kalimat contoh"></div>
+        <div class="sort-zones">
+          <div class="sort-zone" data-ph="wajib"><h4>SHALL · wajib <span class="cnt chip">0</span></h4></div>
+          <div class="sort-zone" data-ph="saran"><h4>SHOULD · disarankan <span class="cnt chip">0</span></h4></div>
+          <div class="sort-zone" data-ph="boleh"><h4>MAY · boleh <span class="cnt chip">0</span></h4></div>
+        </div>
+      </div>
+      <p class="muted" style="font-size:.85rem;margin-top:10px">Kalimat di atas adalah contoh latihan yang ditulis ulang, bukan kutipan resmi dari code.</p>
+    </div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Code = persyaratan lengkap; standard = kesepakatan teknis; spesifikasi = syarat khusus proyek.</li><li>Standard jadi wajib kalau dirujuk dokumen yang mengikat.</li><li>shall = wajib · should = disarankan · may = boleh.</li></ul></div>
+  </div>
+</section>
+
+<!-- BAB 3 -->
+<section class="chapter" id="peta" data-title="3 · Peta Code">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±50 menit</span></div>
+      <h2>Peta code dunia las 🗺️</h2>
+      <p class="lead">Beda produk, beda code. Kenalan dulu sama "penerbit" utamanya, lalu coba cocokkan produk dengan code-nya.</p>
+    </div>
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">🇺🇸</span><h4>AWS</h4><p>American Welding Society. Seri D1 untuk struktur: D1.1 baja, D1.2 aluminium, D1.5 jembatan, D1.6 stainless.</p></div>
+      <div class="card"><span class="emoji">🔥</span><h4>ASME</h4><p>Boiler &amp; Pressure Vessel Code (Section VIII bejana tekan, Section IX kualifikasi las) dan B31 untuk perpipaan (B31.3 pipa proses).</p></div>
+      <div class="card"><span class="emoji">🛢️</span><h4>API</h4><p>American Petroleum Institute: API 1104 (pipeline), API 650 (tangki), dan berbagai rekomendasi untuk offshore.</p></div>
+      <div class="card"><span class="emoji">🌍</span><h4>ISO</h4><p>Standar internasional: ISO 5817, ISO 6520-1, ISO 17637, ISO 9606-1 (welder), ISO 15614-1 (WPQR), ISO 3834 (persyaratan mutu las).</p></div>
+      <div class="card"><span class="emoji">⚓</span><h4>Badan klasifikasi</h4><p>BKI (Indonesia), ABS, DNV, LR, BV, NK, dll. Rules-nya mengatur kapal &amp; bangunan lepas pantai yang diklaskan.</p></div>
+      <div class="card"><span class="emoji">🇮🇩</span><h4>SNI</h4><p>Standar Nasional Indonesia (BSN). Banyak SNI di bidang las yang mengadopsi standar ISO.</p></div>
+    </div>
+
+    <div class="sub" id="produk">
+      <h3>🏗️ Klik produk → lihat code utamanya</h3>
+      <div class="prod-wrap">
+        <div class="prod-grid"></div>
+        <div class="prod-out"><div class="card"><p class="muted">👈 Klik salah satu produk.</p></div></div>
+      </div>
+      <p class="muted" style="font-size:.85rem;margin-top:10px">Ini contoh umum. Yang berlaku di proyek tetap yang disebut kontrak &amp; spesifikasi.</p>
+    </div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>AWS = struktur; ASME = bejana tekan &amp; pipa; API = migas (pipeline, tangki); ISO = internasional; badan klas = kapal.</li></ul></div>
+  </div>
+</section>
+
+<!-- BAB 4 -->
+<section class="chapter" id="anatomi-bab" data-title="4 · Anatomi Code">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±60 menit</span></div>
+      <h2>Bedah anatomi sebuah code 📖</h2>
+      <p class="lead">Code itu tebal, ratusan halaman. Tapi strukturnya mirip-mirip. Kalau kamu tahu "peta"-nya, mencari jawaban jadi cepat.</p>
+    </div>
+
+    <div class="sub" id="anatomi" style="margin-top:0">
+      <h3>🖱️ Klik tiap bagian halaman contoh ini</h3>
+      <div class="anat-wrap">
+        <div class="doc-page" aria-label="Contoh halaman dokumen code">
+          <div data-anat="title"><div class="dp-title">CONTOH-STD 1234:2026</div><div class="muted">Welding — Visual acceptance criteria (dokumen fiktif untuk latihan)</div></div>
+          <div data-anat="foreword"><h5>Foreword</h5><div class="ln m"></div><div class="ln s"></div></div>
+          <div data-anat="scope"><h5>1 Scope</h5><div>This document specifies…</div><div class="ln s"></div></div>
+          <div data-anat="normref"><h5>2 Normative references</h5><div>ISO 6520-1, ISO 17637…</div></div>
+          <div data-anat="terms"><h5>3 Terms and definitions</h5><div><b>3.1 undercut</b>: groove melted into the base metal…</div></div>
+          <div data-anat="clause"><h5>8.2 Visual inspection</h5><div>8.2.1 Welds <b>shall</b> be visually inspected…</div><div class="ln m"></div></div>
+          <div data-anat="table"><h5>Table 8.1 — Acceptance criteria</h5><table><tr><th>Imperfection</th><th>Static</th><th>Cyclic</th></tr><tr><td>Undercut</td><td>…</td><td>…</td></tr></table></div>
+          <div class="anx"><div data-anat="annexn"><h5>Annex A (normative)</h5><div class="ln"></div></div><div data-anat="annexi"><h5>Annex B (informative)</h5><div class="ln"></div></div></div>
+          <div data-anat="comm"><h5>Commentary</h5><div class="ln m"></div></div>
+        </div>
+        <div class="anat-info"><div class="card"><p class="muted">👈 Klik bagian halaman untuk melihat fungsinya.</p></div></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>🗂️ Peta isi AWS D1.1 &amp; ISO 5817</h3>
+      <div class="grid c2">
+        <div class="card reveal" style="border-top:4px solid var(--arc)">
+          <h4>AWS D1.1/D1.1M:2020 · clause utama</h4>
+          <ol style="margin:0;padding-left:22px;font-size:.95rem">
+            <li>General Requirements</li><li>Normative References</li><li>Terms and Definitions</li><li>Design of Welded Connections</li><li>Prequalification of WPSs</li><li>Qualification</li><li>Fabrication <span class="muted">(termasuk profil las)</span></li><li><b>Inspection</b> <span class="muted">(Tabel 8.1 kriteria visual)</span></li><li>Stud Welding</li><li>Tubular Structures</li><li>Strengthening and Repair of Existing Structures</li>
+          </ol>
+          <p class="muted" style="font-size:.85rem;margin:10px 0 0">+ Annex &amp; Commentary. Di edisi 2015 urutannya berbeda (mis. Inspection = Clause 6, kriteria visual = Tabel 6.1).</p>
+        </div>
+        <div class="card reveal" style="border-top:4px solid var(--hot)">
+          <h4>ISO 5817:2014 · struktur</h4>
+          <ul style="margin:0;padding-left:22px;font-size:.95rem">
+            <li>Scope, normative references, terms, symbols</li>
+            <li>Penilaian imperfection</li>
+            <li><b>Tabel 1</b>: batas imperfection untuk level B, C, D, dikelompokkan:
+              <ul><li>cacat permukaan</li><li>cacat internal</li><li>cacat geometri sambungan</li><li>cacat majemuk</li></ul></li>
+            <li>Annex informatif (mis. contoh menghitung porositas, panduan untuk beban fatigue)</li>
+          </ul>
+          <p class="muted" style="font-size:.85rem;margin:10px 0 0">Tiap baris tabel memakai nomor cacat ISO 6520-1, sama dengan materi Welding Imperfection.</p>
+        </div>
+      </div>
+      <div class="callout red reveal"><span class="ico">🚩</span><p><b class="tag">Jebakan edisi</b>"Tabel 6.1" di edisi 2015 dan "Tabel 8.1" di edisi 2020 isinya sejenis, tapi nomornya beda. Di laporan, tulis <b>nomor code + edisi + clause/tabel</b>, misalnya "AWS D1.1:2020 Tabel 8.1".</p></div>
+    </div>
+
+    <div class="sub">
+      <h3>🧭 5 jurus cepat mencari di code</h3>
+      <div class="grid c3" data-stagger>
+        <div class="card"><span class="emoji">1️⃣</span><h4>Cek scope</h4><p>Pastikan code ini memang untuk produk/material kamu.</p></div>
+        <div class="card"><span class="emoji">2️⃣</span><h4>Pakai daftar isi &amp; indeks</h4><p>Cari kata kunci: "visual", "undercut", "acceptance".</p></div>
+        <div class="card"><span class="emoji">3️⃣</span><h4>Baca judul &amp; kolom tabel</h4><p>Statis atau siklik? Tubular atau bukan? Tebal berapa?</p></div>
+        <div class="card"><span class="emoji">4️⃣</span><h4>Baca catatan kaki &amp; pengecualian</h4><p>"…with the following exception…" sering mengubah keputusan.</p></div>
+        <div class="card"><span class="emoji">5️⃣</span><h4>Cek definisi</h4><p>Ragu arti istilah? Lihat Terms and Definitions.</p></div>
+      </div>
+    </div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Struktur code: judul+edisi → scope → referensi → definisi → clause → tabel → annex → commentary.</li><li>Annex normatif wajib, informatif tidak.</li><li>Selalu sebut edisi &amp; nomor tabel di laporan.</li></ul></div>
+  </div>
+</section>
+
+<!-- BAB 5 -->
+<section class="chapter" id="tiga" data-title="5 · AWS, ISO, BKI">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· ±60 menit</span></div>
+      <h2>Tiga acuan kita: cara mereka "berpikir"</h2>
+      <p class="lead">Ketiganya sama-sama bicara soal mutu las, tapi cara menyusun kriterianya beda. Ini yang bikin keputusan bisa beda (Misi 3!).</p>
+    </div>
+    <div class="table-scroll reveal">
+      <table class="cert-table">
+        <thead><tr><th>Aspek</th><th>AWS D1.1</th><th>ISO 5817</th><th>BKI Rules</th></tr></thead>
+        <tbody>
+          <tr><td>Jenis dokumen</td><td>Code struktur baja</td><td>Standard level kualitas cacat</td><td>Rules klasifikasi kapal</td></tr>
+          <tr><td>Kriteria dibedakan oleh</td><td>Jenis beban (statis / siklik) &amp; tubular</td><td>Level kualitas B / C / D</td><td>Rules &amp; standar yang disetujui kelas</td></tr>
+          <tr><td>Bentuk angka</td><td>Angka tetap (mm/in), mis. undercut ≤ 1 mm</td><td>Rumus terhadap tebal/ukuran, mis. h ≤ 0,1·t maks 0,5 mm</td><td>Sesuai rules edisi berlaku</td></tr>
+          <tr><td>Siapa memilih kriterianya</td><td>Desain (jenis beban) di gambar/spesifikasi</td><td>Desainer / standar aplikasi / spesifikasi memilih level</td><td>Kelas &amp; surveyor</td></tr>
+          <tr><td>Penomoran cacat</td><td>Nama cacat</td><td>Nomor ISO 6520-1</td><td>Mengikuti rules</td></tr>
+          <tr><td>Kualifikasi WPS &amp; welder</td><td>Di dalam D1.1 (Clause 5 &amp; 6)</td><td>Standar lain (ISO 15614-1, ISO 9606-1)</td><td>Disetujui/disaksikan surveyor</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub">
+      <h3>⚓ Bagaimana kelas BKI bekerja di galangan</h3>
+      <div class="itp-track">
+        <div class="itp-steps" style="grid-template-columns:repeat(5,minmax(130px,1fr))">
+          <div class="itp-step R"><div class="tok">1</div>Gambar disetujui <span class="muted">(plan approval)</span></div>
+          <div class="itp-step R"><div class="tok">2</div>Material &amp; consumable bersertifikat / approved</div>
+          <div class="itp-step W"><div class="tok">3</div>WPS/WPQR &amp; welder disetujui, tes disaksikan</div>
+          <div class="itp-step H"><div class="tok">4</div>Survey konstruksi: fit-up, las, NDT, uji kekedapan</div>
+          <div class="itp-step R"><div class="tok">5</div>Sertifikat kelas diterbitkan</div>
+        </div>
+      </div>
+      <p class="muted" style="font-size:.88rem;margin-top:10px">Gambaran umum. Detail persyaratan &amp; kriteria ikut BKI Rules edisi yang berlaku. Instruktur bisa mengisi angka BKI di Buku Saku.</p>
+    </div>
+
+    <div class="callout reveal"><span class="ico">📘</span><p><b class="tag arc">Senjata baru: Buku Saku</b>Ringkasan kriteria visual AWS D1.1, profil las, ISO 5817, dan BKI. Buka kapan saja lewat tombol <b>📘 Buku Saku</b> di atas. Kamu akan memakainya di Bab 6 dan sepanjang Misi 3. <button class="icon-btn" type="button" data-bukusaku style="margin-left:6px">Buka sekarang</button></p></div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>AWS: angka tetap, beda statis/siklik.</li><li>ISO 5817: rumus, beda level B/C/D.</li><li>BKI: rules kelas + surveyor.</li></ul></div>
+  </div>
+</section>
+
+<!-- BAB 6 -->
+<section class="chapter" id="hunt-bab" data-title="6 · Scavenger Hunt">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 06 <span class="jp">· ±60 menit</span></div>
+      <h2>🧭 Code Scavenger Hunt</h2>
+      <p class="lead">Inspektur yang jago bukan yang hafal semua angka, tapi yang <b>cepat menemukan</b> angka yang benar. 10 misi, 12 menit, pakai Buku Saku.</p>
+    </div>
+    <div class="callout fun reveal"><span class="ico">👥</span><p><b class="tag">Mode kelas</b>Main berkelompok 3–4 orang. Tim tercepat dengan skor tertinggi menang. Instruktur bisa menampilkan versi proyektor dan membacakan soalnya.</p></div>
+    <div class="quiz" id="hunt" style="max-width:820px">
+      <div class="hunt-head"><span class="hunt-timer">12:00</span><span class="muted">Waktu tersisa</span></div>
+      <div class="quiz-card"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BAB 7 -->
+<section class="chapter" id="konflik-bab" data-title="7 · Dokumen Bentrok">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 07 <span class="jp">· ±40 menit</span></div>
+      <h2>Kalau dokumen saling bentrok? 💥</h2>
+      <p class="lead">Gambar bilang A, WPS bilang B, spesifikasi bilang C. Inspektur <b>tidak memilih sesuka hati</b>.</p>
+    </div>
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">📑</span><h4>1. Cek urutan prioritas</h4><p>Kontrak biasanya punya klausul <i>order of precedence</i>: dokumen mana yang menang kalau bertentangan.</p></div>
+      <div class="card"><span class="emoji">❓</span><h4>2. Kalau tidak jelas: TQ</h4><p>Ajukan <b>Technical Query</b> (TQ/RFI) tertulis ke engineer/klien. Tunggu jawaban resmi.</p></div>
+      <div class="card"><span class="emoji">🗂️</span><h4>3. Catat &amp; pakai jawaban resmi</h4><p>Jawaban TQ menjadi dasar keputusanmu dan disimpan di dokumen mutu.</p></div>
+    </div>
+    <div class="sub" id="konflik">
+      <h3>🎮 Kasus: kamu pilih apa?</h3>
+      <div class="match-q">
+        <div class="match-row" data-ans="b"><span>📄 Kontrak: prioritas 1 = spesifikasi klien, prioritas 2 = AWS D1.1. Spesifikasi klien: undercut maks 0,5 mm. AWS: 1 mm. Terukur <b>0,8 mm</b>.</span><div class="match-opts"><button type="button" data-v="a">Accept (pakai AWS)</button><button type="button" data-v="b">Reject (pakai spesifikasi)</button><button type="button" data-v="c">Bebas</button></div><p class="match-why">Spesifikasi klien di atas AWS dalam urutan prioritas, dan syaratnya lebih ketat. 0,8 &gt; 0,5 → reject.</p></div>
+        <div class="match-row" data-ans="c"><span>📐 Gambar: fillet 8 mm. WPS yang disetujui hanya mencakup fillet sampai 6 mm.</span><div class="match-opts"><button type="button" data-v="a">Las 6 mm saja</button><button type="button" data-v="b">Las 8 mm pakai WPS itu</button><button type="button" data-v="c">Ajukan TQ / minta WPS yang sesuai</button></div><p class="match-why">Ini konflik antara gambar dan WPS. Jangan diputuskan sendiri: minta klarifikasi atau WPS yang mencakup ukuran tersebut.</p></div>
+        <div class="match-row" data-ans="b"><span>📚 Kamu pegang AWS D1.1 edisi 2015. Kontrak menyebut AWS D1.1:2020.</span><div class="match-opts"><button type="button" data-v="a">Pakai 2015</button><button type="button" data-v="b">Pakai 2020</button><button type="button" data-v="c">Pakai edisi terbaru di internet</button></div><p class="match-why">Edisi yang berlaku = edisi yang disebut kontrak, bukan yang ada di tangan atau yang terbaru.</p></div>
+        <div class="match-row" data-ans="b"><span>⚓ Surveyor BKI minta pemeriksaan tambahan di sambungan kritis yang tidak tercantum di ITP.</span><div class="match-opts"><button type="button" data-v="a">Tolak, tidak ada di ITP</button><button type="button" data-v="b">Koordinasikan dengan QC manager, laksanakan &amp; catat</button><button type="button" data-v="c">Tunda sampai proyek selesai</button></div><p class="match-why">Kapal kelas wajib memenuhi rules &amp; permintaan surveyor. Koordinasikan lewat jalur resmi dan dokumentasikan.</p></div>
+      </div>
+    </div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Kontrak menentukan prioritas dokumen.</li><li>Tidak jelas? Ajukan TQ, jangan menebak.</li><li>Pakai edisi yang disebut kontrak.</li></ul></div>
+  </div>
+</section>
+
+<!-- BAB 8 -->
+<section class="chapter" id="final2-bab" data-title="8 · Kuis Misi 2">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 08 <span class="jp">· ±40 menit</span></div>
+      <h2>Boss fight: kuis Misi 2 🏁</h2>
+      <p class="lead">10 soal. Skor ≥ 80 → badge <b>Code Reader</b> 📘.</p>
+    </div>
+    <div class="quiz" id="quiz2"><div class="quiz-card"></div></div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Next</span><h3 style="margin:0">Misi 3 · Lolos atau Reject?</h3><p class="muted" style="margin:4px 0 0">Selasa, 5 Jan 2027 · ukur → bandingkan → putuskan</p></div>
+      <a class="btn" href="misi-3.html">Lanjut Misi 3 →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas</b> · Media pembelajaran Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Materi: Codes, Standards and Acceptance Criteria · Pengajar: NP Nurman Pamungkas.</p>
+    <p>Isi code &amp; standar diringkas/diparafrasekan untuk pembelajaran. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku di proyek.</p>
+  </div>
+</footer>
+
+<div class="drawer wide" id="bukusaku" role="dialog" aria-modal="true" aria-label="Buku Saku kriteria penerimaan">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">📘 Buku Saku · kriteria visual</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="bs-tabs"><button class="bs-tab" type="button" data-k="aws">AWS D1.1</button><button class="bs-tab" type="button" data-k="prof">Profil las</button><button class="bs-tab" type="button" data-k="iso">ISO 5817</button><button class="bs-tab" type="button" data-k="bki">BKI</button></div>
+    <div class="bs-body"></div>
+    <p class="muted" style="font-size:.78rem;margin-top:10px">Ringkasan untuk latihan, bukan teks asli. Selalu cek edisi resmi yang berlaku.</p>
+  </div>
+</div>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge tersimpan di browser perangkat ini. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -22,13 +22,14 @@ const SWIPE = [
   { q: 'Memastikan elektroda low hydrogen disimpan di oven sesuai ketentuan', a: true, why: 'Penanganan consumable memengaruhi risiko porositas & retak hidrogen. Inspektur ikut memantau.' },
 ];
 
-export function initSwipe(root) {
+export function initSwipe(root, DATA = SWIPE, o = {}) {
   if (!root) return;
+  const opt = { yes: 'TUGAS ✓', no: 'BUKAN ✗', yesTxt: 'Ini TUGAS inspektur.', noTxt: 'Ini BUKAN tugas inspektur.', key: 'swipe', badge: 'var', pass: 8, hint: '← geser: bukan · geser: tugas inspektur →', ...o };
   const deck = $('.swipe-deck', root);
   const fb = $('.feedback', root);
   const scoreEl = $('.s-score', root);
   const leftEl = $('.s-left', root);
-  let order = shuffle(SWIPE);
+  let order = shuffle(DATA);
   let idx = 0; let score = 0;
 
   function render() {
@@ -40,10 +41,10 @@ export function initSwipe(root) {
       c.className = 'swipe-card';
       c.style.transform = `translateY(${depth * 10}px) scale(${1 - depth * 0.04})`;
       c.style.zIndex = 10 - depth;
-      c.innerHTML = `<span class="stamp yes">TUGAS ✓</span><span class="stamp no">BUKAN ✗</span>
+      c.innerHTML = `<span class="stamp yes">${opt.yes}</span><span class="stamp no">${opt.no}</span>
         <span class="n">Kartu ${idx + rest.length - k} / ${order.length}</span>
         <div class="q">${item.q}</div>
-        <span class="n">← geser: bukan · geser: tugas inspektur →</span>`;
+        <span class="n">${opt.hint}</span>`;
       deck.appendChild(c);
       if (depth === 0) drag(c);
     });
@@ -82,19 +83,19 @@ export function initSwipe(root) {
     gsap.to(card, { x: ans ? 600 : -600, rotation: ans ? 30 : -30, opacity: 0, duration: 0.45, ease: 'power2.in', onComplete: () => { idx++; render(); } });
     fb.className = `feedback ${correct ? 'ok' : 'bad'}`;
     fb.innerHTML = `<div class="verdict">${correct ? 'Betul! ✅' : 'Kurang tepat 🙅'}</div>
-      <p><b>${item.a ? 'Ini TUGAS inspektur.' : 'Ini BUKAN tugas inspektur.'}</b> ${item.why}</p>`;
+      <p><b>${item.a ? opt.yesTxt : opt.noTxt}</b> ${item.why}</p>`;
     scoreEl.textContent = score;
-    if (correct) award(`swipe-${SWIPE.indexOf(item)}`, 5, '');
+    if (correct) award(`${opt.key}-${DATA.indexOf(item)}`, 5, '');
   }
 
   function finish() {
     deck.innerHTML = `<div class="swipe-card" style="cursor:default;justify-content:center;text-align:center;gap:12px">
-      <div style="font-size:3rem">${score >= 8 ? '🎥' : '💪'}</div>
+      <div style="font-size:3rem">${score >= opt.pass ? '🏆' : '💪'}</div>
       <div class="q">Skor kamu ${score}/${order.length}</div>
-      <p class="muted">${score >= 8 ? 'Mantap, kamu udah paham batas peran inspektur.' : 'Lumayan! Coba lagi, baca penjelasannya pelan-pelan.'}</p>
+      <p class="muted">${score >= opt.pass ? 'Mantap! Kamu lolos target.' : 'Lumayan! Coba lagi, baca penjelasannya pelan-pelan.'}</p>
       <button class="btn small" type="button">Main lagi ↻</button></div>`;
-    $('button', deck).onclick = () => { order = shuffle(SWIPE); idx = 0; score = 0; scoreEl.textContent = 0; fb.className = 'feedback'; fb.innerHTML = '<p class="muted">Geser kartunya atau pakai tombol di bawah.</p>'; render(); };
-    if (score >= 8) badge('var');
+    $('button', deck).onclick = () => { order = shuffle(DATA); idx = 0; score = 0; scoreEl.textContent = 0; fb.className = 'feedback'; fb.innerHTML = '<p class="muted">Geser kartunya atau pakai tombol di bawah.</p>'; render(); };
+    if (score >= opt.pass) badge(opt.badge);
   }
 
   $('.swipe-btns .yes', root).onclick = () => decide(true);
@@ -335,7 +336,8 @@ export function initSpot(root) {
 // ---------------------------------------------------------
 // 7. Pakai code yang mana?
 // ---------------------------------------------------------
-export function initMatch(root) {
+export function initMatch(root, o = {}) {
+  const opt = { key: 'match', badge: 'code', ...o };
   if (!root) return;
   const rows = $$('.match-row', root);
   let right = 0; let answered = 0;
@@ -346,8 +348,8 @@ export function initMatch(root) {
       const ok = b.dataset.v === row.dataset.ans;
       b.classList.add(ok ? 'right' : 'wrong');
       if (!ok) $(`button[data-v="${row.dataset.ans}"]`, row).classList.add('right');
-      if (ok) { right++; award(`match-${rows.indexOf(row)}`, 10, ''); }
-      if (answered === rows.length && right === rows.length) badge('code');
+      if (ok) { right++; award(`${opt.key}-${rows.indexOf(row)}`, 10, ''); }
+      if (answered === rows.length && right === rows.length) badge(opt.badge);
     }));
   });
 }
@@ -499,7 +501,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // ---------------------------------------------------------
 // 9. Kuis akhir
 // ---------------------------------------------------------
-const QUIZ = [
+export const QUIZ1 = [
   { q: 'Tugas utama seorang welding inspector adalah…', o: ['Mengelas bagian yang sulit', 'Memastikan pekerjaan las sesuai persyaratan (gambar, WPS, code, spesifikasi)', 'Membuat desain sambungan', 'Mengatur jadwal produksi'], a: 1, why: 'Inspektur memverifikasi kesesuaian pekerjaan dengan persyaratan, lalu melaporkannya.' },
   { q: 'Mana yang paling tepat tentang QC?', o: ['QC = sistem untuk mencegah masalah mutu', 'QC = kegiatan memeriksa produk apakah sesuai persyaratan', 'QC = tim pemasaran', 'QC dan QA sama persis'], a: 1, why: 'QA fokus ke sistem & pencegahan. QC fokus ke pemeriksaan produk/pekerjaan.' },
   { q: 'Di ITP, "Hold point" artinya…', o: ['Boleh lanjut kapan saja', 'Cukup cek dokumen', 'Pekerjaan WAJIB berhenti sampai inspeksi dilakukan & di-release', 'Klien diundang, tapi kalau tidak datang boleh lanjut'], a: 2, why: 'Opsi terakhir itu definisi witness point. Hold = stop sampai release.' },
@@ -512,8 +514,9 @@ const QUIZ = [
   { q: 'Supervisor minta kamu tanda tangan laporan visual yang belum kamu periksa karena kejar target. Kamu…', o: ['Tanda tangan, demi tim', 'Tolak dengan sopan, periksa dulu, laporkan sesuai fakta & bantu cari solusi cepat', 'Abaikan chat-nya', 'Minta teman yang tanda tangan'], a: 1, why: 'Integritas + komunikasi: tegas di aturan, ramah di cara.' },
 ];
 
-export function initQuiz(root) {
+export function initQuiz(root, QUIZ = QUIZ1, o = {}) {
   if (!root) return;
+  const opt = { key: 'quiz-pass', badge: 'trainee', title: 'Inspector Trainee', mission: 'Misi 1 selesai · Welding Inspector Trainee', ...o };
   const card = $('.quiz-card', root);
   let i = 0; let score = 0;
   function render() {
@@ -547,13 +550,13 @@ export function initQuiz(root) {
     const pass = pct >= 80;
     card.innerHTML = `<div class="quiz-result">
       <div class="big grad">${pct}</div><p class="muted">Skor kamu (${score}/${QUIZ.length} benar)</p>
-      <p>${pass ? 'Kamu resmi naik level jadi <b>Inspector Trainee</b>! 🎉' : 'Belum 80. Baca lagi bagian yang salah, lalu coba lagi. Kamu pasti bisa 💪'}</p>
-      ${pass ? `<div class="cert"><div class="medal">🏅</div><p class="muted" style="margin:6px 0">Misi 1 selesai · Welding Inspector Trainee</p>
+      <p>${pass ? `Kamu dapat gelar <b>${opt.title}</b>! 🎉` : 'Belum 80. Baca lagi bagian yang salah, lalu coba lagi. Kamu pasti bisa 💪'}</p>
+      ${pass ? `<div class="cert"><div class="medal">🏅</div><p class="muted" style="margin:6px 0">${opt.mission}</p>
         <input type="text" placeholder="Ketik nama kamu" aria-label="Nama untuk sertifikat" maxlength="40">
         <p class="muted" style="font-size:.8rem;margin-top:10px">Program Microcredential · Paket 3 Inspeksi Visual · Screenshot & pamerin 😎</p></div>` : ''}
       <div class="btn-row" style="justify-content:center"><button class="btn ghost small" type="button">Ulangi kuis ↻</button></div></div>`;
     $('.btn.ghost', card).onclick = () => { i = 0; score = 0; render(); };
-    if (pass) { award('quiz-pass', 100, 'lulus kuis Misi 1'); badge('trainee'); }
+    if (pass) { award(opt.key, 100, 'lulus kuis'); badge(opt.badge); }
   }
   render();
 }

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 3 · Lolos atau Reject? | MataLas</title>
+<meta name="description" content="Acceptance criteria las: AWS D1.1, ISO 5817, BKI. Materi interaktif Microcredential Paket 3 Inspeksi Visual.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="misi-3">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda MataLas">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas<small>Misi 3 · Acceptance Criteria</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn bs-btn" type="button" data-bukusaku title="Ringkasan kriteria AWS, ISO, BKI">📘 <span class="hide-sm">Buku Saku</span></button>
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">Paket 3 · Misi 3 dari 3</span>
+      <h1><span class="grad">Lolos</span> atau <span class="grad">Reject</span>?</h1>
+      <p class="lead">Momen paling menentukan buat inspektur: <b>mengukur</b> cacat, <b>membandingkan</b> dengan code, lalu <b>berani memutuskan</b>. Di akhir misi kamu menginspeksi benda uji 3D dan menulis laporan sendiri.</p>
+      <div class="tag-row">
+        <span class="chip p3">⏱ 8 JP</span>
+        <span class="chip">Selasa, 5 Jan 2027</span>
+        <span class="chip">Asesmen: Senin, 8 Feb 2027</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="#alur">Mulai misi 🚀</a>
+        <a class="btn ghost" href="#lab">Langsung ke inspeksi 3D</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+
+<main>
+<!-- BAB 1 -->
+<section class="chapter" id="alur" data-title="1 · Tergantung!">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±40 menit</span></div>
+      <h2>Undercut 0,8 mm di plat 10 mm. Lolos?</h2>
+      <p class="lead">Jawab dulu pakai insting. Nanti kita lihat jawabannya.</p>
+    </div>
+    <div id="poll">
+      <div class="poll-btns"><button class="btn" type="button" data-poll="LOLOS">👍 Lolos</button><button class="btn ghost" type="button" data-poll="REJECT">👎 Reject</button></div>
+      <div class="poll-out"></div>
+    </div>
+
+    <div class="sub">
+      <h3>🔁 Alur kerja keputusan inspektur</h3>
+      <div class="flow" data-stagger>
+        <div class="card"><span class="emoji">👀</span><h4>Detect</h4><p>Temukan dengan pencahayaan &amp; sudut yang benar.</p></div>
+        <div class="card"><span class="emoji">🏷️</span><h4>Identify</h4><p>Ini cacat apa? (nomor ISO 6520-1)</p></div>
+        <div class="card"><span class="emoji">📏</span><h4>Measure</h4><p>Ukur kedalaman, tinggi, diameter, panjang.</p></div>
+        <div class="card"><span class="emoji">📘</span><h4>Compare</h4><p>Bandingkan dengan code &amp; level yang berlaku.</p></div>
+        <div class="card"><span class="emoji">⚖️</span><h4>Decide</h4><p>Accept atau reject (perlu repair).</p></div>
+        <div class="card"><span class="emoji">🗂️</span><h4>Report</h4><p>Tulis di laporan, NCR jika perlu.</p></div>
+      </div>
+    </div>
+    <div class="callout red reveal"><span class="ico">🚩</span><p><b class="tag">Kesalahan paling umum</b>Langsung loncat dari <i>Detect</i> ke <i>Decide</i> ("kelihatannya jelek, reject!"). Tanpa ukur dan tanpa acuan, keputusan itu tidak bisa dipertanggungjawabkan, baik saat menolak maupun saat menerima.</p></div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Accept/reject itu TERGANTUNG code &amp; level yang berlaku.</li><li>Alurnya: Detect → Identify → Measure → Compare → Decide → Report.</li></ul></div>
+  </div>
+</section>
+
+<!-- BAB 2 -->
+<section class="chapter" id="ukur" data-title="2 · Ukur yang Benar">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±70 menit</span></div>
+      <h2>Ukur dulu, baru ngomong 📏</h2>
+      <p class="lead">Keputusan cuma sebagus pengukurannya. Latihan dua alat paling sering dipakai: <b>bridge cam gauge</b> (undercut) dan <b>fillet weld gauge</b> (ukuran kaki).</p>
+    </div>
+    <div class="grid c4" data-stagger>
+      <div class="card"><span class="emoji">🧽</span><h4>Bersihkan dulu</h4><p>Slag, spatter &amp; cat bisa menutupi cacat dan bikin hasil ukur salah.</p></div>
+      <div class="card"><span class="emoji">⬇️</span><h4>Ukur titik terburuk</h4><p>Undercut diukur di titik paling dalam, bukan rata-rata.</p></div>
+      <div class="card"><span class="emoji">👁️</span><h4>Hindari paralaks</h4><p>Baca skala tegak lurus, jangan dari samping.</p></div>
+      <div class="card"><span class="emoji">📐</span><h4>Satuan!</h4><p>AWS D1.1 punya versi inci &amp; metrik (D1.1M). 1/32 in ≈ 0,8 mm, ditulis 1 mm di versi metrik.</p></div>
+    </div>
+
+    <div class="sub">
+      <div class="sim-grid">
+        <div class="sim" id="sim-uc">
+          <h3 style="margin:0">🔧 Simulasi: ukur undercut</h3>
+          <div class="sim-ctx"></div>
+          <svg viewBox="0 0 420 240" role="img" aria-label="Simulasi bridge cam gauge mengukur undercut">
+            <rect x="0" y="150" width="420" height="90" fill="#3a4048"/>
+            <path d="M0 150 L0 104 Q 95 76 176 150 Z" fill="#7d8288"/>
+            <path id="uc-groove" d="" fill="#0b0e13"/>
+            <rect x="236" y="112" width="170" height="38" rx="4" fill="#c9ced5"/>
+            <rect x="186" y="112" width="60" height="12" rx="3" fill="#c9ced5"/>
+            <g stroke="#3a4048" stroke-width="1.5"><path d="M260 112 v10 M275 112 v6 M290 112 v10 M305 112 v6 M320 112 v10 M335 112 v6 M350 112 v10 M365 112 v6 M380 112 v10"/></g>
+            <line id="uc-pointer" x1="205" y1="118" x2="205" y2="150" stroke="#ff7a1a" stroke-width="3"/>
+            <circle id="uc-tip" cx="205" cy="150" r="4" fill="#ff7a1a"/>
+            <text x="300" y="142" fill="#1d1a16" font-size="12" text-anchor="middle" font-family="Space Grotesk" font-weight="700">BRIDGE CAM</text>
+            <text x="60" y="200" fill="#9aa5b5" font-size="12" font-family="Inter">las</text>
+            <text x="300" y="200" fill="#9aa5b5" font-size="12" font-family="Inter">web plate 10 mm</text>
+          </svg>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted">Bacaan jarum</span><span class="sim-read">0 mm</span></div>
+          <input type="range" min="0" max="2" step="0.05" value="0" aria-label="Turunkan jarum gauge">
+          <div class="sim-fb"></div>
+          <div class="sim-dec" hidden><button type="button" class="btn small ok-btn" data-v="acc">✓ Accept</button><button type="button" class="btn small bad-btn" data-v="rej">✗ Reject</button></div>
+        </div>
+
+        <div class="sim" id="sim-fg">
+          <h3 style="margin:0">📐 Simulasi: ukuran kaki fillet</h3>
+          <div class="sim-ctx"></div>
+          <svg viewBox="0 0 420 260" role="img" aria-label="Simulasi fillet weld gauge">
+            <rect x="0" y="190" width="420" height="50" fill="#3a4048"/>
+            <rect x="110" y="20" width="30" height="170" fill="#3d434b"/>
+            <path id="fg-weld" d="" fill="#7d8288" stroke="#c9ced5" stroke-width="1.2"/>
+            <path id="fg-gauge" d="" fill="#49c6f222" stroke="#49c6f2" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <text x="300" y="215" fill="#9aa5b5" font-size="12" font-family="Inter">penampang T-joint</text>
+          </svg>
+          <div class="leaf-row"></div>
+          <div class="sim-fb"></div>
+          <div class="sim-dec" hidden><button type="button" class="btn small ok-btn" data-v="acc">✓ Accept</button><button type="button" class="btn small bad-btn" data-v="rej">✗ Reject</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Bersihkan, ukur titik terburuk, baca tegak lurus, perhatikan satuan.</li><li>Undercut → bridge cam gauge. Ukuran fillet → fillet weld gauge.</li></ul></div>
+  </div>
+</section>
+
+<!-- BAB 3 -->
+<section class="chapter" id="aws" data-title="3 · AWS D1.1">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±60 menit</span></div>
+      <h2>AWS D1.1: angka tetap, beda jenis beban</h2>
+      <p class="lead">Kriteria visual ada di <b>Tabel 8.1</b> (edisi 2020). Kolomnya dibedakan menurut jenis sambungan &amp; beban. Jadi langkah pertama: <b>cari tahu bebannya statis atau siklik</b> dari gambar/spesifikasi.</p>
+    </div>
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">🚫</span><h4>Crack</h4><p>Tidak diterima, berapa pun ukurannya. Selalu.</p></div>
+      <div class="card"><span class="emoji">〰️</span><h4>Undercut (statis)</h4><p>Material &lt; 25 mm: ≤ 1 mm. Pengecualian: ≤ 2 mm boleh asal akumulasinya ≤ 50 mm per 300 mm.</p></div>
+      <div class="card"><span class="emoji">🔁</span><h4>Undercut (siklik)</h4><p>Anggota utama, las tegak lurus tegangan tarik: ≤ 0,25 mm. Kasus lain: ≤ 1 mm.</p></div>
+      <div class="card"><span class="emoji">⚫</span><h4>Porositas fillet</h4><p>Statis: Σ Ø ≤ 10 mm/25 mm &amp; ≤ 20 mm/300 mm. Siklik: maks 1 pori/100 mm, Ø ≤ 2,5 mm.</p></div>
+      <div class="card"><span class="emoji">🔺</span><h4>Profil fillet</h4><p>Convexity: W ≤ 8 mm → 2 mm; 8–25 mm → 3 mm; ≥ 25 mm → 5 mm. Overlap tidak diterima.</p></div>
+      <div class="card"><span class="emoji">📉</span><h4>Fillet undersize</h4><p>L ≤ 5 mm → 2 mm; 6 mm → 2,5 mm; ≥ 8 mm → 3 mm; maks 10% panjang las.</p></div>
+    </div>
+    <p class="muted reveal" style="font-size:.88rem;margin-top:10px">Ringkasan untuk latihan. Lengkapnya ada di <button class="icon-btn" type="button" data-bukusaku="aws" style="font-size:.8rem">📘 Buku Saku · AWS</button></p>
+
+    <div class="sub" id="aws-chk">
+      <h3>🧮 Pemeriksa undercut AWS D1.1</h3>
+      <div class="chk-wrap">
+        <div class="card">
+          <div class="seg"><label><input type="radio" name="load" value="s" checked> Beban statis</label><label><input type="radio" name="load" value="c"> Beban siklik</label></div>
+          <div class="slider-row"><label>Tebal material t <output data-for="t"></output></label><input type="range" name="t" min="4" max="50" step="1" value="12"></div>
+          <div class="slider-row"><label>Kedalaman undercut h <output data-for="h"></output></label><input type="range" name="h" min="0" max="3" step="0.05" value="0.8"></div>
+          <div class="slider-row only-s"><label>Akumulasi panjang per 300 mm <output data-for="acc"></output></label><input type="range" name="acc" min="0" max="300" step="5" value="30"></div>
+          <label class="check-row only-c" hidden><input type="checkbox" name="tr"> Anggota utama &amp; las tegak lurus tegangan tarik</label>
+        </div>
+        <div class="card chk-out" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>AWS: tentukan dulu statis atau siklik.</li><li>Baca pengecualian (akumulasi panjang) sampai habis.</li><li>Crack &amp; overlap = reject.</li></ul></div>
+  </div>
+</section>
+
+<!-- BAB 4 -->
+<section class="chapter" id="iso" data-title="4 · ISO 5817 B/C/D">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±50 menit</span></div>
+      <h2>ISO 5817: tiga level, satu rumus</h2>
+      <p class="lead">ISO 5817 tidak bilang "undercut maks 1 mm". Ia bilang "h ≤ 0,1·t, maks 0,5 mm" untuk level C. Jadi kamu harus <b>menghitung</b> pakai tebal material atau ukuran las.</p>
+    </div>
+    <div class="grid c3" data-stagger>
+      <div class="card" style="border-top:4px solid var(--hot)"><span class="emoji">🅱️</span><h4>Level B: ketat</h4><p>Untuk aplikasi kritis. Banyak cacat permukaan tidak diizinkan sama sekali.</p></div>
+      <div class="card" style="border-top:4px solid #ffa24d"><span class="emoji">©️</span><h4>Level C: menengah</h4><p>Sering dipakai untuk struktur umum.</p></div>
+      <div class="card" style="border-top:4px solid #ffc58a"><span class="emoji">🇩</span><h4>Level D: longgar</h4><p>Untuk aplikasi dengan risiko lebih rendah.</p></div>
+    </div>
+    <div class="callout reveal"><span class="ico">📌</span><p><b class="tag arc">Ingat</b>Level dipilih oleh desainer, standar aplikasi, atau spesifikasi, <b>bukan oleh inspektur</b>. Notasi: t = tebal, a = throat fillet, b = lebar muka las, h = tinggi/kedalaman cacat, d = diameter pori.</p></div>
+
+    <div class="sub" id="iso-calc">
+      <h3>🧮 Kalkulator ISO 5817</h3>
+      <div class="chk-wrap">
+        <div class="card">
+          <div class="slider-row"><label for="iso-sel">Jenis cacat</label><select id="iso-sel"></select></div>
+          <div class="iso-params"></div>
+        </div>
+        <div class="iso-out" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>ISO 5817 = rumus × ukuran, lalu dibatasi nilai maksimum.</li><li>B paling ketat, D paling longgar.</li><li>Crack: tidak boleh di semua level.</li></ul></div>
+  </div>
+</section>
+
+<!-- BAB 5 -->
+<section class="chapter" id="nasib-bab" data-title="5 · Satu Cacat, Beda Nasib">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· ±40 menit</span></div>
+      <h2>Satu cacat, beda nasib 🎭</h2>
+      <p class="lead">Cacat yang <b>sama persis</b> dinilai pakai 6 acuan. Pilih kasusnya dan lihat stempelnya.</p>
+    </div>
+    <div id="nasib">
+      <div class="nasib-chips"></div>
+      <div class="nasib-case"></div>
+      <div class="nasib-grid"></div>
+    </div>
+    <div class="callout fun reveal"><span class="ico">⚓</span><p><b class="tag">Kolom BKI</b>Menampilkan "CEK RULES" sampai instruktur mengisi angka dari BKI Rules edisi yang berlaku (lihat README). Di galangan, kriteria kelas dikonfirmasi bersama surveyor.</p></div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Keputusan = cacat + ukuran + acuan yang berlaku.</li><li>Ganti acuan, keputusan bisa berubah.</li></ul></div>
+  </div>
+</section>
+
+<!-- BAB 6 -->
+<section class="chapter" id="lab" data-title="6 · Inspeksi 3D FW-07">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 06 <span class="jp">· ±60 menit</span></div>
+      <h2>Praktik: inspeksi benda uji FW-07 ⚖️</h2>
+      <p class="lead">Benda uji yang sama dengan Misi 1, sekarang <b>dengan hasil ukur</b>. Pilih acuan, klik tiap cacat, lalu putuskan <b>Accept</b> atau <b>Reject</b>. Keputusanmu otomatis masuk ke laporan di Bab 8.</p>
+    </div>
+    <div class="callout reveal"><span class="ico">🧾</span><p><b class="tag arc">Data benda uji</b><span id="fw07-info"></span></p></div>
+    <div class="lab">
+      <div class="lab-stage needs-webgl" id="lab3-stage">
+        <div class="lab-hud"><span class="pill">⚖️ <b id="lab3-score">0/7 diputuskan</b></span></div>
+        <div class="lab-hint">drag = putar · scroll/pinch = zoom · klik cacat di model atau daftar</div>
+      </div>
+      <aside class="lab-side">
+        <label class="muted" for="lab3-code" style="font-size:.8rem;font-weight:700">ACUAN YANG BERLAKU</label>
+        <select id="lab3-code"></select>
+        <div class="lab-toggles">
+          <button class="toggle" type="button" data-lab3="markers" aria-pressed="false">📍 Tunjukkan semua</button>
+          <button class="toggle" type="button" data-lab3="reset">🎯 Reset kamera</button>
+        </div>
+        <div class="defect-info" id="lab3-info"><p class="muted" style="margin:0">Klik cacat untuk melihat lokasi &amp; hasil ukurnya.</p></div>
+        <div class="defect-list" id="lab3-list"></div>
+      </aside>
+    </div>
+    <div id="lab3-result"></div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Satu temuan reject = sambungan reject.</li><li>Ganti acuan di dropdown untuk melihat bedanya.</li></ul></div>
+  </div>
+</section>
+
+<!-- BAB 7 -->
+<section class="chapter" id="swipe-bab" data-title="7 · Speed Round">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 07 <span class="jp">· ±30 menit</span></div>
+      <h2>⚡ Speed round: Accept atau Reject?</h2>
+      <p class="lead">12 kartu, campuran AWS &amp; ISO. Geser kanan = <b style="color:var(--ok)">accept</b>, kiri = <b style="color:var(--bad)">reject</b>. Target: ≥ 10 benar.</p>
+    </div>
+    <div class="sub" id="swipe-ar" style="margin-top:0">
+      <div class="swipe-wrap">
+        <div>
+          <div class="swipe-deck" aria-live="polite" style="height:380px"></div>
+          <div class="swipe-btns"><button class="no" type="button">✗ Reject</button><button class="yes" type="button">Accept ✓</button></div>
+        </div>
+        <div>
+          <div class="feedback"><p class="muted">Penjelasan + batas + rujukan muncul di sini.</p></div>
+          <div class="score-line"><span>Benar: <b class="s-score">0</b></span><span>Sisa kartu: <b class="s-left">12</b></span></div>
+          <p class="muted" style="font-size:.85rem;margin-top:12px">Bingung? Buka <button class="icon-btn" type="button" data-bukusaku style="font-size:.8rem">📘 Buku Saku</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAB 8 -->
+<section class="chapter" id="laporan" data-title="8 · Laporan">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 08 <span class="jp">· ±30 menit</span></div>
+      <h2>Tulis laporannya 🗂️</h2>
+      <p class="lead">Keputusan yang tidak ditulis = tidak pernah ada. Lengkapi laporan inspeksi visual FW-07. Tabel temuan terisi otomatis dari keputusanmu di Bab 6.</p>
+    </div>
+    <form class="report" id="report" onsubmit="return false">
+      <h3>LAPORAN INSPEKSI VISUAL LAS</h3>
+      <div class="rep-sub">Visual Weld Inspection Report · latihan Program Microcredential Paket 3</div>
+      <div class="rep-grid">
+        <label>No. laporan<input name="no" data-label="No. laporan" placeholder="VT-001"></label>
+        <label>Tanggal<input name="tgl" type="date" data-label="Tanggal"></label>
+        <label>Proyek<input name="proyek" value="Latihan Paket 3" readonly></label>
+        <label>Joint<input name="joint" value="FW-07 (T-joint fillet)" readonly></label>
+        <label>WPS<input name="wps" value="WPS-FW-012 Rev. 1" readonly></label>
+        <label>Welder ID<input name="welder" value="W-23" readonly></label>
+        <label>Acuan penerimaan<input name="code" readonly></label>
+        <label>Alat ukur<input name="alat" data-label="Alat ukur" placeholder="mis. bridge cam gauge, fillet gauge, senter"></label>
+        <label>Inspektur<input name="insp" data-label="Inspektur" placeholder="nama kamu"></label>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>No</th><th>Temuan</th><th>Lokasi</th><th>Hasil ukur</th><th>Batas</th><th>Keputusan</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="rep-grid" style="margin-top:16px">
+        <label>Hasil sambungan<select name="hasil"><option value="">— pilih —</option><option>ACCEPT</option><option>REJECT</option></select></label>
+      </div>
+      <label>Tindak lanjut<textarea name="tl" rows="3" placeholder="mis. Terbitkan NCR. Crack & cacat yang ditolak di-repair sesuai prosedur repair, lalu inspeksi ulang VT (+ MT/PT sesuai ITP)."></textarea></label>
+      <div class="rep-actions">
+        <button class="btn small" type="button" data-rep-check>✅ Periksa laporan</button>
+        <button class="btn small ghost" type="button" data-rep-copy style="color:#1d1a16;border-color:#c9c0ae">📋 Salin ringkasan</button>
+        <button class="btn small ghost" type="button" data-rep-print style="color:#1d1a16;border-color:#c9c0ae">🖨️ Cetak / PDF</button>
+      </div>
+      <div class="rep-fb" aria-live="polite" style="margin-top:12px"></div>
+    </form>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Laporan: identitas joint &amp; dokumen, acuan + edisi, temuan (lokasi, ukuran, batas, keputusan), hasil, tindak lanjut.</li><li>Ada reject → NCR/repair → inspeksi ulang.</li></ul></div>
+  </div>
+</section>
+
+<!-- BAB 9 -->
+<section class="chapter" id="final3" data-title="9 · Kuis & Asesmen">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 09 <span class="jp">· ±20 menit</span></div>
+      <h2>Boss fight terakhir 🏁</h2>
+      <p class="lead">10 soal. Skor ≥ 80 → badge <b>Acceptance Ready</b> 🎯. Ini pemanasan untuk asesmen tanggal <b>8 Februari 2027</b>.</p>
+    </div>
+    <div class="quiz" id="quiz3"><div class="quiz-card"></div></div>
+    <div class="sub">
+      <h3>📋 Persiapan asesmen</h3>
+      <div class="grid c3" data-stagger>
+        <div class="card"><span class="emoji">🧭</span><h4>Role &amp; responsibilities</h4><p>Ulangi kuis Misi 1. Pahami Before–During–After, ITP, dokumen, dan etika.</p><a class="btn small ghost" href="misi-1.html#final">Buka Misi 1</a></div>
+        <div class="card"><span class="emoji">📘</span><h4>Codes &amp; standards</h4><p>Ulangi Scavenger Hunt sampai skor ≥ 80 dalam waktu &lt; 8 menit.</p><a class="btn small ghost" href="misi-2.html#hunt-bab">Buka Misi 2</a></div>
+        <div class="card"><span class="emoji">⚖️</span><h4>Acceptance criteria</h4><p>Inspeksi FW-07 dengan semua acuan (AWS statis, siklik, ISO B/C/D) sampai benar 7/7.</p><a class="btn small ghost" href="#lab">Ke Lab 3D</a></div>
+      </div>
+    </div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Selesai</span><h3 style="margin:0">Semua misi tuntas 🎉</h3><p class="muted" style="margin:4px 0 0">Cek koleksi badge-mu di tombol XP di pojok kanan atas.</p></div>
+      <a class="btn ghost" href="index.html">Kembali ke peta misi</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas</b> · Media pembelajaran Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Materi: Codes, Standards and Acceptance Criteria · Pengajar: NP Nurman Pamungkas.</p>
+    <p>Kriteria diringkas dari AWS D1.1/D1.1M:2020 &amp; ISO 5817:2014 untuk latihan, bukan teks asli. Benda uji FW-07 &amp; WPS adalah contoh fiktif. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku.</p>
+  </div>
+</footer>
+
+<div class="drawer wide" id="bukusaku" role="dialog" aria-modal="true" aria-label="Buku Saku kriteria penerimaan">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">📘 Buku Saku · kriteria visual</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="bs-tabs"><button class="bs-tab" type="button" data-k="aws">AWS D1.1</button><button class="bs-tab" type="button" data-k="prof">Profil las</button><button class="bs-tab" type="button" data-k="iso">ISO 5817</button><button class="bs-tab" type="button" data-k="bki">BKI</button></div>
+    <div class="bs-body"></div>
+    <p class="muted" style="font-size:.78rem;margin-top:10px">Ringkasan untuk latihan, bukan teks asli. Selalu cek edisi resmi yang berlaku.</p>
+  </div>
+</div>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge tersimpan di browser perangkat ini. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

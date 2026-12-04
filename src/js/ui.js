@@ -113,7 +113,7 @@ export function initChapters() {
     // XP kecil karena sudah membaca sampai bawah bab
     ScrollTrigger.create({
       trigger: c, start: 'bottom 95%', once: true,
-      onEnter: () => award(`read-${c.id}`, 5, `selesai baca: ${c.dataset.title}`),
+      onEnter: () => award(`read-${c.id}`, 5, '', true),
     });
   });
   if (fill) {

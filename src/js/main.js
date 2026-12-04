@@ -3,8 +3,12 @@ import { initGlossary, initReveal, initChapters, initPresentation, initDraw } fr
 import { createHero, createLab, DEFECTS } from './weld3d.js';
 import { initStory } from './story.js';
 import { initSwipe, initOrg, initSorter, initHeat, initITP, initSpot, initMatch, initChat, initQuiz } from './games.js';
+import { initBukuSaku } from './bukusaku.js';
+import { initMisi2 } from './misi2.js';
+import { initMisi3 } from './misi3.js';
 
 const $ = (s) => document.querySelector(s);
+const initMisi3NoLab = () => { try { initMisi3(); } catch (e) { console.warn(e); } };
 
 function webglOK() {
   try {
@@ -85,6 +89,11 @@ function boot() {
   initMatch($('#match'));
   initChat($('#chat'));
   initQuiz($('#quiz'));
+  initBukuSaku();
+  const page = document.body.dataset.page;
+  if (page === 'misi-2') { initMisi2(); initMatch($('#konflik'), { key: 'tq', badge: 'tq' }); }
+  if (page === 'misi-3' && has3d) initMisi3();
+  else if (page === 'misi-3') initMisi3NoLab();
 
   // tab Before / During / After
   const tabs = document.querySelectorAll('.phase-tab');
