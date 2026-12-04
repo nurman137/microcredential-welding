@@ -64,8 +64,8 @@ Fitur umum:
 | 3 · AWS D1.1 (±60') | Kriteria visual statis vs siklik | Pemeriksa undercut AWS |
 | 4 · ISO 5817 (±50') | Level B/C/D, rumus | Kalkulator ISO 5817 |
 | 5 · Satu Cacat, Beda Nasib (±40') | 6 kasus × 6 acuan (AWS statis/siklik, ISO B/C/D, BKI) | Kartu stempel |
-| 6 · Inspeksi 3D FW-07 (±60') | Benda uji 3D dengan hasil ukur | Pilih acuan → Accept/Reject tiap cacat |
-| 7 · Speed Round (±30') | 12 kartu campuran AWS & ISO | Swipe Accept/Reject |
+| 6 · Inspeksi 3D (±60') | Dua benda uji 3D dengan hasil ukur: FW-07 (fillet T-joint) & BW-02 (butt groove V) | Pilih benda uji & acuan → Accept/Reject tiap cacat |
+| 7 · Speed Round (±30') | 14 kartu campuran AWS & ISO, fillet & butt | Swipe Accept/Reject |
 | 8 · Laporan (±30') | Laporan inspeksi visual, otomatis terisi dari Bab 6 | Cek laporan, salin, cetak/PDF |
 | 9 · Kuis & Asesmen (±20') | 10 soal + persiapan asesmen | Kuis + badge |
 
@@ -88,6 +88,15 @@ Cara mengisi:
    porosity: { maxDia: 1.5, ref: '...' },
    ```
 3. Jalankan `npm run build`, lalu upload ulang folder `site/`.
+
+## Benda uji 3D
+
+| Kode | Sambungan | 7 cacat | Dipakai di |
+|---|---|---|---|
+| FW-07 | T-joint fillet, base 12 mm, web 10 mm, z = 10 mm | overlap, undercut, crack, porosity, convexity berlebih, spatter, arc strike | Misi 1 (kenali), Misi 3 (putuskan) |
+| BW-02 | Butt groove V (CJP), plat 12 mm, lebar muka 16 mm, misalignment 1 mm | reinforcement berlebih, misalignment, undercut, underfill, crack melintang, porosity, crater crack | Misi 1 (kenali), Misi 3 (putuskan) |
+
+Keduanya dibuat prosedural dengan three.js di `src/js/weld3d.js`, tanpa file model eksternal. Data hasil ukur ada di `src/js/rules.js` (`FW07`, `BW02`).
 
 ## Struktur
 
@@ -150,6 +159,7 @@ Isi teknis sudah disusun dengan hati-hati, tetapi beberapa hal sebaiknya dicocok
   - undersize fillet (2 / 2,5 / 3 mm; maks 10% panjang);
   - convexity (2 / 3 / 5 mm menurut lebar muka) dan reinforcement ≤ 3 mm;
   - inspeksi ≥ 48 jam untuk A514/A517/A709 HPS 100W;
+  - alignment sambungan butt: offset ≤ 10% tebal plat tertipis, maks 3 mm; underfill groove = profil tidak dapat diterima (dipakai BW-02);
   - nomor clause/tabel edisi 2020 (7.23, Tabel 8.1) vs edisi 2015 (Tabel 6.1).
 - **AWS D1.1 (Misi 1)**:
   - batas paparan udara elektroda E70XX (4 jam) beserta ketentuan redrying;
@@ -158,7 +168,7 @@ Isi teknis sudah disusun dengan hati-hati, tetapi beberapa hal sebaiknya dicocok
   - "crack = tidak diterima".
 - **ISO 17637**: 350 lx minimum (500 lx disarankan), jarak ≤ 600 mm, sudut ≥ 30°.
 - **ISO 6520-1**: nomor cacat 100, 2017, 5011/5012, 503, 506, 601, 602.
-- **ISO 5817:2014 Tabel 1 (t > 3 mm)**: undercut (0,05t / 0,1t / 0,2t; maks 0,5 / 0,5 / 1 mm), pori permukaan (B tidak boleh; 0,2a maks 2 / 0,3a maks 3 mm), convexity & excess weld metal (1 + 0,1/0,15/0,25·b), overlap (D: 0,2b), throat kurang, stray arc; crack tidak diizinkan di semua level.
+- **ISO 5817:2014 Tabel 1 (t > 3 mm)**: undercut (0,05t / 0,1t / 0,2t; maks 0,5 / 0,5 / 1 mm), pori permukaan (B tidak boleh; 0,2a maks 2 / 0,3a maks 3 mm), convexity & excess weld metal (1 + 0,1/0,15/0,25·b), overlap (D: 0,2b), throat kurang, stray arc; misalignment linear 507 (0,1t / 0,15t / 0,25t; maks 3 / 4 / 5 mm); groove kurang terisi 511 (0,05t / 0,1t / 0,2t; maks 0,5 / 1 / 2 mm); crater crack 104 (hanya boleh di D); crack tidak diizinkan di semua level.
 - **BKI Rules**: rujukan volume/bagian tentang pengelasan sengaja ditulis umum. Silakan tambahkan nama volume dan edisi yang dipakai.
 - **Sertifikasi** (IIW, AWS, CSWIP, BNSP): syarat detail bisa berubah. Nama skema LSP bisa disesuaikan.
 - **Kasus Kielland**: dirangkum dari laporan investigasi yang umum dikutip (212 orang di atas rig, 123 meninggal, retak fatigue dari las fillet dudukan hydrophone di brace D-6).
@@ -168,6 +178,5 @@ Ilustrasi dan model 3D dibuat sendiri, tidak memakai foto atau aset pihak lain. 
 ## Ide pengembangan berikutnya
 
 - Isi angka BKI di `rules.js`.
-- Benda uji 3D kedua untuk sambungan groove/butt (reinforcement, misalignment, root concavity).
 - Scan coupon hasil las peserta Paket 2 (fotogrametri HP) lalu tampilkan sebagai model 3D (GLB).
 - Bank soal latihan untuk asesmen 8 Feb 2027.

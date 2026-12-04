@@ -21,6 +21,9 @@ export const BKI_RULES = {
   spatter: null,
   undersize: null,
   reinforcement: null,
+  misalignment: null,
+  underfill: null,
+  cratercrack: null,
 };
 
 export const CODES = {
@@ -42,11 +45,15 @@ export const DEFECT_NAMES = {
   spatter: 'Spatter',
   undersize: 'Fillet kurang ukuran (undersize)',
   reinforcement: 'Reinforcement berlebih (groove/butt)',
+  misalignment: 'Misalignment (hi-lo) butt',
+  underfill: 'Underfill (groove kurang terisi)',
+  cratercrack: 'Crater crack',
 };
 
 const mm = (v) => `${String(+(+v).toFixed(2)).replace('.', ',')} mm`;
 const R_AWS = 'AWS D1.1:2020 Tabel 8.1';
 const R_AWS_PROF = 'AWS D1.1:2020 ketentuan profil las (7.23)';
+const R_AWS_ALIGN = 'AWS D1.1:2020 ketentuan alignment sambungan butt (Clause 7)';
 const R_ISO = (n) => `ISO 5817:2014 Tabel 1 · ref. ISO 6520-1 no. ${n}`;
 
 // Batas convexity fillet AWS berdasarkan lebar muka las W
@@ -101,17 +108,21 @@ export function evaluate(code, defect, p = {}) {
     }
 
     case 'porosity': {
+      if (isAWS && p.groove && p.cjpT) {
+        return { ok: (p.count ?? 1) === 0, limit: 'Butt CJP tegak lurus tegangan tarik: tidak boleh ada porositas terlihat', ref: R_AWS };
+      }
       if (code === 'aws-s') {
         const ok = (p.sum25 ?? 0) <= 10 && (p.sum300 ?? p.sum25 ?? 0) <= 20;
-        return { ok, limit: 'Jumlah diameter pori (≥ 1 mm) ≤ 10 mm per 25 mm dan ≤ 20 mm per 300 mm (fillet)', ref: R_AWS };
+        return { ok, limit: `Jumlah diameter pori (≥ 1 mm) ≤ 10 mm per 25 mm dan ≤ 20 mm per 300 mm (${p.groove ? 'groove' : 'fillet'})`, ref: R_AWS };
       }
       if (code === 'aws-c') {
         const ok = (p.count100 ?? 0) <= 1 && p.d <= 2.5;
-        return { ok, limit: 'Maks 1 pori per 100 mm, diameter ≤ 2,5 mm (fillet)', ref: R_AWS };
+        return { ok, limit: `Maks 1 pori per 100 mm, diameter ≤ 2,5 mm (${p.groove ? 'groove' : 'fillet'})`, ref: R_AWS };
       }
       if (lvl === 'B') return { ok: false, limit: 'Pori permukaan tidak diizinkan', ref: R_ISO('2017') };
-      const lim = lvl === 'C' ? Math.min(0.2 * p.a, 2) : Math.min(0.3 * p.a, 3);
-      return { ok: p.d <= lim + 1e-9, limit: `d ≤ ${lvl === 'C' ? '0,2' : '0,3'}·a, maks ${lvl === 'C' ? 2 : 3} mm → ${mm(lim)}`, ref: R_ISO('2017') };
+      const base = p.a ?? p.s; const sym = p.a != null ? 'a' : 's';
+      const lim = lvl === 'C' ? Math.min(0.2 * base, 2) : Math.min(0.3 * base, 3);
+      return { ok: p.d <= lim + 1e-9, limit: `d ≤ ${lvl === 'C' ? '0,2' : '0,3'}·${sym}, maks ${lvl === 'C' ? 2 : 3} mm → ${mm(lim)}`, ref: R_ISO('2017') };
     }
 
     case 'convexity': {
@@ -157,6 +168,29 @@ export function evaluate(code, defect, p = {}) {
       const txt = iso(lvl, 'h ≤ 1 + 0,1·b, maks 5', 'h ≤ 1 + 0,15·b, maks 7', 'h ≤ 1 + 0,25·b, maks 10');
       return { ok: p.h <= lim + 1e-9, limit: `${txt} → ${mm(lim)}`, ref: R_ISO('502') };
     }
+    case 'misalignment': {
+      if (isAWS) {
+        const lim = Math.min(0.1 * p.t, 3);
+        return { ok: p.h <= lim + 1e-9, limit: `Offset ≤ 10% tebal plat tertipis, maks 3 mm → ${mm(lim)}`, ref: R_AWS_ALIGN };
+      }
+      const lim = iso(lvl, Math.min(0.1 * p.t, 3), Math.min(0.15 * p.t, 4), Math.min(0.25 * p.t, 5));
+      const txt = iso(lvl, 'h ≤ 0,1·t, maks 3 mm', 'h ≤ 0,15·t, maks 4 mm', 'h ≤ 0,25·t, maks 5 mm');
+      return { ok: p.h <= lim + 1e-9, limit: `${txt} → ${mm(lim)}`, ref: R_ISO('507') };
+    }
+
+    case 'underfill': {
+      if (isAWS) return { ok: false, limit: 'Groove kurang terisi (underfill) termasuk profil yang tidak dapat diterima', ref: R_AWS_PROF };
+      const lim = iso(lvl, Math.min(0.05 * p.t, 0.5), Math.min(0.1 * p.t, 1), Math.min(0.2 * p.t, 2));
+      const txt = iso(lvl, 'cacat pendek: h ≤ 0,05·t, maks 0,5 mm', 'cacat pendek: h ≤ 0,1·t, maks 1 mm', 'cacat pendek: h ≤ 0,2·t, maks 2 mm');
+      return { ok: p.h <= lim + 1e-9 && p.short !== false, limit: `${txt} → ${mm(lim)}`, ref: R_ISO('511') };
+    }
+
+    case 'cratercrack':
+      if (isAWS) return { ok: false, limit: 'Crack tidak diterima berapa pun ukurannya; crater wajib terisi', ref: R_AWS };
+      return lvl === 'D'
+        ? { ok: true, limit: 'Diizinkan pada level D', ref: R_ISO('104') }
+        : { ok: false, limit: 'Tidak diizinkan', ref: R_ISO('104') };
+
     default:
       return { ok: null, limit: '—', ref: '' };
   }
@@ -186,5 +220,22 @@ export const FW07 = {
     convex: { defect: 'convexity', loc: '178–228 mm', meas: 'convexity 4,0 mm, lebar muka 14 mm', p: { h: 4, b: 14 } },
     spatter: { defect: 'spatter', loc: 'base plate & web, 135–195 mm', meas: '±60 butir', p: { spec: 'spatter wajib dibersihkan sebelum painting' } },
     arcstrike: { defect: 'arcstrike', loc: '30 mm dari ujung kiri, base plate', meas: 'bintik Ø ±4 mm', p: {} },
+  },
+};
+
+// ---- Kasus benda uji BW-02 (model 3D kedua) ----
+// Butt joint groove V, CJP, plat 12 mm, lebar muka las b ≈ 16 mm, panjang 260 mm
+export const BW02 = {
+  info: 'Benda uji BW-02 · butt joint groove V (CJP) · plat 12 mm · lebar muka las b ≈ 16 mm · panjang 260 mm',
+  ctx: 'Las butt tegak lurus tegangan tarik (berlaku untuk AWS statis & siklik). Kriteria undercut AWS siklik: anggota utama.',
+  joint: 'BW-02 (butt groove V, CJP)', wps: 'WPS-BW-005 Rev. 0', welder: 'W-31',
+  findings: {
+    reinf: { defect: 'reinforcement', loc: '168–226 mm dari ujung kiri, muka las', meas: 'tinggi 3,6 mm, lebar muka 16 mm', p: { h: 3.6, b: 16 } },
+    misalign: { defect: 'misalignment', loc: 'sepanjang sambungan', meas: 'beda tinggi 1,0 mm (plat 12 mm)', p: { h: 1.0, t: 12 } },
+    undercut: { defect: 'undercut', loc: '14–48 mm, toe plat kiri', meas: 'kedalaman 0,6 mm, panjang 34 mm', p: { h: 0.6, t: 12, len: 34, acc: 34, transverse: true } },
+    underfill: { defect: 'underfill', loc: '64–106 mm, muka las', meas: 'muka las 0,8 mm di bawah permukaan plat, panjang 20 mm', p: { h: 0.8, t: 12, short: true } },
+    tcrack: { defect: 'crack', loc: '126 mm, melintang las', meas: 'retak melintang ±12 mm', p: {} },
+    porosity: { defect: 'porosity', loc: '234–239 mm, muka las', meas: '2 pori; Ø terbesar 1,2 mm', p: { d: 1.2, sum25: 1.2, sum300: 1.2, count100: 2, count: 2, s: 12, groove: true, cjpT: true } },
+    cratercrack: { defect: 'cratercrack', loc: 'ujung kanan las (254 mm)', meas: 'retak bintang ±3 mm di kawah', p: {} },
   },
 };

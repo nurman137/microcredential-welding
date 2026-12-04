@@ -7,7 +7,8 @@ export const BADGES = {
   peta: { ico: '🗺️', name: 'Paham Peta Proyek', desc: 'Membuka semua peran di peta organisasi.' },
   bda: { ico: '⏱️', name: 'BDA Master', desc: 'Menyortir semua tugas Before–During–After.' },
   heat: { ico: '🔥', name: 'Heat Input Hacker', desc: 'Mencoba kalkulator heat input sampai keluar dan masuk rentang WPS.' },
-  elang: { ico: '🦅', name: 'Mata Elang', desc: 'Menemukan ke-7 cacat di model 3D.' },
+  elang: { ico: '🦅', name: 'Mata Elang', desc: 'Menemukan ke-7 cacat di benda uji fillet FW-07.' },
+  elang2: { ico: '🔭', name: 'Mata Elang Butt', desc: 'Menemukan ke-7 cacat di benda uji butt BW-02.' },
   detektif: { ico: '🕵️', name: 'Detektif WPS', desc: 'Menemukan semua ketidaksesuaian di catatan lapangan.' },
   itp: { ico: '🚦', name: 'Penjaga Hold Point', desc: 'Menjalankan simulasi ITP sampai selesai.' },
   code: { ico: '📘', name: 'Melek Code', desc: 'Menjawab benar semua soal "Pakai code yang mana?"' },
@@ -20,7 +21,7 @@ export const BADGES = {
   reader: { ico: '📘', name: 'Code Reader', desc: 'Skor kuis akhir Misi 2 ≥ 80.' },
   ukur: { ico: '📏', name: 'Tangan Presisi', desc: 'Menyelesaikan semua simulasi pengukuran.' },
   hakim: { ico: '⚖️', name: 'Hakim Las', desc: 'Semua keputusan benar di inspeksi 3D FW-07.' },
-  ar: { ico: '🃏', name: 'Accept/Reject Pro', desc: 'Benar ≥ 10 dari 12 di swipe Accept/Reject.' },
+  ar: { ico: '🃏', name: 'Accept/Reject Pro', desc: 'Benar ≥ 11 dari 14 di swipe Accept/Reject.' },
   reporter: { ico: '🗂️', name: 'Laporan Rapi', desc: 'Laporan inspeksi lengkap & konsisten.' },
   ready: { ico: '🎯', name: 'Acceptance Ready', desc: 'Skor kuis akhir Misi 3 ≥ 80.' },
 };

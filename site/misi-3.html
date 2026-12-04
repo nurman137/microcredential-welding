@@ -218,17 +218,20 @@
 </section>
 
 <!-- BAB 6 -->
-<section class="chapter" id="lab" data-title="6 · Inspeksi 3D FW-07">
+<section class="chapter" id="lab" data-title="6 · Inspeksi 3D">
   <div class="wrap">
     <div class="chapter-head reveal">
       <div class="chapter-num">Bab 06 <span class="jp">· ±60 menit</span></div>
-      <h2>Praktik: inspeksi benda uji FW-07 ⚖️</h2>
-      <p class="lead">Benda uji yang sama dengan Misi 1, sekarang <b>dengan hasil ukur</b>. Pilih acuan, klik tiap cacat, lalu putuskan <b>Accept</b> atau <b>Reject</b>. Keputusanmu otomatis masuk ke laporan di Bab 8.</p>
+      <h2>Praktik: inspeksi benda uji 3D ⚖️</h2>
+      <p class="lead">Dua benda uji, sekarang <b>dengan hasil ukur</b>: <b>FW-07</b> (fillet T-joint) dan <b>BW-02</b> (butt groove V). Pilih benda uji dan acuan, klik tiap cacat, lalu putuskan <b>Accept</b> atau <b>Reject</b>. Keputusanmu otomatis masuk ke laporan di Bab 8.</p>
+    <div class="spec-switch reveal"><button class="toggle" type="button" data-spec3="fw07" aria-pressed="true">FW-07 · fillet T-joint</button><button class="toggle" type="button" data-spec3="bw02" aria-pressed="false">BW-02 · butt groove V</button></div>
     </div>
     <div class="callout reveal"><span class="ico">🧾</span><p><b class="tag arc">Data benda uji</b><span id="fw07-info"></span></p></div>
     <div class="lab">
-      <div class="lab-stage needs-webgl" id="lab3-stage">
+      <div class="lab-stages">
         <div class="lab-hud"><span class="pill">⚖️ <b id="lab3-score">0/7 diputuskan</b></span></div>
+        <div class="lab-stage needs-webgl" id="lab3-stage"></div>
+        <div class="lab-stage needs-webgl" id="lab3-stage-bw" hidden></div>
         <div class="lab-hint">drag = putar · scroll/pinch = zoom · klik cacat di model atau daftar</div>
       </div>
       <aside class="lab-side">
@@ -253,7 +256,7 @@
     <div class="chapter-head reveal">
       <div class="chapter-num">Bab 07 <span class="jp">· ±30 menit</span></div>
       <h2>⚡ Speed round: Accept atau Reject?</h2>
-      <p class="lead">12 kartu, campuran AWS &amp; ISO. Geser kanan = <b style="color:var(--ok)">accept</b>, kiri = <b style="color:var(--bad)">reject</b>. Target: ≥ 10 benar.</p>
+      <p class="lead">14 kartu, campuran AWS &amp; ISO, fillet &amp; butt. Geser kanan = <b style="color:var(--ok)">accept</b>, kiri = <b style="color:var(--bad)">reject</b>. Target: ≥ 11 benar.</p>
     </div>
     <div class="sub" id="swipe-ar" style="margin-top:0">
       <div class="swipe-wrap">
@@ -263,7 +266,7 @@
         </div>
         <div>
           <div class="feedback"><p class="muted">Penjelasan + batas + rujukan muncul di sini.</p></div>
-          <div class="score-line"><span>Benar: <b class="s-score">0</b></span><span>Sisa kartu: <b class="s-left">12</b></span></div>
+          <div class="score-line"><span>Benar: <b class="s-score">0</b></span><span>Sisa kartu: <b class="s-left">14</b></span></div>
           <p class="muted" style="font-size:.85rem;margin-top:12px">Bingung? Buka <button class="icon-btn" type="button" data-bukusaku style="font-size:.8rem">📘 Buku Saku</button></p>
         </div>
       </div>
@@ -277,7 +280,7 @@
     <div class="chapter-head reveal">
       <div class="chapter-num">Bab 08 <span class="jp">· ±30 menit</span></div>
       <h2>Tulis laporannya 🗂️</h2>
-      <p class="lead">Keputusan yang tidak ditulis = tidak pernah ada. Lengkapi laporan inspeksi visual FW-07. Tabel temuan terisi otomatis dari keputusanmu di Bab 6.</p>
+      <p class="lead">Keputusan yang tidak ditulis = tidak pernah ada. Lengkapi laporan inspeksi visual untuk benda uji yang sedang dipilih di Bab 6 (<b class="rep-joint">FW-07</b>). Tabel temuan terisi otomatis dari keputusanmu di sana.</p>
     </div>
     <form class="report" id="report" onsubmit="return false">
       <h3>LAPORAN INSPEKSI VISUAL LAS</h3>
@@ -328,7 +331,7 @@
       <div class="grid c3" data-stagger>
         <div class="card"><span class="emoji">🧭</span><h4>Role &amp; responsibilities</h4><p>Ulangi kuis Misi 1. Pahami Before–During–After, ITP, dokumen, dan etika.</p><a class="btn small ghost" href="misi-1.html#final">Buka Misi 1</a></div>
         <div class="card"><span class="emoji">📘</span><h4>Codes &amp; standards</h4><p>Ulangi Scavenger Hunt sampai skor ≥ 80 dalam waktu &lt; 8 menit.</p><a class="btn small ghost" href="misi-2.html#hunt-bab">Buka Misi 2</a></div>
-        <div class="card"><span class="emoji">⚖️</span><h4>Acceptance criteria</h4><p>Inspeksi FW-07 dengan semua acuan (AWS statis, siklik, ISO B/C/D) sampai benar 7/7.</p><a class="btn small ghost" href="#lab">Ke Lab 3D</a></div>
+        <div class="card"><span class="emoji">⚖️</span><h4>Acceptance criteria</h4><p>Inspeksi FW-07 dan BW-02 dengan semua acuan (AWS statis, siklik, ISO B/C/D) sampai benar 7/7.</p><a class="btn small ghost" href="#lab">Ke Lab 3D</a></div>
       </div>
     </div>
     <div class="next-mission reveal">
@@ -343,7 +346,7 @@
   <div class="wrap">
     <p><b>MataLas</b> · Media pembelajaran Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
     <p>Materi: Codes, Standards and Acceptance Criteria · Pengajar: NP Nurman Pamungkas.</p>
-    <p>Kriteria diringkas dari AWS D1.1/D1.1M:2020 &amp; ISO 5817:2014 untuk latihan, bukan teks asli. Benda uji FW-07 &amp; WPS adalah contoh fiktif. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku.</p>
+    <p>Kriteria diringkas dari AWS D1.1/D1.1M:2020 &amp; ISO 5817:2014 untuk latihan, bukan teks asli. Benda uji FW-07, BW-02 &amp; WPS adalah contoh fiktif. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku.</p>
   </div>
 </footer>
 

@@ -455,10 +455,13 @@
 
     <div class="sub">
       <h3>🦅 Lab 3D: Berburu cacat las</h3>
-      <p class="muted">Ada <b>7 cacat</b> tersembunyi di benda uji ini. Putar (drag), zoom (scroll/pinch), lalu <b>klik langsung di lokasi cacat</b> untuk menemukannya. Mentok? Klik nama cacat di daftar.</p>
+      <p class="muted">Ada <b>dua benda uji</b>: FW-07 (fillet T-joint) dan BW-02 (butt groove V), masing-masing dengan <b>7 cacat</b> tersembunyi. Putar (drag), zoom (scroll/pinch), lalu <b>klik langsung di lokasi cacat</b> untuk menemukannya. Mentok? Klik nama cacat di daftar.</p>
+      <div class="spec-switch"><button class="toggle" type="button" data-spec1="fw07" aria-pressed="true">FW-07 · fillet T-joint</button><button class="toggle" type="button" data-spec1="bw02" aria-pressed="false">BW-02 · butt groove V</button></div>
       <div class="lab">
-        <div class="lab-stage needs-webgl" id="lab-stage">
+        <div class="lab-stages">
           <div class="lab-hud"><span class="pill">🦅 Ditemukan: <b id="found-count">0/7</b></span></div>
+          <div class="lab-stage needs-webgl" id="lab-stage"></div>
+          <div class="lab-stage needs-webgl" id="lab-stage-bw" hidden></div>
           <div class="lab-hint">drag = putar · scroll/pinch = zoom · klik kanan/2 jari = geser</div>
         </div>
         <aside class="lab-side">

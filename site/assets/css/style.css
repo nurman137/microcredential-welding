@@ -770,3 +770,11 @@ body.present .present-badge { display: inline-flex; }
   #report { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; }
   .rep-actions, .rep-fb { display: none !important; }
 }
+
+/* Benda uji ganda */
+.spec-switch { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
+.spec-switch .toggle { font-size: .95rem; padding: 9px 16px; }
+.lab-stages { position: relative; min-height: 520px; background: radial-gradient(circle at 50% 40%, #1d2838, #0a0d12 75%); }
+.lab-stages .lab-stage { position: absolute; inset: 0; min-height: 0; background: none; }
+.lab-stages .lab-stage[hidden] { display: none; }
+.lab-stages .lab-hud, .lab-stages .lab-hint { z-index: 5; }

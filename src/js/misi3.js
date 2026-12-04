@@ -2,8 +2,8 @@
 import gsap from 'gsap';
 import { award, badge, toast } from './xp.js';
 import { initQuiz, initSwipe } from './games.js';
-import { evaluate, CODES, DEFECT_NAMES, FW07 } from './rules.js';
-import { createLab, DEFECTS } from './weld3d.js';
+import { evaluate, CODES, DEFECT_NAMES, FW07, BW02 } from './rules.js';
+import { createLab, DEFECTS, DEFECTS_BW } from './weld3d.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -220,67 +220,91 @@ function initNasib(root) {
   show(0);
 }
 
-// ---------- Lab 3D: inspeksi FW-07 ----------
-const decisions = {};
+// ---------- Lab 3D: inspeksi FW-07 & BW-02 ----------
+const SPEC = {
+  fw07: { data: FW07, list: DEFECTS, label: 'FW-07', joint: 'FW-07 (T-joint fillet)', wps: 'WPS-FW-012 Rev. 1', welder: 'W-23', stage: '#lab3-stage' },
+  bw02: { data: BW02, list: DEFECTS_BW, label: 'BW-02', joint: BW02.joint, wps: BW02.wps, welder: BW02.welder, stage: '#lab3-stage-bw' },
+};
+let spec = 'fw07';
+const decisionsBy = { fw07: {}, bw02: {} };
+const dec = () => decisionsBy[spec];
+const cur = () => SPEC[spec];
 let labCode = 'aws-s';
 const reportListeners = [];
 function initLab3() {
-  const stage = $('#lab3-stage'); if (!stage) return;
+  if (!$('#lab3-stage')) return;
   const info = $('#lab3-info'); const list = $('#lab3-list'); const score = $('#lab3-score'); const sel = $('#lab3-code');
+  const infoBox = $('#fw07-info');
   sel.innerHTML = Object.entries(CODES).map(([k, c]) => `<option value="${k}">${c.name}</option>`).join('');
+  const labs = {};
   let current = null;
+  const lab = () => labs[spec];
   function renderList() {
+    const S = cur(); const D = dec();
     let right = 0; let n = 0;
-    list.innerHTML = DEFECTS.map((d, i) => {
-      const dec = decisions[d.id];
+    list.innerHTML = S.list.map((d, i) => {
+      const x = D[d.id];
       let st = '<span class="lock">🔍</span>';
-      if (dec) { n++; if (dec.correct) right++; st = `<span class="dchip ${dec.choice ? 'ok' : 'bad'}">${dec.choice ? 'ACC' : 'REJ'}</span>`; }
-      return `<button type="button" class="defect-btn ${dec ? 'found' : ''} ${current === d.id ? 'active' : ''}" data-id="${d.id}"><span class="num">${i + 1}</span><span><b>${d.name}</b><br><small>${FW07.findings[d.id].loc}</small></span>${st}</button>`;
+      if (x) { n++; if (x.correct) right++; st = `<span class="dchip ${x.choice ? 'ok' : 'bad'}">${x.choice ? 'ACC' : 'REJ'}</span>`; }
+      return `<button type="button" class="defect-btn ${x ? 'found' : ''} ${current === d.id ? 'active' : ''}" data-id="${d.id}"><span class="num">${i + 1}</span><span><b>${d.name}</b><br><small>${S.data.findings[d.id].loc}</small></span>${st}</button>`;
     }).join('');
-    score.textContent = `${n}/7 diputuskan`;
+    score.textContent = `${S.label}: ${n}/7 diputuskan`;
     if (n === 7 && labCode !== 'bki') {
       const allRight = right === 7;
-      $('#lab3-result').innerHTML = `<div class="callout ${allRight ? 'ok' : 'red'}"><span class="ico">${allRight ? '⚖️' : '📌'}</span><p><b class="tag">${right}/7 keputusan benar</b>${allRight ? 'Semua tepat! ' : 'Cek lagi yang salah (klik item di daftar). '}Kesimpulan untuk FW-07: <b>REJECT</b>. Satu crack saja sudah cukup membuat sambungan ditolak dan wajib repair.</p></div>`;
-      if (allRight) { award(`lab3-${labCode}`, 40, `inspeksi FW-07 (${CODES[labCode].short})`); badge('hakim'); }
+      $('#lab3-result').innerHTML = `<div class="callout ${allRight ? 'ok' : 'red'}"><span class="ico">${allRight ? '⚖️' : '📌'}</span><p><b class="tag">${right}/7 keputusan benar</b>${allRight ? 'Semua tepat! ' : 'Cek lagi yang salah (klik item di daftar). '}Kesimpulan untuk ${S.label}: <b>REJECT</b>. Ada crack, dan satu crack saja sudah cukup membuat sambungan ditolak dan wajib repair.</p></div>`;
+      if (allRight) { award(`lab3-${spec}-${labCode}`, 40, `inspeksi ${S.label} (${CODES[labCode].short})`); badge('hakim'); }
     } else $('#lab3-result').innerHTML = '';
     reportListeners.forEach((fn) => fn());
   }
   function showInfo(id) {
     current = id;
-    const f = FW07.findings[id]; const d = DEFECTS.find((x) => x.id === id);
-    const dec = decisions[id];
+    const S = cur();
+    const f = S.data.findings[id]; const d = S.list.find((x) => x.id === id);
+    const x = dec()[id];
     let body = `<h4>${d.name}</h4><span class="iso">${d.iso}</span><dl><dt>Lokasi</dt><dd>${f.loc}</dd><dt>Hasil ukur</dt><dd><b>${f.meas}</b></dd></dl>`;
-    if (dec) {
+    if (x) {
       const r = evaluate(labCode, f.defect, f.p);
-      body += `<div class="callout ${dec.correct ? 'ok' : 'red'}" style="margin:12px 0 0"><span class="ico">${dec.correct ? '✅' : '❌'}</span><p><b class="tag">${r.ok === null ? 'Cek rules BKI' : (r.ok ? 'Seharusnya ACCEPT' : 'Seharusnya REJECT')}</b>${r.limit}<br><span class="muted">${r.ref}</span>${r.note ? `<br><span class="muted">${r.note}</span>` : ''}</p></div>`;
+      body += `<div class="callout ${x.correct ? 'ok' : 'red'}" style="margin:12px 0 0"><span class="ico">${x.correct ? '✅' : '❌'}</span><p><b class="tag">${r.ok === null ? 'Cek rules BKI' : (r.ok ? 'Seharusnya ACCEPT' : 'Seharusnya REJECT')}</b>${r.limit}<br><span class="muted">${r.ref}</span>${r.note ? `<br><span class="muted">${r.note}</span>` : ''}</p></div>`;
     }
     body += `<div class="dec-btns"><button type="button" class="btn small ok-btn" data-v="1">✓ Accept</button><button type="button" class="btn small bad-btn" data-v="0">✗ Reject</button></div>`;
     info.innerHTML = body;
     $$('.dec-btns button', info).forEach((b) => b.onclick = () => {
       const r = evaluate(labCode, f.defect, f.p);
       const choice = b.dataset.v === '1';
-      decisions[id] = { choice, correct: r.ok === null ? null : choice === r.ok };
-      if (decisions[id].correct) award(`lab3d-${labCode}-${id}`, 5, '');
+      dec()[id] = { choice, correct: r.ok === null ? null : choice === r.ok };
+      if (dec()[id].correct) award(`lab3d-${spec}-${labCode}-${id}`, 5, '');
       showInfo(id); renderList();
     });
   }
-  const lab = createLab(stage, {
-    onSelect(d) { lab.markFound(d.id); showInfo(d.id); renderList(); },
-  });
-  list.addEventListener('click', (e) => { const b = e.target.closest('.defect-btn'); if (b) lab.select(b.dataset.id, false); });
+  function show(k) {
+    spec = k; current = null;
+    $$('[data-spec3]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.spec3 === k));
+    Object.values(SPEC).forEach((S) => { $(S.stage).hidden = S !== SPEC[k]; });
+    if (!labs[k]) {
+      const S = SPEC[k];
+      const l = createLab($(S.stage), { onSelect(d) { l.markFound(d.id); showInfo(d.id); renderList(); } }, { specimen: k });
+      labs[k] = l;
+    }
+    const mk = $('[data-lab3="markers"]'); if (mk) { mk.setAttribute('aria-pressed', 'false'); }
+    if (infoBox) infoBox.textContent = `${cur().data.info}. ${cur().data.ctx}`;
+    info.innerHTML = '<p class="muted" style="margin:0">Klik cacat untuk melihat lokasi &amp; hasil ukurnya.</p>';
+    renderList();
+  }
+  list.addEventListener('click', (e) => { const b = e.target.closest('.defect-btn'); if (b) lab().select(b.dataset.id, false); });
   sel.addEventListener('change', () => {
     labCode = sel.value;
-    Object.keys(decisions).forEach((k) => delete decisions[k]);
+    Object.values(decisionsBy).forEach((D) => Object.keys(D).forEach((k) => delete D[k]));
     if (labCode === 'bki') toast('BKI: angka batas diisi instruktur dari rules edisi yang berlaku.');
     if (current) showInfo(current);
     renderList();
   });
-  $$('[data-lab3]', document).forEach((t) => t.addEventListener('click', () => {
-    if (t.dataset.lab3 === 'reset') return lab.reset();
+  $$('[data-lab3]').forEach((t) => t.addEventListener('click', () => {
+    if (t.dataset.lab3 === 'reset') return lab().reset();
     const on = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', on);
-    if (t.dataset.lab3 === 'markers') lab.showAll(on);
+    if (t.dataset.lab3 === 'markers') lab().showAll(on);
   }));
-  renderList();
+  $$('[data-spec3]').forEach((b) => b.addEventListener('click', () => { show(b.dataset.spec3); award(`spec3-${b.dataset.spec3}`, 5, ''); }));
+  show('fw07');
 }
 
 // ---------- Swipe Accept / Reject ----------
@@ -301,17 +325,23 @@ const AR = [
   card('Plat 10 mm. Undercut 0,8 mm.', 'iso-D', 'undercut', { t: 10, h: 0.8 }),
   card('Fillet a = 5 mm. Satu pori permukaan Ø 1,2 mm.', 'iso-D', 'porosity', { a: 5, d: 1.2 }),
   card('Fillet lebar muka 10 mm. Overlap 0,5 mm.', 'iso-C', 'overlap', { b: 10, h: 0.5 }),
+  card('Butt plat 10 mm. Misalignment (hi-lo) 1,5 mm.', 'aws-s', 'misalignment', { t: 10, h: 1.5 }),
+  card('Butt plat 12 mm. Muka las 0,8 mm di bawah permukaan plat (cacat pendek).', 'iso-C', 'underfill', { t: 12, h: 0.8, short: true }),
 ];
 
 // ---------- Laporan inspeksi ----------
 function initReport(root) {
   if (!root) return;
   const tbody = $('tbody', root); const fb = $('.rep-fb', root); const codeOut = $('[name="code"]', root);
+  const set = (n, v) => { const el = $(`[name="${n}"]`, root); if (el) el.value = v; };
   function fill() {
+    const S = cur(); const D = dec();
     codeOut.value = CODES[labCode].name;
-    tbody.innerHTML = DEFECTS.map((d, i) => {
-      const f = FW07.findings[d.id]; const dec = decisions[d.id]; const r = evaluate(labCode, f.defect, f.p);
-      return `<tr><td>${i + 1}</td><td>${d.name}</td><td>${f.loc}</td><td>${f.meas}</td><td>${r.limit}</td><td class="${dec ? (dec.choice ? 'ok' : 'bad') : ''}">${dec ? (dec.choice ? 'ACCEPT' : 'REJECT') : '<span class="muted">belum</span>'}</td></tr>`;
+    set('joint', S.joint); set('wps', S.wps); set('welder', S.welder);
+    const t = $('.rep-joint', root); if (t) t.textContent = S.label;
+    tbody.innerHTML = S.list.map((d, i) => {
+      const f = S.data.findings[d.id]; const x = D[d.id]; const r = evaluate(labCode, f.defect, f.p);
+      return `<tr><td>${i + 1}</td><td>${d.name}</td><td>${f.loc}</td><td>${f.meas}</td><td>${r.limit}</td><td class="${x ? (x.choice ? 'ok' : 'bad') : ''}">${x ? (x.choice ? 'ACCEPT' : 'REJECT') : '<span class="muted">belum</span>'}</td></tr>`;
     }).join('');
   }
   reportListeners.push(fill);
@@ -319,27 +349,29 @@ function initReport(root) {
   $('[name="tgl"]', root).value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
   fill();
   $('[data-rep-check]', root).onclick = () => {
+    const D = dec(); const S = cur();
     const issues = [];
     ['no', 'tgl', 'insp', 'alat'].forEach((n) => { if (!$(`[name="${n}"]`, root).value.trim()) issues.push(`Kolom "${$(`[name="${n}"]`, root).dataset.label}" masih kosong.`); });
-    const n = Object.keys(decisions).length;
-    if (n < 7) issues.push(`Baru ${n}/7 temuan yang diputuskan di Lab 3D. Selesaikan dulu.`);
-    const wrong = Object.entries(decisions).filter(([, d]) => d.correct === false).length;
+    const n = Object.keys(D).length;
+    if (n < 7) issues.push(`Baru ${n}/7 temuan ${S.label} yang diputuskan di Lab 3D. Selesaikan dulu.`);
+    const wrong = Object.values(D).filter((d) => d.correct === false).length;
     if (wrong) issues.push(`${wrong} keputusan temuan tidak sesuai kriteria ${CODES[labCode].short}. Cek lagi di Lab 3D.`);
     const overall = $('[name="hasil"]', root).value;
-    const anyRej = Object.values(decisions).some((d) => d.choice === false);
+    const anyRej = Object.values(D).some((d) => d.choice === false);
     if (!overall) issues.push('Hasil akhir sambungan belum dipilih.');
     else if (overall === 'ACCEPT' && anyRej) issues.push('Ada temuan REJECT, jadi hasil akhir sambungan tidak bisa ACCEPT.');
     if ($('[name="tl"]', root).value.trim().length < 15) issues.push('Tulis tindak lanjut yang jelas (mis. NCR/repair, metode, inspeksi ulang).');
     fb.innerHTML = issues.length
       ? `<div class="callout red"><span class="ico">📝</span><p><b class="tag">Perlu dilengkapi</b>${issues.map((x) => `• ${x}`).join('<br>')}</p></div>`
       : '<div class="callout ok"><span class="ico">🗂️</span><p><b class="tag">Laporan rapi!</b>Lengkap, konsisten, dan sesuai kriteria. Siap ditandatangani.</p></div>';
-    if (!issues.length) { award('report', 40, 'laporan inspeksi'); badge('reporter'); }
+    if (!issues.length) { award(`report-${spec}`, 40, `laporan inspeksi ${S.label}`); badge('reporter'); }
   };
   $('[data-rep-print]', root).onclick = () => { try { window.print(); } catch (e) { toast('Cetak tidak tersedia di tampilan ini.'); } };
   $('[data-rep-copy]', root).onclick = async () => {
     const get = (n) => $(`[name="${n}"]`, root).value;
-    const lines = [`LAPORAN INSPEKSI VISUAL ${get('no')}`, `Tanggal: ${get('tgl')} · Joint: FW-07 · Acuan: ${get('code')}`, `Inspektur: ${get('insp')} · Alat: ${get('alat')}`, '',
-      ...DEFECTS.map((d, i) => `${i + 1}. ${d.name} | ${FW07.findings[d.id].loc} | ${FW07.findings[d.id].meas} | ${decisions[d.id] ? (decisions[d.id].choice ? 'ACCEPT' : 'REJECT') : '-'}`),
+    const S = cur(); const D = dec();
+    const lines = [`LAPORAN INSPEKSI VISUAL ${get('no')}`, `Tanggal: ${get('tgl')} · Joint: ${S.joint} · Acuan: ${get('code')}`, `Inspektur: ${get('insp')} · Alat: ${get('alat')}`, '',
+      ...S.list.map((d, i) => `${i + 1}. ${d.name} | ${S.data.findings[d.id].loc} | ${S.data.findings[d.id].meas} | ${D[d.id] ? (D[d.id].choice ? 'ACCEPT' : 'REJECT') : '-'}`),
       '', `HASIL: ${get('hasil') || '-'}`, `Tindak lanjut: ${get('tl')}`];
     try { await navigator.clipboard.writeText(lines.join('\n')); toast('Ringkasan laporan disalin 📋'); } catch (e) { toast('Gagal menyalin. Pilih teksnya manual ya.'); }
   };
@@ -360,7 +392,6 @@ const QUIZ3 = [
 ];
 
 export function initMisi3() {
-  const fi = $('#fw07-info'); if (fi) fi.textContent = `${FW07.info}. ${FW07.ctx}`;
   initPoll($('#poll'));
   initUndercutSim($('#sim-uc'));
   initFilletSim($('#sim-fg'));
@@ -368,7 +399,7 @@ export function initMisi3() {
   initIsoCalc($('#iso-calc'));
   initNasib($('#nasib'));
   initLab3();
-  initSwipe($('#swipe-ar'), AR, { yes: 'ACCEPT ✓', no: 'REJECT ✗', yesTxt: 'ACCEPT.', noTxt: 'REJECT.', key: 'ar', badge: 'ar', pass: 10, hint: '← geser: reject · geser: accept →' });
+  initSwipe($('#swipe-ar'), AR, { yes: 'ACCEPT ✓', no: 'REJECT ✗', yesTxt: 'ACCEPT.', noTxt: 'REJECT.', key: 'ar', badge: 'ar', pass: 11, hint: '← geser: reject · geser: accept →' });
   initReport($('#report'));
   initQuiz($('#quiz3'), QUIZ3, { key: 'quiz3-pass', badge: 'ready', title: 'Acceptance Ready', mission: 'Misi 3 selesai · siap asesmen acceptance criteria' });
 }

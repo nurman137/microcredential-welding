@@ -40,10 +40,9 @@ function noiseCanvas(w, h, base, speck, draw) {
 }
 
 // pita warna "heat tint" di dekat las (jerami → biru → abu)
-function tintBand(g, w, h, from, to, dir) {
-  const grad = dir === 'down'
-    ? g.createLinearGradient(0, h * from, 0, h * to)
-    : g.createLinearGradient(0, h * to, 0, h * from);
+function tintBand(g, w, h, from, to) {
+  // kuat di `from` (dekat las), memudar ke arah `to`
+  const grad = g.createLinearGradient(0, h * from, 0, h * to);
   grad.addColorStop(0, 'rgba(50,36,28,0.8)');
   grad.addColorStop(0.2, 'rgba(110,76,42,0.5)');
   grad.addColorStop(0.4, 'rgba(150,118,60,0.3)');
@@ -380,7 +379,7 @@ export const DEFECTS = [
   },
 ];
 
-export function createLab(container, ui) {
+export function createLab(container, ui, opts = {}) {
   const { renderer, scene } = setupRenderer(container);
   const labelRenderer = new CSS2DRenderer();
   labelRenderer.domElement.style.position = 'absolute';
@@ -397,13 +396,11 @@ export function createLab(container, ui) {
   controls.maxDistance = 520;
   controls.maxPolarAngle = Math.PI * 0.62;
 
+  const butt = opts.specimen === 'bw02';
+  const LIST = butt ? DEFECTS_BW : DEFECTS;
   const model = new THREE.Group();
   scene.add(model);
-  model.add(buildPlates());
-  const profile = makeProfile({ convex: 0.9, convexRegion: { a: 48, b: 98, amount: 3.4 } });
   const beadMat = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.6, roughness: 0.5, side: THREE.DoubleSide });
-  model.add(new THREE.Mesh(buildBead(profile), beadMat));
-
   const dark = new THREE.MeshStandardMaterial({ color: '#0d0907', roughness: 0.95, metalness: 0.1 });
   const proxies = [];
   const markers = {};
@@ -416,6 +413,11 @@ export function createLab(container, ui) {
     proxies.push(m);
   }
 
+  let profile = null;
+  if (!butt) {
+    model.add(buildPlates());
+    profile = makeProfile({ convex: 0.9, convexRegion: { a: 48, b: 98, amount: 3.4 } });
+    model.add(new THREE.Mesh(buildBead(profile), beadMat));
   // --- 1. Overlap (di toe bawah, x -120..-90)
   {
     const pts = [];
@@ -518,8 +520,12 @@ export function createLab(container, ui) {
     addProxy('arcstrike', [16, 4, 16], [-100, 1, 48]);
   }
 
+  } else {
+    buildButtSpecimen(model, addProxy, beadMat, dark);
+  }
+
   // --- marker bernomor (CSS2D)
-  DEFECTS.forEach((d, i) => {
+  LIST.forEach((d, i) => {
     const el = document.createElement('div');
     el.className = 'marker3d';
     el.textContent = i + 1;
@@ -536,6 +542,22 @@ export function createLab(container, ui) {
   // --- label & garis anatomi di ujung kanan (x = +L/2), tempat penampang terlihat
   const anatomy = [];
   const xe = L / 2 + 0.4;
+  const addLabel = ([t, p, c]) => {
+    const el = document.createElement('div');
+    el.className = `label3d ${c}`;
+    el.textContent = t;
+    const o = new CSS2DObject(el);
+    o.position.set(...p);
+    o.visible = false;
+    model.add(o);
+    anatomy.push(o);
+  };
+  const lineMat = (color) => new THREE.LineBasicMaterial({ color, depthTest: false });
+  const seg = (pts, color) => {
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(([y, z]) => new THREE.Vector3(xe + 0.3, y, z))), lineMat(color));
+    l.renderOrder = 10; l.visible = false; model.add(l); anatomy.push(l);
+  };
+  if (!butt) {
   const pm = profile(L / 2, 0.5);
   [
     ['Toe', [xe, -2, W + LEG + 3], 'hot'],
@@ -545,21 +567,7 @@ export function createLab(container, ui) {
     ['Leg z', [xe, -6.5, W + LEG / 2], 'hot'],
     ['Leg z', [xe, LEG / 2, W - 7], 'hot'],
     ['Throat a', [xe, LEG * 0.25 - 1, W + LEG * 0.25 + 6], ''],
-  ].forEach(([t, p, c]) => {
-    const el = document.createElement('div');
-    el.className = `label3d ${c}`;
-    el.textContent = t;
-    const o = new CSS2DObject(el);
-    o.position.set(...p);
-    o.visible = false;
-    model.add(o);
-    anatomy.push(o);
-  });
-  const lineMat = (color) => new THREE.LineBasicMaterial({ color, depthTest: false });
-  const seg = (pts, color) => {
-    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(([y, z]) => new THREE.Vector3(xe + 0.3, y, z))), lineMat(color));
-    l.renderOrder = 10; l.visible = false; model.add(l); anatomy.push(l);
-  };
+  ].forEach(addLabel);
   seg([[-3.5, W], [-3.5, W + LEG]], '#ff7a1a');
   seg([[-4.5, W], [-2.5, W]], '#ff7a1a');
   seg([[-4.5, W + LEG], [-2.5, W + LEG]], '#ff7a1a');
@@ -567,6 +575,22 @@ export function createLab(container, ui) {
   seg([[0, W - 4.5], [0, W - 2.5]], '#ff7a1a');
   seg([[LEG, W - 4.5], [LEG, W - 2.5]], '#ff7a1a');
   seg([[0, W], [LEG / 2, W + LEG / 2]], '#49c6f2');
+  } else {
+    const top = buttCapY(L / 2, 0.5);
+    [
+      ['Face / cap', [xe, top + 4, 0], ''],
+      ['Toe', [xe, 2, -BW / 2 - 3], 'hot'],
+      ['Toe', [xe, MIS + 2, BW / 2 + 3], 'hot'],
+      ['Reinforcement h', [xe, top / 2 + 1, -BW / 2 - 14], 'hot'],
+      ['Lebar muka b', [xe, top + 9, 0], 'hot'],
+      ['Tebal t = 12', [xe, -6, -22], ''],
+      ['Misalignment', [xe, MIS / 2, 22], ''],
+    ].forEach(addLabel);
+    seg([[top + 6, -BW / 2], [top + 6, BW / 2]], '#ff7a1a');
+    seg([[MIS / 2, -BW / 2 - 7], [top, -BW / 2 - 7]], '#ff7a1a');
+    seg([[top, -BW / 2 - 8], [top, 0]], '#ff7a1a');
+    seg([[0, -16], [-BT, -16]], '#49c6f2');
+  }
 
   // --- interaksi
   const ray = new THREE.Raycaster();
@@ -592,10 +616,10 @@ export function createLab(container, ui) {
   }
 
   function select(id, byClick) {
-    const d = DEFECTS.find((q) => q.id === id);
+    const d = LIST.find((q) => q.id === id);
     if (!d) return;
     markers[id].visible = true;
-    fly(d.focus, id === 'spatter' ? 110 : id === 'arcstrike' ? 60 : 75);
+    fly(d.focus, d.dist ?? (id === 'spatter' ? 110 : id === 'arcstrike' ? 60 : 75), d.dir);
     ui?.onSelect?.(d, byClick);
   }
 
@@ -625,9 +649,9 @@ export function createLab(container, ui) {
     select,
     showAnatomy(on) {
       anatomy.forEach((o) => { o.visible = on; });
-      if (on) { model.rotation.y = 0; fly([L / 2, 3, W + 4], 42, [1, 0.3, 0.45]); }
+      if (on) { model.rotation.y = 0; if (butt) fly([L / 2, 2, 0], 60, [1, 0.25, 0.15]); else fly([L / 2, 3, W + 4], 42, [1, 0.3, 0.45]); }
     },
-    showAll(on) { DEFECTS.forEach((d) => { markers[d.id].visible = on || markers[d.id].userData.found; }); },
+    showAll(on) { LIST.forEach((d) => { markers[d.id].visible = on || markers[d.id].userData.found; }); },
     markFound(id) { markers[id].userData.found = true; markers[id].visible = true; },
     autoRotate(on) { auto = on; },
     reset() {
@@ -637,6 +661,208 @@ export function createLab(container, ui) {
     },
   };
 }
+
+// =========================================================
+// Benda uji 2: BW-02, sambungan butt (groove V) plat 12 mm
+// =========================================================
+const BT = 12;    // tebal plat
+const MIS = 1.0;  // misalignment (plat kanan lebih tinggi 1 mm)
+const BW = 16;    // lebar muka las (cap)
+
+function buttH(x) {
+  let h = 2.0;
+  h += 1.6 * smoothBump(x, 38, 96);   // reinforcement berlebih
+  h -= 2.8 * smoothBump(x, -66, -24); // underfill (groove kurang terisi)
+  h -= 1.4 * smoothBump(x, 112, 138); // kawah (crater) di ujung
+  return h;
+}
+export function buttCapY(x, s) {
+  const bell = 4 * s * (1 - s);
+  const phase = (x + 26 * (s - 0.5) ** 2) / 3.4;
+  const rip = 0.22 * (0.5 + 0.5 * Math.cos(phase * Math.PI * 2)) * Math.sqrt(bell);
+  return MIS * s + buttH(x) * bell + rip;
+}
+function buildCap() {
+  const segs = 320; const ring = 22;
+  const pos = []; const col = []; const idx = [];
+  const c1 = new THREE.Color('#7d8288'); const c2 = new THREE.Color('#4a4e54'); const tint = new THREE.Color('#6b5a45');
+  for (let i = 0; i <= segs; i++) {
+    const x = -L / 2 + (L * i) / segs;
+    for (let j = 0; j <= ring; j++) {
+      const s = j / ring;
+      let y = buttCapY(x, s);
+      if (j === 0 || j === ring) y -= 0.05;
+      pos.push(x, y, -BW / 2 + BW * s);
+      const ridge = 0.5 + 0.5 * Math.cos(((x + 26 * (s - 0.5) ** 2) / 3.4) * Math.PI * 2);
+      const c = c2.clone().lerp(c1, 0.35 + 0.5 * ridge);
+      const edge = Math.min(s, 1 - s);
+      if (edge < 0.1) c.lerp(tint, ((0.1 - edge) / 0.1) * 0.6);
+      const uf = smoothBump(x, -66, -24) * 4 * s * (1 - s);
+      if (uf > 0) c.multiplyScalar(1 - 0.45 * uf);
+      col.push(c.r, c.g, c.b);
+    }
+  }
+  const R = ring + 1;
+  for (let i = 0; i < segs; i++) for (let j = 0; j < ring; j++) { const a = i * R + j; const b = a + R; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  // tutup ujung: dari garis dasar (permukaan plat) ke profil cap
+  [0, segs].forEach((i) => {
+    const x = -L / 2 + (L * i) / segs;
+    const base = pos.length / 3;
+    for (let j = 0; j <= ring; j++) { const s = j / ring; pos.push(x, MIS * s - 0.05, -BW / 2 + BW * s); col.push(0.42, 0.44, 0.47); }
+    for (let j = 0; j < ring; j++) { const a = i * R + j; const b = base + j; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+function buildButtSpecimen(model, addProxy, beadMat, dark) {
+  const D = 100; // lebar tiap plat
+  const speck = ['#272c33', '#4c535c', '#1d2127', '#5b6168'];
+  // plat kiri: tepi las ada di bawah kanvas; plat kanan: di atas kanvas
+  const t1 = noiseCanvas(512, 512, '#3a4048', speck, (g, w, h) => tintBand(g, w, h, 1, 1 - 16 / D));
+  const t2 = noiseCanvas(512, 512, '#3a4048', speck, (g, w, h) => tintBand(g, w, h, 0, 16 / D));
+  const side = new THREE.MeshStandardMaterial({ color: '#3a4047', metalness: 0.55, roughness: 0.55, side: THREE.DoubleSide });
+  const m1 = new THREE.MeshStandardMaterial({ map: t1, metalness: 0.55, roughness: 0.62 });
+  const m2 = new THREE.MeshStandardMaterial({ map: t2, metalness: 0.55, roughness: 0.62 });
+  // penampang (z, y) diekstrusi sepanjang x: plat dengan bevel V, root face 1,5 mm
+  const G = 7; // setengah lebar groove di permukaan
+  const extrude = (pts, mat) => {
+    const sh = new THREE.Shape();
+    sh.moveTo(pts[0][0], pts[0][1]);
+    pts.slice(1).forEach(([u, v]) => sh.lineTo(u, v));
+    const g = new THREE.ExtrudeGeometry(sh, { depth: L, bevelEnabled: false });
+    g.rotateY(-Math.PI / 2);
+    g.translate(L / 2, 0, 0);
+    const m = new THREE.Mesh(g, mat);
+    model.add(m);
+    return m;
+  };
+  extrude([[-D, -BT], [-1, -BT], [-1, -BT + 1.5], [-G, 0], [-D, 0]], side);
+  extrude([[1, -BT + MIS], [D, -BT + MIS], [D, MIS], [G, MIS], [1, -BT + 1.5 + MIS]], side);
+  // logam las pengisi groove (di bawah cap)
+  const fill = new THREE.MeshStandardMaterial({ color: '#6f747b', metalness: 0.6, roughness: 0.5, side: THREE.DoubleSide });
+  extrude([[-G, -0.05], [-1, -BT + 1.5], [-1, -BT], [1, -BT + MIS], [1, -BT + 1.5 + MIS], [G, MIS - 0.05], [0, -1.2]], fill);
+  // permukaan atas plat bertekstur (mill scale + heat tint)
+  const top1 = new THREE.Mesh(new THREE.PlaneGeometry(L, D - G), m1);
+  top1.rotation.x = -Math.PI / 2; top1.position.set(0, 0.01, -(D + G) / 2);
+  const top2 = new THREE.Mesh(new THREE.PlaneGeometry(L, D - G), m2);
+  top2.rotation.x = -Math.PI / 2; top2.position.set(0, MIS + 0.01, (D + G) / 2);
+  model.add(top1, top2);
+  model.add(new THREE.Mesh(buildCap(), beadMat));
+
+  // 1. Reinforcement berlebih (geometri x 38..96)
+  addProxy('reinf', [56, 8, BW], [67, 3, 0]);
+  // 2. Misalignment (seluruh sambungan; paling jelas di ujung)
+  addProxy('misalign', [14, 6, 12], [-L / 2 + 6, 0.5, BW / 2 + 6]);
+  // 3. Undercut di toe plat kiri
+  {
+    const shape = new THREE.Shape();
+    const x0 = -116; const x1 = -82;
+    shape.moveTo(x0, 0);
+    for (let x = x0; x <= x1; x += 1) shape.lineTo(x, 1.0 + Math.sin(x * 0.8) * 0.25);
+    for (let x = x1; x >= x0; x -= 1) shape.lineTo(x, Math.cos(x * 0.6) * 0.15);
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(shape), dark);
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(0, 0.04, -BW / 2 - 0.1);
+    model.add(m);
+    addProxy('undercut', [38, 5, 6], [-99, 0.5, -BW / 2 - 1]);
+  }
+  // 4. Underfill (geometri x -66..-24)
+  addProxy('underfill', [44, 6, BW], [-45, 0.5, 0]);
+  // 5. Retak melintang
+  {
+    const pts = [];
+    for (let s = 0.12; s <= 0.88; s += 0.04) {
+      const x = -4 + Math.sin(s * 19) * 0.7;
+      pts.push(new THREE.Vector3(x, buttCapY(x, s) + 0.08, -BW / 2 + BW * s));
+    }
+    model.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.22, 6), dark));
+    addProxy('tcrack', [10, 8, BW], [-4, 2.5, 0]);
+  }
+  // 6. Porositas
+  [[104, 0.42, 0.6], [109, 0.6, 0.4]].forEach(([x, s, r]) => {
+    const y = buttCapY(x, s);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), new THREE.MeshStandardMaterial({ color: '#030303', roughness: 1 }));
+    ball.position.set(x, y - 0.12, -BW / 2 + BW * s);
+    model.add(ball);
+  });
+  addProxy('porosity', [16, 7, 10], [106.5, 3, 0]);
+  // 7. Crater crack (retak bintang di kawah ujung las)
+  {
+    const cx = 124; const cs = 0.5;
+    [0, 2.1, 4.2].forEach((ang) => {
+      const pts = [];
+      for (let r = 0; r <= 3.2; r += 0.4) {
+        const x = cx + Math.cos(ang) * r; const s = cs + (Math.sin(ang) * r) / BW;
+        pts.push(new THREE.Vector3(x, buttCapY(x, s) + 0.08, -BW / 2 + BW * s));
+      }
+      model.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.16, 5), dark));
+    });
+    addProxy('cratercrack', [10, 6, 10], [124, 1.5, 0]);
+  }
+}
+
+export const DEFECTS_BW = [
+  {
+    id: 'reinf', name: 'Reinforcement berlebih', en: 'Excess weld metal', iso: 'ISO 6520-1 No. 502',
+    focus: [67, 4, 0], dist: 80,
+    what: 'Logam las di muka (cap) menonjol terlalu tinggi dari permukaan plat.',
+    cause: 'Terlalu banyak logam per pass, travel speed lambat, jumlah pass cap kebanyakan.',
+    check: 'Ukur tinggi reinforcement (h) dengan bridge cam gauge di titik tertinggi; ukur juga lebar muka (b).',
+    why: 'Sudut di toe jadi tajam → konsentrasi tegangan, buruk untuk fatigue. AWS & ISO membatasi tingginya.',
+  },
+  {
+    id: 'misalign', name: 'Misalignment (hi-lo)', en: 'Linear misalignment', iso: 'ISO 6520-1 No. 507',
+    focus: [-L / 2, 0.5, 6], dist: 55, dir: [-1, 0.35, 0.5],
+    what: 'Permukaan dua plat yang disambung tidak sejajar: satu lebih tinggi dari yang lain.',
+    cause: 'Fit-up kurang presisi, tack weld lepas, distorsi saat pengelasan. (Ingat materi fit-up Paket 1!)',
+    check: 'Ukur beda tinggi dengan hi-lo gauge, idealnya sudah dicek saat fit-up sebelum dilas.',
+    why: 'Menambah tegangan lentur di sambungan. Batasnya dihitung terhadap tebal plat.',
+  },
+  {
+    id: 'undercut', name: 'Undercut', en: 'Undercut', iso: 'ISO 6520-1 No. 5011 / 5012',
+    focus: [-99, 1, -BW / 2], dist: 60,
+    what: 'Alur tergerus di base metal sepanjang toe las groove.',
+    cause: 'Arus terlalu tinggi, busur panjang, ayunan berhenti kurang lama di tepi.',
+    check: 'Sorot senter menyamping, ukur kedalaman dengan bridge cam gauge di titik terdalam.',
+    why: 'Takik di toe = awal retak. Batasnya beda per code & jenis beban.',
+  },
+  {
+    id: 'underfill', name: 'Underfill (groove kurang terisi)', en: 'Incompletely filled groove', iso: 'ISO 6520-1 No. 511',
+    focus: [-45, 0, 0], dist: 50, dir: [0.45, 0.22, 1],
+    what: 'Muka las lebih rendah dari permukaan plat: groove belum terisi penuh.',
+    cause: 'Pass cap kurang, travel speed terlalu cepat, salah perhitungan jumlah lapisan.',
+    check: 'Letakkan mistar/bridge cam melintang di atas las; ukur kedalaman bagian yang cekung di bawah permukaan plat.',
+    why: 'Tebal las efektif berkurang → kekuatan sambungan turun.',
+  },
+  {
+    id: 'tcrack', name: 'Crack melintang', en: 'Transverse crack', iso: 'ISO 6520-1 No. 102',
+    focus: [-4, 3, 0], dist: 60,
+    what: 'Retak yang memotong las secara melintang (tegak lurus arah las).',
+    cause: 'Hidrogen + tegangan sisa + struktur keras (cold crack); preheat kurang; restraint tinggi.',
+    check: 'Bersihkan, lihat dengan kaca pembesar & senter; konfirmasi dengan MT/PT bila perlu.',
+    why: 'Crack tidak diterima di AWS D1.1 maupun ISO 5817 semua level.',
+  },
+  {
+    id: 'porosity', name: 'Porosity permukaan', en: 'Surface pore', iso: 'ISO 6520-1 No. 2017',
+    focus: [106, 3, 0], dist: 55,
+    what: 'Lubang gas di permukaan cap.',
+    cause: 'Elektroda/flux lembap, permukaan kotor, gas pelindung terganggu angin.',
+    check: 'Hitung jumlah dan ukur diameter pori terbesar per panjang las.',
+    why: 'Pada butt CJP yang tegak lurus tegangan tarik, AWS tidak mengizinkan porositas terlihat sama sekali.',
+  },
+  {
+    id: 'cratercrack', name: 'Crater crack', en: 'Crater crack', iso: 'ISO 6520-1 No. 104',
+    focus: [124, 2, 0], dist: 50,
+    what: 'Retak (sering berbentuk bintang) di kawah ujung las.',
+    cause: 'Busur dimatikan mendadak tanpa mengisi kawah; penyusutan saat membeku.',
+    check: 'Periksa setiap ujung las/titik stop-start; kawah harus terisi.',
+    why: 'AWS: crack apa pun ditolak dan kawah wajib terisi. ISO 5817: tidak boleh di level B & C, boleh di level D.',
+  },
+];
 
 function mulberry(a) {
   return function () {

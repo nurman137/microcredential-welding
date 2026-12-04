@@ -18,7 +18,8 @@ const AWS_PROFILE = [
   ['Convexity fillet (8 mm < W < 25 mm)', '≤ 3 mm'],
   ['Convexity fillet (W ≥ 25 mm)', '≤ 5 mm'],
   ['Reinforcement las groove (butt)', '≤ 3 mm'],
-  ['Overlap, throat kurang, leg kurang, fusi tidak sempurna, undercut berlebih', 'Profil tidak dapat diterima'],
+  ['Misalignment sambungan butt (ketentuan alignment)', 'Offset ≤ 10% tebal plat tertipis, maks 3 mm'],
+  ['Overlap, throat kurang, leg kurang, groove kurang terisi (underfill), fusi tidak sempurna, undercut berlebih', 'Profil tidak dapat diterima'],
 ];
 const ISO_ROWS = [
   ['Crack', '100', 'Tidak boleh', 'Tidak boleh', 'Tidak boleh'],
@@ -27,6 +28,9 @@ const ISO_ROWS = [
   ['Excess weld metal / butt (h)', '502', 'h ≤ 1 + 0,1·b, maks 5 mm', 'h ≤ 1 + 0,15·b, maks 7 mm', 'h ≤ 1 + 0,25·b, maks 10 mm'],
   ['Convexity berlebih / fillet (h)', '503', 'h ≤ 1 + 0,1·b, maks 3 mm', 'h ≤ 1 + 0,15·b, maks 4 mm', 'h ≤ 1 + 0,25·b, maks 5 mm'],
   ['Overlap (h)', '506', 'Tidak boleh', 'Tidak boleh', 'h ≤ 0,2·b'],
+  ['Misalignment linear, plat (h)', '507', 'h ≤ 0,1·t, maks 3 mm', 'h ≤ 0,15·t, maks 4 mm', 'h ≤ 0,25·t, maks 5 mm'],
+  ['Groove kurang terisi / underfill (h)', '511', 'Cacat pendek: h ≤ 0,05·t, maks 0,5 mm', 'Cacat pendek: h ≤ 0,1·t, maks 1 mm', 'Cacat pendek: h ≤ 0,2·t, maks 2 mm'],
+  ['Crater crack', '104', 'Tidak boleh', 'Tidak boleh', 'Boleh'],
   ['Throat fillet kurang (h)', '5213', 'Tidak boleh', 'Cacat pendek: h ≤ 0,3 + 0,1·a, maks 1 mm', 'Cacat pendek: h ≤ 0,3 + 0,1·a, maks 2 mm'],
   ['Stray arc / arc strike', '601', 'Tidak boleh', 'Tidak boleh', 'Boleh jika sifat base metal tidak terpengaruh'],
   ['Spatter', '602', 'Tergantung aplikasi (material, proteksi korosi)', '—', '—'],
