@@ -1,0 +1,27 @@
+{
+  "name": "matalas-microcredential-welding",
+  "version": "1.0.0",
+  "description": "Web pembelajaran Welding Inspector - Microcredential Paket 3",
+  "scripts": {
+    "build": "esbuild src/js/main.js --bundle --format=iife --minify --target=es2019 --outfile=site/assets/js/app.js",
+    "watch": "esbuild src/js/main.js --bundle --format=iife --sourcemap --outfile=site/assets/js/app.js --watch",
+    "serve": "npx --yes http-server site -p 8080 -c-1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nurman137/microcredential-welding.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/nurman137/microcredential-welding/issues"
+  },
+  "homepage": "https://github.com/nurman137/microcredential-welding#readme",
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  }
+}
