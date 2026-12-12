@@ -2,15 +2,48 @@
 
 Media pembelajaran interaktif untuk **Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual** (Politeknik Negeri Batam).
 
-Berisi tiga misi (pengajar NP Nurman Pamungkas):
+Pengajar: NP Nurman Pamungkas. Isinya:
 
-| Misi | Halaman | Topik | Jadwal |
+| Bagian | Halaman | Topik | Dipakai |
 |---|---|---|---|
-| 1 | `misi-1.html` | Role and Responsibilities of a Welding Inspector | Kamis–Jumat, 10–11 Des 2026 (12 JP) |
-| 2 | `misi-2.html` | Codes and Standards | Senin, 4 Jan 2027 (8 JP) |
-| 3 | `misi-3.html` | Acceptance Criteria | Selasa, 5 Jan 2027 (8 JP) |
+| Misi 1 | `misi-1.html` | Role and Responsibilities of a Welding Inspector | 10–11 Des 2026 |
+| Misi 2 | `misi-2.html` | Codes and Standards (AWS D1.1, ISO 5817, BKI) | 10–11 Des 2026 (peserta menyelesaikan lebih cepat) |
+| Misi 3 | `misi-3.html` | Acceptance Criteria | 10–11 Des 2026 |
+| **Season 2 · Misi 4** | `misi-4.html` | Code dari seluruh dunia: ASME B31.3, ASME VIII, API 1104 | Senin, 4 Jan 2027 (8 JP) |
+| **Season 2 · Misi 5** | `misi-5.html` | Patroli inspeksi blok kapal 3D: temuan → keputusan → NCR → repair → dossier | Selasa, 5 Jan 2027 (8 JP) |
+| Arena Latihan | `arena.html` | Virtual coupon acak tanpa batas (fillet, butt, pipa; 8 acuan) | kapan saja, persiapan asesmen |
+| Stasiun TWI | `stasiun.html` | Input hasil ukur 6 coupon PVC TWI → keputusan & laporan | workshop |
+| Klasemen (instruktur) | `klasemen.html` | Cek kode skor peserta & susun klasemen XP | instruktur |
 
 Asesmen: Senin, 8 Feb 2027 (Role & Responsibilities 12.50–14.30, Acceptance Criteria 14.30–16.10).
+
+## Season 2 (4–5 Januari 2027)
+
+**Misi 4 · Code dari Seluruh Dunia**
+- Rak buku ASME (BPVC & B31).
+- ASME B31.3: fluid service, kalkulator, dan virtual coupon **PG-01** (girth weld pipa dipotong supaya root terlihat; 7 temuan, bisa dinilai dengan B31.3 / API 1104 / ISO C).
+- ASME VIII: kategori sambungan A/B/C/D, efisiensi sambungan, virtual coupon **VN-01** (bejana tekan + nozzle, 6 temuan).
+- API 1104: WPS & variabel esensial, kualifikasi welder, perbandingan dengan AWS & ASME, game "code mana?".
+- "Satu cacat, lima nasib" dan kuis.
+
+**Misi 5 · Patroli Inspeksi di Galangan**
+- Blok kapal 3D **B-07**: pelat dasar 3 × 1,8 m ber-primer, 4 stiffener (8 jalur fillet × 3 m), floor F0, bracket dengan las vertikal, seam tengah, dan seam bilga.
+- 10 temuan tersebar dengan spesifikasi ISO 5817 level C.
+- Alur 5 tahap: patroli (peta mini + tombol area) → keputusan → NCR & disposisi → repair & inspeksi ulang (ada kejutan porositas baru setelah repair crack) → dossier.
+- Skor bisa diulang; ada debrief kasus nyata dan kuis.
+
+**Arena Latihan**
+- Setiap coupon dibuat acak: jenis sambungan, 2–4 cacat, ukuran, dan acuan.
+- Skor: temukan +50, keputusan benar +100 + streak, bonus waktu. XP sesi = skor ÷ 20 (maks 150) dan **bisa didapat berulang**. Rekor pribadi tersimpan.
+
+**XP, pangkat & kode skor**
+- Pangkat: Trainee → Inspector (800) → Senior (2000) → Lead (3500) → Chief (5500 XP).
+- Peserta: tombol XP → isi nama → **Buat kode skor** (contoh `ML-6X-0-9L-EK969`).
+- Instruktur: buka `klasemen.html`, masukkan nama + kode. Kode dikunci dengan nama; kode yang diubah ditolak. Tabel klasemen bisa disalin sebagai CSV.
+
+**Stasiun TWI (6 coupon PVC)**
+- Coupon BT-1…3 (butt) dan FT-1…3 (fillet). Tebal/ukuran default bisa diubah peserta sesuai coupon.
+- Opsional: instruktur mengisi nilai acuan per coupon di `src/js/stasiun.js` (`TWI_COUPONS[].ref`), lalu build ulang. Web akan membandingkan pengukuran peserta (✅ ≤ 0,2 mm · ⚠️ ≤ 0,5 mm · ❌ lebih).
 
 ## Isi Misi 1
 
@@ -98,6 +131,9 @@ Cara mengisi:
 
 Keduanya dibuat prosedural dengan three.js di `src/js/weld3d.js`, tanpa file model eksternal. Data hasil ukur ada di `src/js/rules.js` (`FW07`, `BW02`).
 
+Season 2 memakai pembangun 3D generik di `src/js/coupon3d.js` (las fillet, butt, girth pipa, bejana + nozzle dengan cacat di posisi mana saja):
+PG-01 (pipa), VN-01 (bejana), blok kapal B-07 (`src/js/misi5.js`), dan coupon acak Arena (`src/js/arena.js`).
+
 ## Struktur
 
 ```
@@ -106,6 +142,7 @@ site/                 ← folder yang di-hosting (web statis, siap pakai)
   misi-1.html         ← Misi 1
   misi-2.html         ← Misi 2
   misi-3.html         ← Misi 3
+  misi-4.html, misi-5.html, arena.html, stasiun.html, klasemen.html  ← Season 2
   assets/css/style.css
   assets/js/app.js    ← hasil build (three.js + GSAP + kode kita, satu file)
   assets/fonts/       ← font lokal (tanpa internet)
@@ -118,6 +155,11 @@ src/js/               ← kode sumber JavaScript
   rules.js            ← mesin aturan AWS D1.1 / ISO 5817 / BKI + data benda uji FW-07
   bukusaku.js         ← Buku Saku (ringkasan kriteria)
   misi2.js, misi3.js  ← aktivitas Misi 2 & 3
+  coupon3d.js         ← pembangun 3D generik + viewer (Season 2)
+  misi4.js, misi5.js  ← Misi 4 (ASME/API) & Misi 5 (blok kapal)
+  arena.js            ← generator coupon acak
+  stasiun.js          ← Stasiun TWI (+ nilai acuan coupon, diisi instruktur)
+  klasemen.js         ← cek kode skor & klasemen
   ui.js               ← glosarium, navigasi, mode presentasi, animasi muncul
   xp.js               ← XP & badge
 ```
@@ -169,6 +211,25 @@ Isi teknis sudah disusun dengan hati-hati, tetapi beberapa hal sebaiknya dicocok
 - **ISO 17637**: 350 lx minimum (500 lx disarankan), jarak ≤ 600 mm, sudut ≥ 30°.
 - **ISO 6520-1**: nomor cacat 100, 2017, 5011/5012, 503, 506, 601, 602.
 - **ISO 5817:2014 Tabel 1 (t > 3 mm)**: undercut (0,05t / 0,1t / 0,2t; maks 0,5 / 0,5 / 1 mm), pori permukaan (B tidak boleh; 0,2a maks 2 / 0,3a maks 3 mm), convexity & excess weld metal (1 + 0,1/0,15/0,25·b), overlap (D: 0,2b), throat kurang, stray arc; misalignment linear 507 (0,1t / 0,15t / 0,25t; maks 3 / 4 / 5 mm); groove kurang terisi 511 (0,05t / 0,1t / 0,2t; maks 0,5 / 1 / 2 mm); crater crack 104 (hanya boleh di D); crack tidak diizinkan di semua level.
+- **ASME B31.3 Tabel 341.3.2 (Normal Fluid Service)**, dipakai di Misi 4, Arena, Buku Saku. **Ditulis tanpa dokumen di tangan, wajib diverifikasi**:
+  - undercut ≤ yang lebih kecil dari 1 mm dan Tw/4;
+  - reinforcement / internal protrusion: Tw ≤ 6 → 1,5 mm; 6–13 → 3 mm; 13–25 → 4 mm; > 25 → 5 mm;
+  - root cekung: tebal total (termasuk reinforcement) ≥ Tw;
+  - incomplete penetration ≤ yang lebih kecil dari 1 mm dan 0,2·Tw, kumulatif ≤ 38 mm per 150 mm;
+  - crack tidak diizinkan; pemeriksaan acak minimal 5% sambungan butt melingkar (341.4.1).
+- **ASME VIII Div. 1**, **wajib diverifikasi**:
+  - UW-35(b) undercut ≤ yang lebih kecil dari 0,8 mm dan 10% t;
+  - UW-35(d) reinforcement (memanjang / melingkar): ≤ 2,4 mm: 0,8 / 2,5; 2,4–4,8: 1,5 / 3; 4,8–13: 2,5 / 4; 13–25: 2,5 / 5; 25–51: 3 / 6 mm;
+  - UW-35(a) bebas overlap/tonjolan tajam;
+  - kategori sambungan A/B/C/D;
+  - efisiensi sambungan tipe 1: 1,00 / 0,85 / 0,70 (RT penuh / spot / tanpa RT).
+- **API 1104**, **wajib diverifikasi**:
+  - crack ditolak kecuali crater/star crack dangkal ≤ 4 mm;
+  - undercut: > yang lebih kecil dari 0,8 mm dan 12,5% t ditolak; ≤ yang lebih kecil dari 0,4 mm dan 6% t diterima; di antaranya ≤ 50 mm per 300 mm (atau ≤ 1/6 panjang las);
+  - IP ≤ 25 mm per indikasi & per 300 mm;
+  - crown ≤ 1,6 mm (workmanship);
+  - daftar variabel esensial WPS; uji nick-break.
+- **ISO 5817 tambahan (Season 2)**: penetrasi berlebih 504 (1 + 0,2/0,6/1,0·b; maks 3/4/5 mm), root concavity 515 (0,05t/0,1t/0,2t; maks 0,5/1/2 mm), incomplete root penetration 4021 (B, C tidak boleh; D cacat pendek ≤ 0,2t maks 2 mm).
 - **BKI Rules**: rujukan volume/bagian tentang pengelasan sengaja ditulis umum. Silakan tambahkan nama volume dan edisi yang dipakai.
 - **Sertifikasi** (IIW, AWS, CSWIP, BNSP): syarat detail bisa berubah. Nama skema LSP bisa disesuaikan.
 - **Kasus Kielland**: dirangkum dari laporan investigasi yang umum dikutip (212 orang di atas rig, 123 meninggal, retak fatigue dari las fillet dudukan hydrophone di brace D-6).
@@ -178,5 +239,6 @@ Ilustrasi dan model 3D dibuat sendiri, tidak memakai foto atau aset pihak lain. 
 ## Ide pengembangan berikutnya
 
 - Isi angka BKI di `rules.js`.
+- Isi nilai acuan coupon TWI di `stasiun.js`.
 - Scan coupon hasil las peserta Paket 2 (fotogrametri HP) lalu tampilkan sebagai model 3D (GLB).
-- Bank soal latihan untuk asesmen 8 Feb 2027.
+- Pemandangan 3D kedua untuk Misi 5 (jacket/modul offshore dengan sambungan pipa).

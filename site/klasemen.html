@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek Kode Skor · Klasemen | MataLas</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="klasemen">
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda MataLas"><img class="brand-mark" src="assets/img/favicon.svg" alt=""><span>MataLas<small>Untuk instruktur</small></span></a>
+</header>
+<main>
+<section class="chapter" id="klasemen" data-title="Klasemen">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">Halaman instruktur</div>
+      <h2>Cek kode skor & klasemen XP 🏆</h2>
+      <p class="lead">Peserta membuat kode skor dari tombol XP (pojok kanan atas). Masukkan nama persis seperti yang mereka ketik dan kodenya. Kode yang valid otomatis masuk ke tabel klasemen di perangkat ini.</p>
+    </div>
+    <div class="card">
+      <div class="k-form">
+        <label>Nama peserta<input name="kname" type="text" maxlength="40" placeholder="nama lengkap"></label>
+        <label>Kode skor<input name="kcode" type="text" placeholder="ML-XXXX-X-XX-XXXXX" autocapitalize="characters"></label>
+        <button class="btn" type="button" data-check>Cek kode</button>
+      </div>
+      <div class="k-out" style="margin-top:12px" aria-live="polite"></div>
+    </div>
+    <div class="sub" style="margin-top:30px">
+      <h3>Klasemen</h3>
+      <div class="table-scroll"><table class="cert-table"><thead><tr><th>#</th><th>Nama</th><th>XP</th><th>Badge</th><th>Pangkat</th><th>Tanggal kode</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="btn-row"><button class="btn small ghost" type="button" data-csv>📋 Salin sebagai CSV</button><button class="btn small ghost" type="button" data-clear>Kosongkan</button></div>
+      <p class="muted" style="font-size:.85rem;margin-top:12px">Kode memuat XP, jumlah badge, dan tanggal pembuatan, dikunci dengan nama peserta. Kode yang diubah atau dipakai dengan nama lain akan ditolak. Data klasemen hanya tersimpan di browser perangkat ini.</p>
+    </div>
+  </div>
+</section>
+</main>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 4 · Code dari Seluruh Dunia | MataLas</title>
+<meta name="description" content="ASME B31.3, ASME VIII, API 1104 untuk welding inspector: materi interaktif Microcredential Paket 3.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="misi-4">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda MataLas">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas<small>Misi 4 · Code dari Seluruh Dunia</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn bs-btn" type="button" data-bukusaku title="Ringkasan kriteria">📘 <span class="hide-sm">Buku Saku</span></button>
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">Season 2 · Misi 4</span>
+      <h1>Code dari <span class="grad">seluruh dunia</span> 🌐</h1>
+      <p class="lead">Di Batam, satu inspektur bisa pindah dari galangan kapal ke fabrikasi modul offshore, lalu ke proyek pipa. Tiap tempat punya buku aturannya sendiri. Sekarang kita kenalan dengan <b>ASME B31.3</b>, <b>ASME VIII</b>, dan <b>API 1104</b>.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Senin, 4 Jan 2027</span><span class="chip">2 virtual coupon baru</span></div>
+      <div class="btn-row"><a class="btn" href="#m4-hook">Mulai misi 🚀</a><a class="btn ghost" href="arena.html">Arena latihan 🎲</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+
+<main>
+<section class="chapter" id="m4-hook" data-title="1 · Satu las, banyak aturan">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±30 menit</span></div>
+      <h2>Satu las, banyak buku aturan</h2>
+      <p class="lead">Las girth pipa 6" yang sama bisa dinilai dengan aturan berbeda, tergantung pipa itu dipakai di mana.</p>
+    </div>
+    <div class="grid c4" data-stagger>
+      <div class="card"><span class="emoji">🏭</span><h4>Pipa di kilang / topside</h4><p>Perpipaan proses → <b>ASME B31.3</b>. Kualifikasi las → <b>ASME IX</b>.</p></div>
+      <div class="card"><span class="emoji">⛽</span><h4>Pipeline antar kota</h4><p>Pipeline transmisi → <b>API 1104</b> (sering dirujuk ASME B31.4/B31.8).</p></div>
+      <div class="card"><span class="emoji">🧯</span><h4>Nozzle bejana tekan</h4><p>Bejana tekan → <b>ASME VIII Div. 1</b>. Kualifikasi → <b>ASME IX</b>.</p></div>
+      <div class="card"><span class="emoji">🏗️</span><h4>Struktur baja / jacket</h4><p>Struktur → <b>AWS D1.1</b>, atau ISO 5817 / rules kelas sesuai kontrak.</p></div>
+    </div>
+    <div class="callout reveal"><span class="ico">🧭</span><p><b class="tag arc">Ingat dari Misi 2</b>Yang menentukan code berlaku tetap <b>kontrak & spesifikasi proyek</b>. Misi ini melatih kamu supaya tidak kaget saat kontraknya menyebut ASME atau API.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="m4-asme" data-title="2 · Keluarga ASME">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±50 menit</span></div>
+      <h2>Rak buku ASME 📚</h2>
+      <p class="lead">ASME punya dua "keluarga" yang sering dipakai di fabrikasi: <b>BPVC</b> (Boiler and Pressure Vessel Code, biru) dan <b>B31</b> (piping, oranye). Klik tiap buku.</p>
+    </div>
+    <div class="shelf-wrap" id="shelf">
+      <div class="shelf"></div>
+      <div class="shelf-out"><div class="card"><p class="muted">👈 Klik salah satu buku.</p></div></div>
+    </div>
+    <div class="callout fun reveal"><span class="ico">🔗</span><p><b class="tag">Pola penting</b>Code konstruksi (Section VIII, B31.3) mengatur desain, fabrikasi, dan <b>kriteria penerimaan</b>. Untuk kualifikasi WPS dan welder, mereka <b>merujuk ke Section IX</b>. Jadi inspektur di proyek ASME biasanya memegang dua buku: code konstruksi + Section IX.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="m4-b313" data-title="3 · ASME B31.3">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±80 menit</span></div>
+      <h2>ASME B31.3: pipa proses</h2>
+      <p class="lead">Kriteria penerimaan B31.3 bergantung pada <b>fluid service</b>, yaitu jenis fluida dan kondisi operasinya. Di misi ini kita pakai yang paling umum: <b>Normal Fluid Service</b>.</p>
+    </div>
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">💧</span><h4>Normal</h4><p>Kebanyakan perpipaan proses. Kriteria standar Tabel 341.3.2.</p></div>
+      <div class="card"><span class="emoji">🫧</span><h4>Category D</h4><p>Fluida tidak berbahaya, tekanan & suhu rendah. Kriteria lebih longgar.</p></div>
+      <div class="card"><span class="emoji">☣️</span><h4>Category M</h4><p>Fluida sangat beracun. Kriteria & pemeriksaan lebih ketat.</p></div>
+      <div class="card"><span class="emoji">🔥</span><h4>High Pressure</h4><p>Tekanan sangat tinggi, punya bab tersendiri.</p></div>
+      <div class="card"><span class="emoji">📳</span><h4>Severe Cyclic</h4><p>Beban berulang berat. Kriteria visual paling ketat.</p></div>
+      <div class="card"><span class="emoji">🎲</span><h4>Pemeriksaan acak</h4><p>Normal: minimal 5% sambungan butt melingkar diperiksa RT/UT secara acak, plus visual. Cek ketentuan 341.4.1.</p></div>
+    </div>
+
+    <div class="sub" id="b313calc">
+      <h3>🧮 Kalkulator B31.3 (Normal Fluid Service)</h3>
+      <div class="chk-wrap">
+        <div class="card">
+          <div class="slider-row"><label>Tebal dinding Tw <output data-for="tw"></output></label><input type="range" name="tw" min="2" max="30" step="0.1" value="7.1"></div>
+          <div class="slider-row"><label>Tinggi reinforcement terukur <output data-for="rh"></output></label><input type="range" name="rh" min="0" max="6" step="0.1" value="2.4"></div>
+        </div>
+        <div class="card b313-out" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="sub" id="lab-pg01">
+      <h3>🛢️ Virtual coupon PG-01: girth weld pipa (dipotong supaya root terlihat)</h3>
+      <p class="muted">7 temuan, termasuk 3 di sisi root (dalam). Bandingkan keputusan dengan acuan <b>B31.3</b>, <b>API 1104</b>, dan <b>ISO 5817 level C</b>: ganti acuan di panel.</p>
+      <div class="lab">
+        <div class="lab-stages"><div class="lab-stage needs-webgl"></div><div class="lab-hint">drag = putar · scroll = zoom · klik temuan di daftar atau di model · intip sisi dalam lewat potongan</div></div>
+        <aside class="lab-side"></aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="m4-viii" data-title="4 · ASME VIII">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±70 menit</span></div>
+      <h2>ASME VIII Div. 1: bejana tekan</h2>
+      <p class="lead">Bejana tekan menyimpan energi besar. Karena itu sambungannya dikelompokkan per <b>kategori</b>, dan tingkat pemeriksaannya ikut menentukan desain.</p>
+    </div>
+    <div class="grid c4" data-stagger>
+      <div class="card" style="border-top:4px solid #f472b6"><span class="emoji">🅰️</span><h4>Kategori A</h4><p>Seam memanjang shell & nozzle, sambungan head hemispherical.</p></div>
+      <div class="card" style="border-top:4px solid #f472b6"><span class="emoji">🅱️</span><h4>Kategori B</h4><p>Seam melingkar shell, sambungan head (selain hemispherical) ke shell.</p></div>
+      <div class="card" style="border-top:4px solid #f472b6"><span class="emoji">©️</span><h4>Kategori C</h4><p>Flange, tubesheet, flat head ke shell.</p></div>
+      <div class="card" style="border-top:4px solid #f472b6"><span class="emoji">🇩</span><h4>Kategori D</h4><p>Nozzle & sambungan komunikasi ke shell/head.</p></div>
+    </div>
+    <div class="grid c2" style="margin-top:18px">
+      <div class="card reveal"><h4>Efisiensi sambungan (joint efficiency)</h4><p>Untuk sambungan butt tipe 1 (las dua sisi atau setara):</p>
+        <table class="cert-table"><tr><td>RT penuh (full)</td><td><b>E = 1,00</b></td></tr><tr><td>RT spot</td><td><b>E = 0,85</b></td></tr><tr><td>Tanpa RT</td><td><b>E = 0,70</b></td></tr></table>
+        <p class="muted" style="font-size:.85rem;margin-top:8px">Makin sedikit diperiksa, makin besar faktor keamanan yang harus ditanggung desain (plat lebih tebal). Pemeriksaan = uang!</p></div>
+      <div class="card reveal"><h4>Authorized Inspector (AI)</h4><p>Bejana bercap ASME diperiksa oleh <b>Authorized Inspector</b> dari Authorized Inspection Agency. Inspektur QC fabricator bekerja bersama AI di hold point yang disepakati.</p><p class="muted">Mirip surveyor kelas di galangan kapal.</p></div>
+    </div>
+
+    <div class="sub" id="lab-vn01">
+      <h3>🧯 Virtual coupon VN-01: bejana tekan dengan nozzle</h3>
+      <p class="muted">6 temuan di seam memanjang (A), seam melingkar (B), dan las nozzle (D). Nyalakan label kategori untuk melihat pembagiannya.</p>
+      <div class="lab">
+        <div class="lab-stages"><div class="lab-stage needs-webgl"></div><div class="lab-hint">drag = putar · scroll = zoom · klik temuan di daftar atau di model</div></div>
+        <aside class="lab-side"></aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="m4-api" data-title="5 · API 1104">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· ±60 menit</span></div>
+      <h2>API 1104: dunia pipeline ⛽</h2>
+      <p class="lead">API 1104 mengatur pengelasan pipeline dan fasilitas terkait. Satu buku berisi kualifikasi prosedur, kualifikasi welder, NDT, sekaligus kriteria penerimaan.</p>
+    </div>
+    <div class="grid c2">
+      <div class="card reveal"><h4>📄 WPS & kualifikasi prosedur</h4><p>Prosedur harus dikualifikasi dengan uji. Variabel esensial yang kalau berubah wajib dikualifikasi ulang, antara lain:</p>
+        <ul style="margin:0;padding-left:20px"><li>proses las & grup material dasar (kekuatan pipa)</li><li>desain sambungan & posisi</li><li>grup tebal dinding & diameter</li><li>grup filler metal & karakteristik listrik</li><li>arah pengelasan (uphill/downhill)</li><li>waktu antar-pass, gas pelindung, rentang travel speed</li><li>preheat & PWHT</li></ul></div>
+      <div class="card reveal"><h4>🧑‍🏭 Kualifikasi welder</h4><p><b>Single qualification</b> (satu posisi/jenis sambungan) atau <b>multiple qualification</b> (butt + branch dalam posisi tertentu, cakupan lebih luas).</p>
+        <p>Uji khas: <b>tensile</b>, <b>nick-break</b> (spesimen dipatahkan untuk melihat porositas/slag/fusi di permukaan patahan), <b>root bend</b>, <b>face bend</b>, dan side bend untuk dinding tebal.</p>
+        <p class="muted">Ciri khas lapangan: root SMAW elektroda selulosa (mis. E6010) arah turun (downhill) yang cepat.</p></div>
+    </div>
+    <div class="sub">
+      <h3>⚖️ AWS D1.1 vs ASME vs API 1104 sekilas</h3>
+      <div class="table-scroll reveal">
+        <table class="cert-table cmp-table">
+          <thead><tr><th>Aspek</th><th>AWS D1.1</th><th>ASME (IX + VIII / B31.3)</th><th>API 1104</th></tr></thead>
+          <tbody>
+            <tr><td>Produk</td><td>Struktur baja</td><td>Bejana tekan, perpipaan proses</td><td>Pipeline & fasilitas terkait</td></tr>
+            <tr><td>WPS</td><td>Ada WPS <b>prakualifikasi</b> (tanpa uji) bila semua syarat dipenuhi</td><td>Wajib dikualifikasi (PQR), kecuali SWPS yang diakui</td><td>Wajib dikualifikasi dengan uji</td></tr>
+            <tr><td>Kualifikasi & kriteria</td><td>Satu buku: desain, kualifikasi, fabrikasi, inspeksi</td><td>Dipisah: Section IX (kualifikasi) + code konstruksi (kriteria)</td><td>Satu buku: kualifikasi, NDT, kriteria</td></tr>
+            <tr><td>Uji khas</td><td>Bend, tensile, macro (fillet)</td><td>Tensile, bend (QW-)</td><td>Tensile, <b>nick-break</b>, bend</td></tr>
+            <tr><td>Crater crack kecil</td><td>Ditolak</td><td>Ditolak</td><td>≤ 4 mm masih diterima</td></tr>
+            <tr><td>Sertifikasi inspektur yang umum</td><td>AWS CWI</td><td>AWS CWI, API 510/570 (in-service)</td><td>API 1169 (pipeline construction)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:.85rem;margin-top:8px">Ringkasan pengenalan. Untuk pekerjaan nyata, rujuk edisi resmi yang berlaku.</p>
+    </div>
+    <div class="sub" id="match4">
+      <h3>🎮 Pakai code yang mana?</h3>
+      <div class="match-q">
+        <div class="match-row" data-ans="api"><span>⛽ Pengelasan pipeline gas 20 km antar kota.</span><div class="match-opts"><button type="button" data-v="aws">AWS D1.1</button><button type="button" data-v="asme9">ASME IX</button><button type="button" data-v="asme8">ASME VIII</button><button type="button" data-v="b313">B31.3</button><button type="button" data-v="api">API 1104</button></div><p class="match-why">Pipeline transmisi → API 1104.</p></div>
+        <div class="match-row" data-ans="asme9"><span>🧑‍🏭 Uji kualifikasi welder untuk proyek perpipaan kilang.</span><div class="match-opts"><button type="button" data-v="aws">AWS D1.1</button><button type="button" data-v="asme9">ASME IX</button><button type="button" data-v="asme8">ASME VIII</button><button type="button" data-v="b313">B31.3</button><button type="button" data-v="api">API 1104</button></div><p class="match-why">B31.3 merujuk ke Section IX untuk kualifikasi welder & prosedur.</p></div>
+        <div class="match-row" data-ans="asme8"><span>🧯 Kriteria visual las nozzle bejana tekan.</span><div class="match-opts"><button type="button" data-v="aws">AWS D1.1</button><button type="button" data-v="asme9">ASME IX</button><button type="button" data-v="asme8">ASME VIII</button><button type="button" data-v="b313">B31.3</button><button type="button" data-v="api">API 1104</button></div><p class="match-why">Kriteria penerimaan bejana tekan ada di Section VIII (mis. UW-35), bukan di Section IX.</p></div>
+        <div class="match-row" data-ans="b313"><span>🏭 Kriteria visual girth weld pipa proses di topside offshore.</span><div class="match-opts"><button type="button" data-v="aws">AWS D1.1</button><button type="button" data-v="asme9">ASME IX</button><button type="button" data-v="asme8">ASME VIII</button><button type="button" data-v="b313">B31.3</button><button type="button" data-v="api">API 1104</button></div><p class="match-why">Perpipaan proses → B31.3 Tabel 341.3.2.</p></div>
+        <div class="match-row" data-ans="aws"><span>🏗️ Struktur jacket offshore (baja tubular), kontrak menyebut Structural Welding Code.</span><div class="match-opts"><button type="button" data-v="aws">AWS D1.1</button><button type="button" data-v="asme9">ASME IX</button><button type="button" data-v="asme8">ASME VIII</button><button type="button" data-v="b313">B31.3</button><button type="button" data-v="api">API 1104</button></div><p class="match-why">AWS D1.1 punya ketentuan sambungan tubular.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="m4-nasib" data-title="6 · Satu Cacat, Lima Nasib">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 06 <span class="jp">· ±40 menit</span></div>
+      <h2>Satu cacat, lima nasib 🎭</h2>
+      <p class="lead">Upgrade dari Misi 3: sekarang dengan ASME dan API. Perhatikan kasus 3 dan 4: API 1104 bisa lebih longgar <i>dan</i> lebih ketat dibanding yang lain.</p>
+    </div>
+    <div id="nasib5"><div class="nasib-chips"></div><div class="nasib-case"></div><div class="nasib-grid"></div></div>
+  </div>
+</section>
+
+<section class="chapter" id="m4-kuis" data-title="7 · Kuis Misi 4">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 07 <span class="jp">· ±30 menit</span></div>
+      <h2>Boss fight: kuis Misi 4 🏁</h2>
+      <p class="lead">10 soal. Skor ≥ 80 → badge <b>Global Code Reader</b> 🗺️.</p>
+    </div>
+    <div class="quiz" id="quiz4"><div class="quiz-card"></div></div>
+    <div class="callout red reveal" style="margin-top:22px"><span class="ico">⚠️</span><p><b class="tag">Catatan untuk instruktur</b>Angka ASME B31.3, ASME VIII, dan API 1104 di misi ini ditulis sebagai ringkasan tanpa dokumen resmi di tangan. Verifikasi dengan edisi yang dipakai sebelum dijadikan bahan penilaian (daftar lengkap di README).</p></div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Next</span><h3 style="margin:0">Misi 5 · Patroli Inspeksi di Galangan</h3><p class="muted" style="margin:4px 0 0">Selasa, 5 Jan 2027 · blok kapal 3D, NCR, repair, dossier</p></div>
+      <a class="btn" href="misi-5.html">Lanjut Misi 5 →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam · Pengajar: NP Nurman Pamungkas.</p>
+    <p>Isi code diringkas/diparafrasekan untuk pembelajaran. Coupon PG-01 & VN-01 adalah contoh fiktif.</p>
+  </div>
+</footer>
+
+<div class="drawer wide" id="bukusaku" role="dialog" aria-modal="true" aria-label="Buku Saku kriteria penerimaan">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">📘 Buku Saku · kriteria visual</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="bs-tabs"><button class="bs-tab" type="button" data-k="b313">ASME B31.3</button><button class="bs-tab" type="button" data-k="viii">ASME VIII</button><button class="bs-tab" type="button" data-k="api">API 1104</button><button class="bs-tab" type="button" data-k="aws">AWS D1.1</button><button class="bs-tab" type="button" data-k="prof">Profil las</button><button class="bs-tab" type="button" data-k="iso">ISO 5817</button><button class="bs-tab" type="button" data-k="bki">BKI</button></div>
+    <div class="bs-body"></div>
+    <p class="muted" style="font-size:.78rem;margin-top:10px">Ringkasan untuk latihan, bukan teks asli. Selalu cek edisi resmi yang berlaku.</p>
+  </div>
+</div>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge tersimpan di browser perangkat ini. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

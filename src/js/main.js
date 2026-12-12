@@ -6,6 +6,11 @@ import { initSwipe, initOrg, initSorter, initHeat, initITP, initSpot, initMatch,
 import { initBukuSaku } from './bukusaku.js';
 import { initMisi2 } from './misi2.js';
 import { initMisi3 } from './misi3.js';
+import { initArena } from './arena.js';
+import { initMisi5 } from './misi5.js';
+import { initMisi4 } from './misi4.js';
+import { initStasiun } from './stasiun.js';
+import { initKlasemen } from './klasemen.js';
 
 const $ = (s) => document.querySelector(s);
 const initMisi3NoLab = () => { try { initMisi3(); } catch (e) { console.warn(e); } };
@@ -110,6 +115,11 @@ function boot() {
   initBukuSaku();
   const page = document.body.dataset.page;
   if (page === 'misi-2') { initMisi2(); initMatch($('#konflik'), { key: 'tq', badge: 'tq' }); }
+  if (page === 'arena' && has3d) initArena();
+  if (page === 'misi-5') initMisi5(has3d);
+  if (page === 'misi-4') initMisi4(has3d);
+  if (page === 'stasiun') initStasiun();
+  if (page === 'klasemen') initKlasemen();
   if (page === 'misi-3' && has3d) initMisi3();
   else if (page === 'misi-3') initMisi3NoLab();
 

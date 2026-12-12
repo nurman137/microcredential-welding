@@ -13,7 +13,7 @@ const L = 260;      // panjang benda uji
 const SQ = Math.SQRT1_2;
 
 // ---------- tekstur prosedural ----------
-function noiseCanvas(w, h, base, speck, draw) {
+export function noiseCanvas(w, h, base, speck, draw, lines = true) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const g = c.getContext('2d');
@@ -26,7 +26,7 @@ function noiseCanvas(w, h, base, speck, draw) {
   g.globalAlpha = 1;
   // goresan gerinda halus
   g.strokeStyle = '#ffffff10';
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < (lines ? 60 : 0); i++) {
     g.beginPath();
     const y = Math.random() * h;
     g.moveTo(0, y); g.lineTo(w, y + (Math.random() - 0.5) * 20);
@@ -40,7 +40,7 @@ function noiseCanvas(w, h, base, speck, draw) {
 }
 
 // pita warna "heat tint" di dekat las (jerami → biru → abu)
-function tintBand(g, w, h, from, to) {
+export function tintBand(g, w, h, from, to) {
   // kuat di `from` (dekat las), memudar ke arah `to`
   const grad = g.createLinearGradient(0, h * from, 0, h * to);
   grad.addColorStop(0, 'rgba(50,36,28,0.8)');
@@ -54,7 +54,7 @@ function tintBand(g, w, h, from, to) {
 }
 
 // ---------- profil las ----------
-function smoothBump(x, a, b) {
+export function smoothBump(x, a, b) {
   if (x <= a || x >= b) return 0;
   const t = (x - a) / (b - a);
   return Math.sin(Math.PI * t) ** 2;
@@ -156,7 +156,7 @@ function buildPlates() {
   return group;
 }
 
-function setupRenderer(container) {
+export function setupRenderer(container) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -173,7 +173,7 @@ function setupRenderer(container) {
   return { renderer, scene };
 }
 
-function glowTexture() {
+export function glowTexture() {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const g = c.getContext('2d');
@@ -186,7 +186,7 @@ function glowTexture() {
   return new THREE.CanvasTexture(c);
 }
 
-function whenVisible(el, cb) {
+export function whenVisible(el, cb) {
   let visible = true;
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((ents) => { visible = ents[0].isIntersecting; cb(visible); }, { threshold: 0.01 }).observe(el);
@@ -864,7 +864,7 @@ export const DEFECTS_BW = [
   },
 ];
 
-function mulberry(a) {
+export function mulberry(a) {
   return function () {
     a |= 0; a = (a + 0x6d2b79f5) | 0;
     let t = Math.imul(a ^ (a >>> 15), 1 | a);

@@ -36,6 +36,29 @@ const ISO_ROWS = [
   ['Spatter', '602', 'Tergantung aplikasi (material, proteksi korosi)', '—', '—'],
 ];
 
+const WARN = '<p class="bs-src" style="border-color:#b45309">⚠️ Angka ASME &amp; API di Buku Saku ini perlu diverifikasi instruktur dengan dokumen resmi edisi yang berlaku sebelum dipakai untuk penilaian.</p>';
+const B313_ROWS = [
+  ['Crack', 'Tidak diizinkan'],
+  ['Undercut', 'Kedalaman ≤ yang lebih kecil dari 1 mm dan Tw/4'],
+  ['Reinforcement / internal protrusion', 'Tw ≤ 6 mm: ≤ 1,5 mm · 6–13 mm: ≤ 3 mm · 13–25 mm: ≤ 4 mm · > 25 mm: ≤ 5 mm'],
+  ['Root cekung (concave root surface)', 'Tebal sambungan total (termasuk reinforcement cap) ≥ Tw'],
+  ['Incomplete penetration', 'Kedalaman ≤ yang lebih kecil dari 1 mm dan 0,2·Tw; panjang kumulatif ≤ 38 mm per 150 mm'],
+  ['Kriteria lain (porositas, slag, dsb.)', 'Lihat Tabel 341.3.2 sesuai fluid service'],
+];
+const VIII_ROWS = [
+  ['Crack', 'Tidak dapat diterima'],
+  ['Undercut (pengurangan tebal di tepi las)', '≤ yang lebih kecil dari 0,8 mm dan 10% tebal nominal · UW-35(b)'],
+  ['Permukaan las', 'Bebas ripple kasar, alur, overlap, tonjolan & lekukan tajam · UW-35(a)'],
+  ['Groove', 'Terisi penuh; permukaan las tidak di bawah permukaan plat · UW-35(c)'],
+];
+const VIII_REINF = [['≤ 2,4', '0,8', '2,5'], ['2,4–4,8', '1,5', '3'], ['4,8–13', '2,5', '4'], ['13–25', '2,5', '5'], ['25–51', '3', '6']];
+const API_ROWS = [
+  ['Crack', 'Tidak dapat diterima, kecuali crater crack / star crack dangkal ≤ 4 mm'],
+  ['Undercut', 'Dalam > yang lebih kecil dari 0,8 mm dan 12,5% t: ditolak. Dalam ≤ yang lebih kecil dari 0,4 mm dan 6% t: diterima. Di antaranya: total ≤ 50 mm per 300 mm (atau ≤ 1/6 panjang las)'],
+  ['Inadequate penetration (IP)', 'Satu indikasi ≤ 25 mm dan total ≤ 25 mm per 300 mm (umumnya dinilai lewat RT)'],
+  ['Cap / crown (workmanship)', 'Tidak di bawah permukaan luar pipa; sebaiknya ≤ 1,6 mm di atasnya'],
+];
+
 function bkiTable() {
   const rows = Object.keys(DEFECT_NAMES).map((k) => {
     const r = BKI_RULES[k];
@@ -64,6 +87,19 @@ export function initBukuSaku() {
       <div class="table-scroll"><table class="bs-table"><thead><tr><th>Cacat</th><th>No.</th><th>B (ketat)</th><th>C</th><th>D (longgar)</th></tr></thead><tbody>
       ${ISO_ROWS.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody></table></div>`,
     bki: bkiTable(),
+    b313: `${WARN}<p class="bs-src">Ringkasan <b>ASME B31.3 Tabel 341.3.2</b> untuk <b>Normal Fluid Service</b> (girth / butt weld pipa). Tw = tebal dinding nominal.</p>
+      <div class="table-scroll"><table class="bs-table"><thead><tr><th>Item</th><th>Batas</th></tr></thead><tbody>
+      ${B313_ROWS.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
+      <p class="muted" style="font-size:.85rem">Kategori fluid service lain (Category D, Category M, High Pressure, Severe Cyclic) punya kriteria berbeda.</p>`,
+    viii: `${WARN}<p class="bs-src">Ringkasan <b>ASME Section VIII Div. 1, UW-35</b> (finished welded joints).</p>
+      <div class="table-scroll"><table class="bs-table"><thead><tr><th>Item</th><th>Batas</th></tr></thead><tbody>
+      ${VIII_ROWS.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
+      <p style="margin:12px 0 6px"><b>Reinforcement maksimum · UW-35(d)</b></p>
+      <div class="table-scroll"><table class="bs-table"><thead><tr><th>Tebal t (mm)</th><th>Memanjang / kat. A (mm)</th><th>Melingkar / kat. B (mm)</th></tr></thead><tbody>
+      ${VIII_REINF.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`,
+    api: `${WARN}<p class="bs-src">Ringkasan <b>API 1104</b> (pengelasan pipeline). Banyak kriteria API 1104 dinilai lewat radiografi; yang di bawah relevan untuk visual.</p>
+      <div class="table-scroll"><table class="bs-table"><thead><tr><th>Item</th><th>Batas</th></tr></thead><tbody>
+      ${API_ROWS.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>`,
   };
   const body = drawer.querySelector('.bs-body');
   const tabs = drawer.querySelectorAll('.bs-tab');
@@ -72,7 +108,7 @@ export function initBukuSaku() {
     body.innerHTML = panes[k];
   };
   tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.k)));
-  show('aws');
+  show(tabs[0]?.dataset.k || 'aws');
   document.querySelectorAll('[data-bukusaku]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.bukusaku) show(b.dataset.bukusaku);
     drawer.classList.add('open');

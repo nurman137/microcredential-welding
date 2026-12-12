@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena Latihan · Virtual Coupon Acak | MataLas</title>
+<meta name="description" content="Latihan inspeksi visual tanpa batas: virtual coupon acak, cari cacat, putuskan accept/reject.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="arena">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda MataLas">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas<small>Arena Latihan</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn bs-btn" type="button" data-bukusaku title="Ringkasan kriteria">📘 <span class="hide-sm">Buku Saku</span></button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+</header>
+
+<main>
+<section class="chapter arena-sec" id="arena" data-title="Arena">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">Arena Latihan <span class="jp">· tanpa batas · cocok untuk persiapan asesmen</span></div>
+      <h2>Virtual coupon acak 🎲</h2>
+      <p class="lead">Setiap coupon dibuat acak: jenis sambungan, cacat, ukuran, dan acuannya selalu beda. Jadi mengulang = latihan baru. Kumpulkan skor, pecahkan rekor, naikkan pangkat.</p>
+    </div>
+
+    <div class="arena-setup" id="arena-setup">
+      <label>Sambungan
+        <select id="ar-joint"><option value="mix">Campur (acak)</option><option value="fillet">Fillet T-joint</option><option value="butt">Butt groove V</option><option value="pipe">Girth weld pipa</option></select>
+      </label>
+      <label>Acuan<select id="ar-code"></select></label>
+      <button class="btn" type="button" id="ar-start">▶ Mulai sesi (5 coupon)</button>
+    </div>
+
+    <div class="lab arena-lab">
+      <div class="lab-stages">
+        <div class="lab-hud" id="arena-hud" hidden><span class="pill">🎟️ <b class="h-round">1/5</b></span><span class="pill">⭐ <b class="h-score">0</b></span><span class="pill">⏱ <b class="h-time">0:00</b></span></div>
+        <div class="lab-stage needs-webgl" id="arena-stage"></div>
+        <div class="lab-hint">drag = putar · scroll/pinch = zoom · klik kanan/2 jari = geser · klik cacat untuk menemukan</div>
+      </div>
+      <aside class="lab-side" id="arena-panel"></aside>
+    </div>
+
+    <div class="grid c3" style="margin-top:26px">
+      <div class="card"><span class="emoji">🔎</span><h4>Cari</h4><p>Klik langsung di cacat: +50. Petunjuk −30. Menyerah −20 per cacat.</p></div>
+      <div class="card"><span class="emoji">⚖️</span><h4>Putuskan</h4><p>Keputusan benar +100, plus bonus streak sampai +50. Baca konteks acuannya!</p></div>
+      <div class="card"><span class="emoji">⏱️</span><h4>Cepat</h4><p>Bonus waktu per coupon. Skor sesi ÷ 20 = XP (maks 150 per sesi).</p></div>
+    </div>
+    <p class="muted" style="font-size:.85rem;margin-top:14px">Angka kriteria = ringkasan untuk latihan (AWS D1.1:2020, ISO 5817:2014, ASME B31.3, ASME VIII Div. 1, API 1104). Untuk pekerjaan nyata, rujuk dokumen resmi edisi yang berlaku.</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi · Politeknik Negeri Batam · <a href="index.html">Kembali ke peta misi</a></p>
+  </div>
+</footer>
+
+<div class="drawer wide" id="bukusaku" role="dialog" aria-modal="true" aria-label="Buku Saku kriteria penerimaan">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">📘 Buku Saku · kriteria visual</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="bs-tabs"><button class="bs-tab" type="button" data-k="aws">AWS D1.1</button><button class="bs-tab" type="button" data-k="prof">Profil las</button><button class="bs-tab" type="button" data-k="iso">ISO 5817</button><button class="bs-tab" type="button" data-k="b313">ASME B31.3</button><button class="bs-tab" type="button" data-k="viii">ASME VIII</button><button class="bs-tab" type="button" data-k="api">API 1104</button><button class="bs-tab" type="button" data-k="bki">BKI</button></div>
+    <div class="bs-body"></div>
+    <p class="muted" style="font-size:.78rem;margin-top:10px">Ringkasan untuk latihan, bukan teks asli. Selalu cek edisi resmi yang berlaku.</p>
+  </div>
+</div>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge tersimpan di browser perangkat ini. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

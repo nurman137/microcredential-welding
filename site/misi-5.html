@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 5 · Patroli Inspeksi di Galangan | MataLas</title>
+<meta name="description" content="Simulasi kampanye inspeksi blok kapal: patroli 3D, keputusan, NCR, repair, inspeksi ulang, dossier.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="misi-5">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda MataLas">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas<small>Misi 5 · Patroli Galangan</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn bs-btn" type="button" data-bukusaku title="Ringkasan kriteria">📘 <span class="hide-sm">Buku Saku</span></button>
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">Season 2 · Misi 5</span>
+      <h1>Patroli inspeksi di <span class="grad">galangan</span> 🚢</h1>
+      <p class="lead">Kamu ditugaskan sebagai inspektur QC untuk blok <b>B-07</b>, double bottom sebuah kapal. Lasnya panjang-panjang, cacatnya tersembunyi. Temukan, putuskan, terbitkan NCR, kawal repair-nya, sampai dossier siap diserahkan ke surveyor.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Selasa, 5 Jan 2027</span><span class="chip">Bisa diulang untuk skor lebih tinggi</span></div>
+      <div class="btn-row"><a class="btn" href="#briefing">Mulai briefing 🚀</a><a class="btn ghost" href="#patroli">Langsung patroli</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+
+<main>
+<section class="chapter" id="briefing" data-title="1 · Briefing B-07">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±40 menit</span></div>
+      <h2>Briefing pagi: blok B-07</h2>
+      <p class="lead">Jam 07.30, toolbox meeting. QC manager membagikan tugas: blok B-07 siap diinspeksi visual sebelum masuk painting dan sebelum surveyor kelas datang besok.</p>
+    </div>
+    <div class="grid c4" data-stagger>
+      <div class="card"><span class="emoji">🧱</span><h4>Pelat dasar</h4><p>3000 × 1800 mm, tebal 12 mm, sudah diberi shop primer.</p></div>
+      <div class="card"><span class="emoji">📏</span><h4>Stiffener S1–S4</h4><p>Flat bar 200 × 12 mm memanjang, dilas fillet dua sisi (z = 7 mm, a ≈ 5 mm). Total 8 jalur las × 3 m.</p></div>
+      <div class="card"><span class="emoji">🧩</span><h4>Floor F0 & bracket</h4><p>Floor melintang di tengah, ditembus stiffener lewat slot. Satu bracket di S2 dengan las vertikal.</p></div>
+      <div class="card"><span class="emoji">🌀</span><h4>Seam butt & bilga</h4><p>Seam tengah menyambung dua pelat dasar. Seam bilga menyambung pelat dasar dengan pelat lengkung bilga.</p></div>
+    </div>
+    <div class="callout reveal"><span class="ico">📄</span><p><b class="tag arc">Spesifikasi proyek</b>Kriteria visual: <b>ISO 5817 level C</b> (disetujui kelas). Spatter wajib dibersihkan sebelum painting. Semua ketidaksesuaian diterbitkan NCR, di-repair, lalu diinspeksi ulang sebelum dossier ditutup.</p></div>
+    <div class="callout fun reveal"><span class="ico">🎮</span><p><b class="tag">Cara main</b><b>1 Patroli</b>: temukan cacat (+60), petunjuk −40. <b>2 Keputusan</b>: accept/reject (+100). <b>3 NCR</b>: pilih disposisi (+50). <b>4 Repair & inspeksi ulang</b> (+60), awas ada kejutan. <b>5 Dossier</b>: skor ÷ 10 = XP (maks 220). Bisa diulang kapan saja.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="patroli" data-title="2 · Patroli 3D">
+  <div class="wrap wide">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±150 menit</span></div>
+      <h2>Patroli blok B-07 🔦</h2>
+      <p class="lead">Susuri semua las. Zoom dekat-dekat: cacat las itu kecil, bloknya besar. Pakai tombol area atau klik peta mini untuk pindah cepat.</p>
+    </div>
+    <div class="area-bar">
+      <button class="toggle" type="button" data-area="S1">S1</button><button class="toggle" type="button" data-area="S2">S2</button><button class="toggle" type="button" data-area="S3">S3</button><button class="toggle" type="button" data-area="S4">S4</button>
+      <button class="toggle" type="button" data-area="Floor">Floor F0</button><button class="toggle" type="button" data-area="Bracket">Bracket</button><button class="toggle" type="button" data-area="Seam">Seam tengah</button><button class="toggle" type="button" data-area="Bilga">Seam bilga</button>
+      <button class="toggle" type="button" data-ship-reset>🎯 Lihat semua</button>
+    </div>
+    <div class="lab ship-lab">
+      <div class="lab-stages">
+        <div class="lab-hud" id="ship-hud"><span class="pill">🔦 <b class="s-found">0/10</b></span><span class="pill">⭐ <b class="s-score">0</b></span><span class="pill">⏱ <b class="s-time">0:00</b></span></div>
+        <div class="lab-stage needs-webgl" id="ship-stage"></div>
+        <div class="minimap" id="ship-minimap" title="Peta mini · klik untuk pindah"></div>
+        <div class="lab-hint">drag = putar · scroll/pinch = zoom · klik kanan/2 jari = geser · klik cacat untuk mencatat temuan</div>
+      </div>
+      <aside class="lab-side" id="ship-panel"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="debrief" data-title="3 · Debrief">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±60 menit</span></div>
+      <h2>Debrief: dari blok virtual ke galangan nyata</h2>
+      <p class="lead">Bahan diskusi bersama instruktur setelah patroli.</p>
+    </div>
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">🗺️</span><h4>Strategi patroli</h4><p>Bagaimana kamu memastikan tidak ada las yang terlewat di blok sungguhan yang ukurannya puluhan meter? Siapa yang membuat weld map?</p></div>
+      <div class="card"><span class="emoji">📐</span><h4>Beda 0,1 mm</h4><p>Reinforcement 3,8 mm vs batas 3,7 mm. Apakah alat ukurmu cukup teliti? Apa yang terjadi kalau dua inspektur mengukur beda?</p></div>
+      <div class="card"><span class="emoji">🧾</span><h4>NCR & konsesi</h4><p>Kapan "use-as-is" boleh? Siapa yang berwenang menyetujui? Apa risikonya kalau inspektur memutuskan sendiri?</p></div>
+      <div class="card"><span class="emoji">🔁</span><h4>Repair melahirkan cacat</h4><p>Kenapa repair crack bisa menimbulkan porositas? Apa yang perlu dicek di WPS repair dan preheat-nya?</p></div>
+      <div class="card"><span class="emoji">⚓</span><h4>Surveyor datang besok</h4><p>Dokumen apa saja yang kamu siapkan? Bagaimana kalau surveyor menemukan cacat yang kamu loloskan?</p></div>
+      <div class="card"><span class="emoji">🧪</span><h4>Lanjut ke coupon TWI</h4><p>Coba kriteria yang sama di coupon fisik. <a href="stasiun.html">Buka Stasiun TWI →</a></p></div>
+    </div>
+    <div class="sub">
+      <h3>🏁 Kuis Misi 5</h3>
+      <div class="quiz" id="quiz5"><div class="quiz-card"></div></div>
+    </div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Lanjut</span><h3 style="margin:0">Latihan tanpa batas di Arena</h3><p class="muted" style="margin:4px 0 0">Coupon acak fillet, butt, pipa dengan 6 acuan. Cocok untuk persiapan asesmen 8 Feb.</p></div>
+      <a class="btn" href="arena.html">Ke Arena 🎲</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam · Pengajar: NP Nurman Pamungkas.</p>
+    <p>Blok B-07, ukuran, dan temuan adalah contoh fiktif untuk latihan. Kriteria diringkas dari ISO 5817:2014; rujuk dokumen resmi untuk pekerjaan nyata.</p>
+  </div>
+</footer>
+
+<div class="drawer wide" id="bukusaku" role="dialog" aria-modal="true" aria-label="Buku Saku kriteria penerimaan">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">📘 Buku Saku · kriteria visual</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="bs-tabs"><button class="bs-tab" type="button" data-k="iso">ISO 5817</button><button class="bs-tab" type="button" data-k="aws">AWS D1.1</button><button class="bs-tab" type="button" data-k="prof">Profil las</button><button class="bs-tab" type="button" data-k="b313">ASME B31.3</button><button class="bs-tab" type="button" data-k="viii">ASME VIII</button><button class="bs-tab" type="button" data-k="api">API 1104</button><button class="bs-tab" type="button" data-k="bki">BKI</button></div>
+    <div class="bs-body"></div>
+    <p class="muted" style="font-size:.78rem;margin-top:10px">Ringkasan untuk latihan, bukan teks asli. Selalu cek edisi resmi yang berlaku.</p>
+  </div>
+</div>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge tersimpan di browser perangkat ini. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
