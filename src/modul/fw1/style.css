@@ -1,0 +1,6 @@
+/* ===== FW1 ===== */
+b.good, .good { color: var(--ok); }
+b.bad, .bad { color: var(--bad); }
+.pn-view svg, .gg-view svg { max-height: 420px; }
+#sym-builder .sb-sym .svg-panel svg { max-height: 220px; }
+.az-out { font-size: 1.05rem; }

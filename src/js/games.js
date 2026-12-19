@@ -522,10 +522,10 @@ export function initQuiz(root, QUIZ = QUIZ1, o = {}) {
   function render() {
     if (i >= QUIZ.length) return result();
     const it = QUIZ[i];
-    card.innerHTML = `<div class="quiz-top"><span>Soal ${i + 1} / ${QUIZ.length}</span><span>Skor: ${score * 10}</span></div>
+    card.innerHTML = `<div class="quiz-top"><span>Soal ${i + 1} / ${QUIZ.length}</span><span>Skor: ${Math.round((score / QUIZ.length) * 100)}</span></div>
       <div class="quiz-bar"><i style="width:${(i / QUIZ.length) * 100}%"></i></div>
       <div class="quiz-q">${it.q}</div>
-      <div class="quiz-opts">${it.o.map((o, k) => `<button type="button" data-k="${k}"><b>${'ABCD'[k]}</b><span>${o}</span></button>`).join('')}</div>
+      <div class="quiz-opts">${it.o.map((o, k) => `<button type="button" data-k="${k}"><b>${'ABCDE'[k]}</b><span>${o}</span></button>`).join('')}</div>
       <div class="quiz-why"></div>`;
     $$('.quiz-opts button', card).forEach((b) => b.onclick = () => {
       const k = +b.dataset.k;
@@ -546,14 +546,14 @@ export function initQuiz(root, QUIZ = QUIZ1, o = {}) {
     });
   }
   function result() {
-    const pct = score * 10;
+    const pct = Math.round((score / QUIZ.length) * 100);
     const pass = pct >= 80;
     card.innerHTML = `<div class="quiz-result">
       <div class="big grad">${pct}</div><p class="muted">Skor kamu (${score}/${QUIZ.length} benar)</p>
       <p>${pass ? `Kamu dapat gelar <b>${opt.title}</b>! 🎉` : 'Belum 80. Baca lagi bagian yang salah, lalu coba lagi. Kamu pasti bisa 💪'}</p>
       ${pass ? `<div class="cert"><div class="medal">🏅</div><p class="muted" style="margin:6px 0">${opt.mission}</p>
         <input type="text" placeholder="Ketik nama kamu" aria-label="Nama untuk sertifikat" maxlength="40">
-        <p class="muted" style="font-size:.8rem;margin-top:10px">Program Microcredential · Paket 3 Inspeksi Visual · Screenshot & pamerin 😎</p></div>` : ''}
+        <p class="muted" style="font-size:.8rem;margin-top:10px">${opt.footer || 'Program Microcredential · Paket 3 Inspeksi Visual'} · Screenshot & pamerin 😎</p></div>` : ''}
       <div class="btn-row" style="justify-content:center"><button class="btn ghost small" type="button">Ulangi kuis ↻</button></div></div>`;
     $('.btn.ghost', card).onclick = () => { i = 0; score = 0; render(); };
     if (pass) { award(opt.key, 100, 'lulus kuis'); badge(opt.badge); }

@@ -236,6 +236,22 @@ Isi teknis sudah disusun dengan hati-hati, tetapi beberapa hal sebaiknya dicocok
 
 Ilustrasi dan model 3D dibuat sendiri, tidak memakai foto atau aset pihak lain. Isi code dan standar diringkas atau diparafrasekan. Jangan menyalin tabel code utuh ke web publik.
 
+## Modul untuk pengajar lain (satu modul = satu zip)
+
+Rencana lengkap ada di `docs/rencana-modul-pengajar.md`. Modul memakai mesin MataLas yang sama, tetapi XP, badge, dan kode skornya terpisah per modul.
+
+| Modul | Halaman | JS | Zip |
+|---|---|---|---|
+| FW1 · Fillet Weld Inspection 1 (HB, 6–8 Jan 2027) | `modul/fw1/` | `src/modul/fw1/` | `dist/MataLas-FW1.zip` |
+
+Build satu modul:
+
+```bash
+npm run modul -- fw1
+```
+
+Hasilnya ada di `dist/MataLas-FW1/` (folder siap unggah) dan `dist/MataLas-FW1.zip`. Folder `dist/` tidak ikut di-commit.
+
 ## Ide pengembangan berikutnya
 
 - Isi angka BKI di `rules.js`.

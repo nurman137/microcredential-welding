@@ -1,5 +1,7 @@
 // Sistem XP & badge sederhana, disimpan di localStorage (per perangkat).
-const KEY = 'matalas-v1';
+// Modul lain (FW1, GW1, ...) memanggil configure() supaya XP, badge, dan kode skornya terpisah.
+const CFG = { key: 'matalas-v1', salt: 'matalas|polibatam|paket3', prefix: 'ML' };
+export function getConfig() { return CFG; }
 
 export const BADGES = {
   saksi: { ico: '🌊', name: 'Saksi Sejarah', desc: 'Menyimak kasus Alexander L. Kielland sampai habis.' },
@@ -39,15 +41,26 @@ export const BADGES = {
 let state = load();
 const listeners = new Set();
 
+// ganti identitas modul: kunci penyimpanan, salt & awalan kode skor, daftar badge, pangkat
+export function configure({ key, salt, prefix, badges, ranks } = {}) {
+  if (key) CFG.key = key;
+  if (salt) CFG.salt = salt;
+  if (prefix) CFG.prefix = prefix;
+  if (badges) { Object.keys(BADGES).forEach((k) => delete BADGES[k]); Object.assign(BADGES, badges); }
+  if (ranks) RANKS.splice(0, RANKS.length, ...ranks);
+  state = load();
+  listeners.forEach((fn) => fn(state));
+}
+
 function load() {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY));
+    const s = JSON.parse(localStorage.getItem(CFG.key));
     if (s && typeof s.xp === 'number') return { xp: s.xp, badges: s.badges || [], keys: s.keys || [], name: s.name || '', best: s.best || {}, plays: s.plays || 0 };
   } catch (e) { /* ignore */ }
   return { xp: 0, badges: [], keys: [], name: '', best: {}, plays: 0 };
 }
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  try { localStorage.setItem(CFG.key, JSON.stringify(state)); } catch (e) { /* ignore */ }
   listeners.forEach((fn) => fn(state));
 }
 
@@ -104,7 +117,6 @@ export function rankOf(xp) {
 }
 
 // ---------- kode skor untuk klasemen ----------
-const SALT = 'matalas|polibatam|paket3';
 const DAY0 = Date.UTC(2026, 0, 1);
 function fnv(str) {
   let h = 0x811c9dc5;
@@ -112,15 +124,15 @@ function fnv(str) {
   return h >>> 0;
 }
 const norm = (n) => String(n || '').trim().toLowerCase().replace(/\s+/g, ' ');
-function check(name, xp, b, day) { return fnv(`${norm(name)}|${xp}|${b}|${day}|${SALT}`).toString(36).toUpperCase().padStart(7, '0').slice(-5); }
+function check(name, xp, b, day) { return fnv(`${norm(name)}|${xp}|${b}|${day}|${CFG.salt}`).toString(36).toUpperCase().padStart(7, '0').slice(-5); }
 export function scoreCode(name = state.name) {
   const d = new Date();
   const day = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - DAY0) / 864e5);
   const xp = state.xp; const b = state.badges.length;
-  return `ML-${xp.toString(36).toUpperCase()}-${b.toString(36).toUpperCase()}-${day.toString(36).toUpperCase()}-${check(name, xp, b, day)}`;
+  return `${CFG.prefix}-${xp.toString(36).toUpperCase()}-${b.toString(36).toUpperCase()}-${day.toString(36).toUpperCase()}-${check(name, xp, b, day)}`;
 }
 export function verifyCode(name, code) {
-  const m = String(code || '').trim().toUpperCase().match(/^ML-([0-9A-Z]+)-([0-9A-Z]+)-([0-9A-Z]+)-([0-9A-Z]{5})$/);
+  const m = String(code || '').trim().toUpperCase().match(new RegExp(`^${CFG.prefix}-([0-9A-Z]+)-([0-9A-Z]+)-([0-9A-Z]+)-([0-9A-Z]{5})$`));
   if (!m) return { ok: false, why: 'Format kode tidak dikenali.' };
   const xp = parseInt(m[1], 36); const b = parseInt(m[2], 36); const day = parseInt(m[3], 36);
   const ok = check(name, xp, b, day) === m[4];

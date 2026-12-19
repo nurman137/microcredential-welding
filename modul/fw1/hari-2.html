@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari 2 · Simbol & Ukur | MataLas FW1</title>
+<meta name="description" content="Simbol las fillet AWS & ISO, alat ukur, simulasi fillet weld gauge. Modul interaktif Fillet Weld Inspection 1.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="fw1-hari-2">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul FW1">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · FW1<small>Hari 2 · Simbol & Ukur yang Benar</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">FW1 · Hari 2 dari 3 · Kamis, 7 Jan 2027</span>
+      <h1>Simbol &amp; <span class="grad">Ukur</span> yang Benar</h1>
+      <p class="lead">Gambar kerja bicara lewat simbol. Hari ini kamu belajar membaca simbol fillet <b>AWS</b> dan <b>ISO</b>, kenal alat ukur inspektur, lalu latihan memakai <b>fillet weld gauge</b> sampai tangan presisi.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Kamis, 7 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Pengajar: HB</span></div>
+      <div class="btn-row"><a class="btn" href="#simbol">Mulai 🚀</a><a class="btn ghost" href="#range">Langsung ke Range Ukur</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="simbol" data-title="1 · Simbol Fillet">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±100 menit</span></div>
+      <h2>Bahasa gambar: simbol las fillet ✍️</h2>
+      <p class="lead">Simbol las = kalimat singkat dari desainer ke welder dan inspektur. Bagian-bagiannya selalu sama: panah, garis referensi, simbol, ukuran, panjang, ekor. Rakit simbolmu sendiri dan lihat versi AWS &amp; ISO-nya berdampingan.</p>
+    </div>
+
+    <div class="grid c4" data-stagger>
+      <div class="card"><span class="emoji">↙️</span><h4>Panah</h4><p>Menunjuk sambungan. Sisi yang ditunjuk = <b>sisi panah</b>.</p></div>
+      <div class="card"><span class="emoji">➖</span><h4>Garis referensi</h4><p>Tempat simbol diletakkan. ISO sistem A menambah <b>garis putus-putus</b>.</p></div>
+      <div class="card"><span class="emoji">◺</span><h4>Simbol fillet</h4><p>Segitiga siku, kaki tegaknya selalu di kiri.</p></div>
+      <div class="card"><span class="emoji">🔢</span><h4>Ukuran &amp; panjang</h4><p>Ukuran di kiri simbol, panjang/pitch di kanan. Ekor (tail) untuk proses atau catatan.</p></div>
+    </div>
+    <div class="table-scroll reveal" style="margin-top:20px"><table class="cmp-table"><thead><tr><th></th><th>AWS A2.4</th><th>ISO 2553 (sistem A)</th></tr></thead><tbody>
+      <tr><td>Sisi panah</td><td>simbol <b>di bawah</b> garis</td><td>simbol di <b>garis utuh</b></td></tr>
+      <tr><td>Sisi lain</td><td>simbol <b>di atas</b> garis</td><td>simbol di <b>garis putus-putus</b></td></tr>
+      <tr><td>Ukuran</td><td>angka = <b>kaki</b> ("8")</td><td><b>a5</b> = throat, <b>z7</b> = kaki</td></tr>
+      <tr><td>Intermittent</td><td>panjang-<b>pitch</b> ("50-150", pusat ke pusat)</td><td>n × l (<b>e</b>) ("4 × 50 (100)", e = celah)</td></tr>
+      <tr><td>Keliling penuh / lapangan</td><td>lingkaran / bendera</td><td>lingkaran / bendera</td></tr>
+    </tbody></table></div>
+    <div class="sim reveal" id="sym-builder" style="margin-top:22px">
+      <h3 style="margin:0">🛠️ Perakit simbol</h3>
+      <div class="btn-row" style="margin:0"><span class="muted" style="align-self:center">Arti &amp; ilustrasi untuk:</span><button class="toggle" type="button" data-sys="aws" aria-pressed="true">AWS</button><button class="toggle" type="button" data-sys="iso" aria-pressed="false">ISO</button></div>
+      <div class="ctl-grid">
+        <label>Sisi las<select name="side"><option value="arrow">Sisi panah</option><option value="other">Sisi lain</option><option value="both">Kedua sisi</option></select></label>
+        <label>Ukuran (mm)<input type="number" name="size" min="3" max="16" step="1" value="6"></label>
+        <label>Huruf ISO<select name="stype"><option value="a">a (throat)</option><option value="z">z (kaki)</option></select></label>
+        <label class="only-cont">Panjang las (0 = menerus)<input type="number" name="lenc" min="0" max="2000" step="10" value="0"></label>
+        <label class="chk"><input type="checkbox" name="inter"> Intermittent</label>
+        <label class="only-inter" hidden>Panjang segmen l<input type="number" name="len" min="20" max="300" step="5" value="50"></label>
+        <label class="only-inter" hidden>Pitch (AWS, pusat ke pusat)<input type="number" name="pitch" min="40" max="600" step="5" value="150"></label>
+        <label class="only-inter" hidden>Jumlah segmen n (ISO)<input type="number" name="n" min="2" max="20" step="1" value="4"></label>
+        <label class="chk only-inter" hidden><input type="checkbox" name="stagger"> Selang-seling (staggered)</label>
+        <label>Kontur muka<select name="contour"><option value="none">—</option><option value="flat">Rata</option><option value="convex">Cembung</option><option value="concave">Cekung</option></select></label>
+        <label class="chk"><input type="checkbox" name="around"> Keliling penuh</label>
+        <label class="chk"><input type="checkbox" name="field"> Las lapangan</label>
+        <label>Proses (ekor)<select name="tail"><option value="">—</option><option>SMAW</option><option>GMAW</option><option>FCAW</option></select></label>
+      </div>
+      <div class="sb-sym"></div>
+      <div class="grid c2"><div class="svg-panel sb-joint"></div><div class="sb-mean"></div></div>
+    </div>
+    <div class="callout red reveal"><span class="ico">🚩</span><p><b class="tag">Jebakan pitch vs celah</b>AWS "50-150" dan ISO "n × 50 (100)" bisa berarti las yang <b>sama</b>: pitch 150 = segmen 50 + celah 100. Kalau inspektur salah baca, jarak segmen yang diperiksa bisa salah 50 mm per segmen.</p></div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>AWS: bawah = sisi panah. ISO: garis utuh = sisi panah, garis putus-putus = sisi lain.</li><li>Cek huruf di depan ukuran ISO (a atau z) dan format intermittent (pitch vs celah).</li></ul></div>
+  </div>
+</section>
+
+<section class="chapter" id="baca" data-title="2 · Baca Gambar Kerja">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±50 menit</span></div>
+      <h2>Speed reading: arti simbol ini apa? ⚡</h2>
+      <p class="lead">Simbol acak, campuran AWS dan ISO. Jawab cepat, baca pembahasannya, ulangi sampai ≥ 80%. Setiap "main lagi" soalnya baru.</p>
+    </div>
+
+    <div id="sym-rounds" class="reveal"></div>
+    <div class="callout reveal"><span class="ico">🗺️</span><p><b class="tag arc">Di lapangan</b>Sebelum inspeksi, tandai di gambar kerja: nomor sambungan, ukuran, panjang, sisi. Lalu cocokkan satu per satu dengan benda kerja. Banyak temuan "las kurang" ternyata karena sisi las tertukar saat fabrikasi.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="alat" data-title="3 · Alat Tempur">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±50 menit</span></div>
+      <h2>Alat ukur inspektur fillet 🧰</h2>
+      <p class="lead">Alat VT sederhana, tapi harus dipakai dengan benar dan kondisinya terkontrol. Balik kartunya.</p>
+    </div>
+
+    <div class="grid c3" data-stagger>
+      <div class="flip" data-k="fwg"><div class="flip-inner"><div class="flip-face"><span class="emoji">📐</span><h4>Fillet weld gauge set</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Set bilah per ukuran (mis. 3–25 mm). Satu sisi untuk <b>kaki</b> (profil cembung/rata), sisi lain untuk <b>throat</b> (profil cekung).</p><p class=muted>Pilih bilah yang pas menyentuh toe/muka las, baca angkanya.</p></div></div></div>
+      <div class="flip" data-k="bcg"><div class="flip-inner"><div class="flip-face"><span class="emoji">🌉</span><h4>Bridge cam gauge</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Alat serbaguna: kedalaman undercut, tinggi konveksitas/reinforcement, kaki fillet, throat, sudut bevel.</p><p class=muted>Baca skala tegak lurus. Pastikan jarum nol saat di permukaan rata.</p></div></div></div>
+      <div class="flip" data-k="rul"><div class="flip-inner"><div class="flip-face"><span class="emoji">📏</span><h4>Mistar &amp; meteran</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Panjang las, posisi temuan dari titik acuan, panjang &amp; pitch segmen intermittent.</p><p class=muted>Tentukan titik nol (mis. ujung kiri sambungan) dan tulis di laporan.</p></div></div></div>
+      <div class="flip" data-k="lup"><div class="flip-inner"><div class="flip-face"><span class="emoji">🔍</span><h4>Lup 2–5×</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Memastikan retak halus, crater crack, pori kecil.</p><p class=muted>Retak yang meragukan → minta PT/MT sesuai prosedur.</p></div></div></div>
+      <div class="flip" data-k="lamp"><div class="flip-inner"><div class="flip-face"><span class="emoji">🔦</span><h4>Senter &amp; cahaya miring</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Cahaya disorot miring membuat undercut, overlap dan retak lebih kelihatan.</p><p class=muted>Cek iluminasi dengan lux meter bila diminta prosedur.</p></div></div></div>
+      <div class="flip" data-k="mir"><div class="flip-inner"><div class="flip-face"><span class="emoji">🪞</span><h4>Cermin inspeksi</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Melihat sisi las yang tersembunyi, misalnya sisi belakang stiffener atau bagian bawah.</p><p class=muted>Kombinasikan dengan senter.</p></div></div></div>
+    </div>
+    <div class="sub">
+      <h3>👁️ Kondisi inspeksi visual (ISO 17637)</h3>
+      <div class="grid c3" data-stagger>
+        <div class="card"><span class="emoji">💡</span><h4>≥ 350 lx</h4><p>Iluminasi minimum di permukaan; disarankan 500 lx.</p></div>
+        <div class="card"><span class="emoji">📐</span><h4>≤ 600 mm, ≥ 30°</h4><p>Jarak mata ke permukaan dan sudut pandang untuk VT langsung.</p></div>
+        <div class="card"><span class="emoji">🧽</span><h4>Bersih</h4><p>Slag, spatter, dan kotoran dibersihkan dulu, kalau tidak cacat tertutup.</p></div>
+      </div>
+    </div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Fillet gauge: sisi kaki untuk cembung/rata, sisi throat untuk cekung.</li><li>Alat ukur harus baik &amp; terkontrol. Kondisi VT: cahaya, jarak, sudut, permukaan bersih.</li></ul></div>
+  </div>
+</section>
+
+<section class="chapter" id="range" data-title="4 · Range Latihan Ukur">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±60 menit + praktik</span></div>
+      <h2>Range latihan: fillet weld gauge 📐</h2>
+      <p class="lead">Enam profil acak. Pilih sisi gauge yang benar, cari bilah yang pas, lalu putuskan. Salah langkah mengurangi poin. Target: minimal 5 ronde tanpa salah langkah.</p>
+    </div>
+
+    <div class="two-col reveal" id="gauge-sim">
+      <div class="svg-panel gg-view"></div>
+      <div class="sim">
+        <div class="sim-ctx"></div>
+        <div class="gg-ctl"></div>
+        <div class="sim-fb"></div>
+      </div>
+    </div>
+    <div class="callout fun reveal"><span class="ico">🧠</span><p><b class="tag">Kenapa kaki terkecil?</b>Pada kaki tidak sama, ukuran fillet = segitiga terbesar yang muat di penampang. Kaki yang lebih panjang tidak menambah throat. Laporkan kedua kaki, putuskan dengan yang terkecil.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="lembar" data-title="5 · Lembar Kerja">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· praktik di workshop</span></div>
+      <h2>Lembar kerja praktik ukur 📝</h2>
+      <p class="lead">Pakai di workshop dengan coupon fillet PVC (FT-1…FT-3) atau benda kerja Paket 2. Isi langsung di layar atau cetak.</p>
+    </div>
+
+    <div class="form-inline no-print-hide"><label>Nama<input type="text" placeholder="nama peserta"></label><label>Tanggal<input type="text" placeholder="hh/bb/tttt"></label><label>Alat ukur (no. ID)<input type="text" placeholder="mis. FWG-03"></label></div>
+    <div class="table-scroll"><table class="worksheet"><thead><tr><th>Coupon</th><th>Ukuran gambar</th><th>Profil (rata/cembung/cekung)</th><th>Kaki z₁</th><th>Kaki z₂</th><th>Throat / konveksitas</th><th>Panjang las</th><th>Temuan lain</th><th>Keputusan</th></tr></thead><tbody>
+      <tr><td>FT-1</td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><select><option></option><option>Accept</option><option>Reject</option></select></td></tr><tr><td>FT-2</td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><select><option></option><option>Accept</option><option>Reject</option></select></td></tr><tr><td>FT-3</td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><select><option></option><option>Accept</option><option>Reject</option></select></td></tr><tr><td>Benda kerja 1</td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><select><option></option><option>Accept</option><option>Reject</option></select></td></tr><tr><td>Benda kerja 2</td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><select><option></option><option>Accept</option><option>Reject</option></select></td></tr>
+    </tbody></table></div>
+    <div class="btn-row"><button class="btn small ghost" type="button" data-print-ws>🖨️ Cetak lembar kerja</button></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="6 · Kuis Hari 2">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 06 <span class="jp">· ±40 menit</span></div>
+      <h2>Kuis Hari 2 🎗️</h2>
+      <p class="lead">Sepuluh soal simbol &amp; pengukuran. Skor ≥ 80 = badge "Lulus Hari 2".</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Besok · Jumat, 8 Jan</span><h3 style="margin:0">Hari 3 · Cacat Fillet &amp; Keputusan</h3><p class="muted" style="margin:4px 0 0">Katalog cacat, lab 3D tiga coupon, Arena fillet, laporan VT, kuis akhir.</p></div>
+      <a class="btn" href="hari-3.html">Lanjut Hari 3 →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · FW1 Fillet Weld Inspection 1</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: HB. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Ringkasan AWS D1.1:2020, AWS A2.4, ISO 2553, ISO 5817:2014, ISO 6520-1 dan ISO 17637 ditulis ulang untuk latihan, bukan teks asli. Benda uji, WPS dan welder adalah contoh fiktif. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge FW1 · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge FW1 tersimpan di browser perangkat ini, terpisah dari MataLas Misi 1–5. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

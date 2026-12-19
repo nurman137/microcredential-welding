@@ -1,10 +1,10 @@
 // Halaman instruktur: cek kode skor peserta & susun klasemen XP (tersimpan di perangkat instruktur)
-import { verifyCode, rankOf } from './xp.js';
+import { verifyCode, rankOf, getConfig } from './xp.js';
 
-const KEY = 'matalas-klasemen';
+const KEY = () => (getConfig().key === 'matalas-v1' ? 'matalas-klasemen' : `${getConfig().key}-klasemen`);
 const $ = (s, r = document) => r.querySelector(s);
-const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
-const save = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) { /* ignore */ } };
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY())) || []; } catch (e) { return []; } };
+const save = (l) => { try { localStorage.setItem(KEY(), JSON.stringify(l)); } catch (e) { /* ignore */ } };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function initKlasemen() {

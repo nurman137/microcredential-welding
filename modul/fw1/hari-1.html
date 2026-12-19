@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari 1 · Kenalan Sama Fillet | MataLas FW1</title>
+<meta name="description" content="Anatomi las fillet, jenis sambungan, kaki vs throat. Modul interaktif Fillet Weld Inspection 1.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="fw1-hari-1">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul FW1">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · FW1<small>Hari 1 · Kenalan Sama Fillet</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">FW1 · Hari 1 dari 3 · Rabu, 6 Jan 2027</span>
+      <h1>Kenalan Sama <span class="grad">Fillet</span></h1>
+      <p class="lead">Las fillet ada di mana-mana: stiffener kapal, bracket, rangka baja. Hari ini kita bongkar <b>anatominya</b>, kenali <b>jenis sambungannya</b>, dan pahami beda <b>kaki (z)</b> dan <b>leher (a)</b>. Jebakan paling sering di lapangan ada di situ.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Rabu, 6 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Pengajar: HB</span></div>
+      <div class="btn-row"><a class="btn" href="#dimana">Mulai 🚀</a><a class="btn ghost" href="#anatomi">Langsung ke Lab Penampang</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="dimana" data-title="1 · Las Paling Banyak">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±50 menit</span></div>
+      <h2>Fillet: las yang paling sering kamu temui 🔍</h2>
+      <p class="lead">Coba hitung las di satu blok kapal: kebanyakan jalurnya fillet, bukan butt. Artinya, sebagian besar waktu inspektur visual habis untuk memeriksa fillet.</p>
+    </div>
+
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">🚢</span><h4>Kapal</h4><p>Stiffener ke pelat lambung, floor ke pelat dasar, bracket, girder, sekat (bulkhead).</p></div>
+      <div class="card"><span class="emoji">🏗️</span><h4>Struktur baja</h4><p>Stiffener girder, base plate kolom, end plate sambungan baut, gusset.</p></div>
+      <div class="card"><span class="emoji">🛢️</span><h4>Tangki &amp; pipa</h4><p>Pad penguat nozzle, support pipa, socket weld, lug angkat.</p></div>
+    </div>
+    <div class="sub">
+      <h3>🔗 Nyambung dari Paket 1 &amp; 2</h3>
+      <div class="flow" data-stagger>
+        <div class="card"><span class="emoji">📐</span><h4>Paket 1 · Fitter</h4><p>Fit-up menentukan fillet: celah root (gap), kelurusan, tack weld. Celah besar = kaki harus ditambah.</p></div>
+        <div class="card"><span class="emoji">🔥</span><h4>Paket 2 · Welder</h4><p>Kamu sudah pernah ngelas fillet 2F/3F. Sekarang lihat dari sisi pemeriksa: apa yang dicari, diukur, dicatat.</p></div>
+        <div class="card"><span class="emoji">🔎</span><h4>Paket 3 · Inspektur</h4><p>Ukur, bandingkan dengan gambar &amp; code, putuskan, laporkan.</p></div>
+      </div>
+    </div>
+    <div class="sub">
+      <h3>⏱️ Before – During – After untuk fillet</h3>
+      <div class="grid c3" data-stagger>
+        <div class="card"><h4>Before</h4><ul><li>Baca gambar &amp; simbol (ukuran, panjang, sisi)</li><li>Cek WPS &amp; kualifikasi welder (posisi 2F/3F/4F)</li><li>Cek fit-up: <b>celah root</b>, sudut, kebersihan, tack weld</li></ul></div>
+        <div class="card"><h4>During</h4><ul><li>Parameter sesuai WPS</li><li>Urutan las (kontrol distorsi)</li><li>Pembersihan slag antar-lapis</li></ul></div>
+        <div class="card"><h4>After</h4><ul><li>Ukur kaki/throat, panjang, posisi</li><li>Cari cacat permukaan</li><li>Putuskan &amp; tulis laporan</li></ul></div>
+      </div>
+    </div>
+    <div class="callout reveal"><span class="ico">📏</span><p><b class="tag arc">Celah root fillet (AWS D1.1, cek edisi)</b>Bila celah antara dua plat ≥ 2 mm, ukuran kaki fillet harus <b>ditambah sebesar celah itu</b>. Celah maksimum umumnya 5 mm. Jadi inspektur yang cek fit-up di awal sebenarnya sedang mencegah fillet undersize!</p></div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Fillet = las paling banyak di struktur. Kuasai fillet = kuasai sebagian besar pekerjaan VT.</li><li>Masalah fillet sering dimulai dari fit-up.</li></ul></div>
+  </div>
+</section>
+
+<section class="chapter" id="jenis" data-title="2 · Jenis Sambungan">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±50 menit</span></div>
+      <h2>T, lap, corner, cruciform: mana yang fillet? 🧩</h2>
+      <p class="lead">Fillet dipakai di sambungan yang platnya bersudut atau bertumpuk. Tap gambar, lalu tap kotaknya (atau drag). Satu kotak berisi groove weld: itu bukan fillet, jangan ketipu.</p>
+    </div>
+
+    <div id="sortir-sambungan" class="sorter reveal"></div>
+    <div class="grid c2" style="margin-top:26px" data-stagger>
+      <div class="card"><h4>⚠️ Kaki di sambungan miring (skewed T)</h4><p>Kalau web tidak tegak lurus, kaki di sisi sudut tumpul dan sisi sudut lancip berbeda walaupun throat-nya sama. Gauge fillet biasa dibuat untuk sudut 90°: hati-hati membacanya, cek ketentuan sudut di gambar/code.</p></div>
+      <div class="card"><h4>⚠️ Lap joint</h4><p>Kaki vertikal dibatasi tebal plat atas. Kalau busur terlalu ke atas, ujung plat atas ikut meleleh: kaki jadi kurang dan ujungnya membulat.</p></div>
+    </div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>T-joint, lap, corner, cruciform → umumnya fillet.</li><li>Butt joint (plat sebidang) → groove weld, materi Groove Weld Inspection.</li></ul></div>
+  </div>
+</section>
+
+<section class="chapter" id="anatomi" data-title="3 · Anatomi Fillet">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±100 menit</span></div>
+      <h2>Lab Penampang: bongkar fillet sampai ke root 🦴</h2>
+      <p class="lead">Geser slider untuk mengubah kaki, konveksitas, dan penetrasi. Lihat throat berubah langsung. Klik nama bagian untuk penjelasan, lalu selesaikan 5 tantangan di bawahnya.</p>
+    </div>
+
+    <div class="two-col reveal" id="lab-penampang">
+      <div>
+        <div class="svg-panel pn-view"></div>
+        <div class="part-btns" style="margin-top:10px">
+          <button class="toggle" type="button" data-part="toe">Toe</button><button class="toggle" type="button" data-part="leg">Leg (z)</button><button class="toggle" type="button" data-part="face">Face</button><button class="toggle" type="button" data-part="root">Root</button><button class="toggle" type="button" data-part="throat">Throat (a)</button><button class="toggle" type="button" data-part="fusion">Fusion line</button><button class="toggle" type="button" data-part="pen">Penetrasi</button><button class="toggle" type="button" data-part="haz">HAZ</button>
+        </div>
+        <div class="card part-info" style="margin-top:10px"></div>
+      </div>
+      <div class="sim">
+        <div class="slider-row"><label>Kaki z₁ (plat dasar) <output data-for="z1"></output></label><input type="range" name="z1" min="3" max="16" step="0.5" value="8"></div>
+        <div class="slider-row"><label>Kaki z₂ (web) <output data-for="z2"></output></label><input type="range" name="z2" min="3" max="16" step="0.5" value="8"></div>
+        <div class="slider-row"><label>Konveksitas (− cekung / + cembung) <output data-for="c"></output></label><input type="range" name="c" min="-3" max="4" step="0.1" value="0.8"></div>
+        <div class="slider-row"><label>Penetrasi melewati root <output data-for="p"></output></label><input type="range" name="p" min="0" max="3" step="0.1" value="0.5"></div>
+        <div class="btn-row" style="margin:0">
+          <button class="btn small ghost" type="button" data-preset="8,8,0,0.5">Rata z8</button>
+          <button class="btn small ghost" type="button" data-preset="8,8,2.5,0.5">Cembung</button>
+          <button class="btn small ghost" type="button" data-preset="9,9,-1.6,0.3">Cekung</button>
+          <button class="btn small ghost" type="button" data-preset="12,6,0.6,0.4">Kaki tak sama</button>
+        </div>
+        <div class="btn-row" style="margin:0">
+          <button class="toggle" type="button" data-show="throatIso" aria-pressed="true">a (ISO)</button>
+          <button class="toggle" type="button" data-show="throatAws" aria-pressed="false">throat AWS</button>
+          <button class="toggle" type="button" data-show="actual" aria-pressed="false">throat aktual</button>
+        </div>
+        <div class="pn-read"></div>
+        <div class="ctl-grid">
+          <label>Gambar minta<select name="anom"><option value="3">a3</option><option value="4">a4</option><option value="5" selected>a5</option><option value="6">a6</option><option value="7">a7</option></select></label>
+          <label>ISO 5817 level<select name="lvl"><option>B</option><option selected>C</option><option>D</option></select></label>
+        </div>
+        <div class="status-chips pn-chk"></div>
+      </div>
+    </div>
+    <div class="sub reveal">
+      <h3>🎯 Tantangan Lab Penampang</h3>
+      <ul class="challenge-list"></ul>
+    </div>
+    <div class="callout fun reveal"><span class="ico">🤔</span><p><b class="tag">Kenapa ada dua throat?</b>ISO memakai <b>a</b> = tinggi <i>segitiga sama kaki</i> terbesar yang muat di penampang. AWS memakai <i>segitiga siku</i> terbesar. Untuk fillet sama kaki hasilnya sama. Untuk kaki tidak sama, hasilnya beda. Coba preset "Kaki tak sama" lalu nyalakan keduanya.</p></div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Toe, leg, face, root, throat: lima kata wajib inspektur fillet.</li><li>Muka cembung menambah logam tapi tidak menambah throat teoretis. Muka cekung bisa membuat throat kurang.</li><li>Root &amp; fusi tidak terlihat dari luar.</li></ul></div>
+  </div>
+</section>
+
+<section class="chapter" id="kaki-leher" data-title="4 · Kaki vs Leher">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±100 menit</span></div>
+      <h2>Kaki (z) atau leher (a)? Angka sama, ukuran beda! 🔄</h2>
+      <p class="lead">Gambar dari Eropa sering pakai ISO (a atau z), gambar Amerika pakai AWS (ukuran kaki). Salah baca = las kekecilan sepertiga. Ini jebakan paling klasik di galangan.</p>
+    </div>
+
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">🇺🇸</span><h4>AWS A2.4</h4><p>Angka di kiri simbol fillet = <b>ukuran kaki</b>. "8" artinya kaki 8 mm (throat ≈ 5,7 mm).</p></div>
+      <div class="card"><span class="emoji">🇪🇺</span><h4>ISO 2553 · a</h4><p>"<b>a5</b>" artinya throat 5 mm (kaki ≈ 7,1 mm). Paling sering dipakai di gambar Eropa &amp; klasifikasi.</p></div>
+      <div class="card"><span class="emoji">🇪🇺</span><h4>ISO 2553 · z</h4><p>"<b>z7</b>" artinya kaki 7 mm. Huruf di depan angka itu penting banget, jangan dibuang!</p></div>
+    </div>
+    <div class="two-col" style="margin-top:22px">
+      <div class="sim reveal" id="az-calc">
+        <h3 style="margin:0">🧮 Kalkulator a ↔ z</h3>
+        <div class="ctl-grid"><label>a (throat) mm<input type="number" name="a" min="1" max="20" step="0.5" value="5"></label><label>z (kaki) mm<input type="number" name="z" min="1" max="28" step="0.5" value="7.1"></label></div>
+        <div class="az-out"></div>
+        <div class="formula">z = a × √2 ≈ 1,414 a &nbsp;·&nbsp; a = z ÷ √2 ≈ 0,707 z</div>
+        <p class="muted" style="font-size:.85rem;margin:0">Rumus ini hanya untuk fillet sama kaki dengan sudut 90°. Untuk kaki tak sama atau sambungan miring, pakai Lab Penampang.</p>
+      </div>
+      <div id="az-rounds" class="reveal"></div>
+    </div>
+    <div class="table-scroll reveal" style="margin-top:22px"><table class="cert-table"><thead><tr><th>a (throat)</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td><b>z (kaki)</b></td><td>4,2</td><td>5,7</td><td>7,1</td><td>8,5</td><td>9,9</td><td>11,3</td></tr></tbody></table></div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Selalu cek: angka itu kaki atau throat? Lihat sistem gambar &amp; huruf di depan angka.</li><li>Kekuatan fillet = throat × panjang. Kaki hanya cara praktis mengukurnya.</li></ul></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="5 · Kuis Hari 1">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· ±40 menit</span></div>
+      <h2>Kuis Hari 1 🎗️</h2>
+      <p class="lead">Sepuluh soal. Skor ≥ 80 = badge "Lulus Hari 1".</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Besok · Kamis, 7 Jan</span><h3 style="margin:0">Hari 2 · Simbol &amp; Ukur yang Benar</h3><p class="muted" style="margin:4px 0 0">Baca simbol AWS &amp; ISO, pakai fillet gauge di range latihan.</p></div>
+      <a class="btn" href="hari-2.html">Lanjut Hari 2 →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · FW1 Fillet Weld Inspection 1</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: HB. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Ringkasan AWS D1.1:2020, AWS A2.4, ISO 2553, ISO 5817:2014, ISO 6520-1 dan ISO 17637 ditulis ulang untuk latihan, bukan teks asli. Benda uji, WPS dan welder adalah contoh fiktif. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge FW1 · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge FW1 tersimpan di browser perangkat ini, terpisah dari MataLas Misi 1–5. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
