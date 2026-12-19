@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi · Retak pada Sambungan Las | MataLas CR</title>
+<meta name="description" content="Retak panas, retak dingin, lamellar tearing, kalkulator CE, detektif retak. Modul interaktif Cracking Phenomena in Welded Joints.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="cr-materi">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul CR">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · CR<small>Cracking Phenomena · 1 hari</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">CR · 1 hari · Jumat, 22 Jan 2027</span>
+      <h1>Retak: <span class="grad">Musuh No. 1</span></h1>
+      <p class="lead">Semua code sepakat: <b>retak = reject</b>. Tapi inspektur yang hebat tidak cuma menemukan retak, dia paham <b>kenapa</b> retak terjadi dan <b>bagaimana mencegahnya</b>. Hari ini: peta retak, retak panas, retak dingin, lamellar tearing, dan kasus detektif.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Jumat, 22 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Pengajar: Bu AU</span></div>
+      <div class="btn-row"><a class="btn" href="#peta">Mulai 🚀</a><a class="btn ghost" href="#kasus">Langsung ke Detektif Retak</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="peta" data-title="1 · Peta Retak">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±60 menit</span></div>
+      <h2>Di mana retak bersembunyi? 🗺️</h2>
+      <p class="lead">Retak dibedakan menurut lokasi (logam las, HAZ, toe, root, pelat), arah (memanjang, melintang, bintang), dan waktu munculnya (saat membeku vs berjam-jam kemudian).</p>
+    </div>
+
+    <div class="two-col reveal" id="peta-retak">
+      <div class="svg-panel pt-svg"></div>
+      <div class="card pt-info"></div>
+    </div>
+    <div class="grid c3" style="margin-top:18px" data-stagger>
+      <div class="card"><span class="emoji">🔥</span><h4>Retak panas</h4><p>Saat las membeku (suhu tinggi). Di logam las, sering garis tengah & kawah. Langsung terlihat setelah las.</p></div>
+      <div class="card"><span class="emoji">🧊</span><h4>Retak dingin</h4><p>Setelah las dingin (&lt; ±200 °C), bisa <b>tertunda berjam-jam</b>. Di HAZ atau logam las. Akibat hidrogen.</p></div>
+      <div class="card"><span class="emoji">📚</span><h4>Lainnya</h4><p>Lamellar tearing (pelat), reheat cracking (saat PWHT), liquation (HAZ), fatigue (saat beroperasi).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="panas" data-title="2 · Retak Panas">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±70 menit</span></div>
+      <h2>Retak panas & bentuk bead 🔥</h2>
+      <p class="lead">Logam las membeku dari tepi ke tengah. Kotoran berkadar leleh rendah (sulfur, fosfor) terdorong ke bagian yang terakhir membeku. Kalau bead sempit & dalam, bagian terakhir itu adalah garis tengah yang ditarik dari dua sisi → robek.</p>
+    </div>
+
+    <div class="two-col reveal" id="lab-bead">
+      <div class="svg-panel bd-view"></div>
+      <div class="sim">
+        <div class="slider-row"><label>Lebar bead <output data-for="w"></output></label><input type="range" name="w" min="6" max="24" step="0.5" value="8"></div>
+        <div class="slider-row"><label>Kedalaman bead <output data-for="d"></output></label><input type="range" name="d" min="3" max="16" step="0.5" value="10"></div>
+        <div class="slider-row"><label>Sulfur logam las <output data-for="s"></output></label><input type="range" name="s" min="0.005" max="0.04" step="0.005" value="0.02"></div>
+        <label class="chk"><input type="checkbox" name="rest" checked> Kekangan tinggi (sambungan dijepit kaku)</label>
+        <div class="bd-out"></div>
+        <p class="muted" style="font-size:.82rem;margin:0">Tantangan: mulai dari risiko tinggi, lalu ubah sampai risiko <b>rendah</b>.</p>
+      </div>
+    </div>
+    <div class="grid c3" style="margin-top:18px" data-stagger>
+      <div class="card"><h4>Penyebab</h4><ul><li>Bead sempit & dalam (SAW/arus tinggi)</li><li>S, P, C tinggi; dilusi besar</li><li>Kekangan tinggi</li><li>Kawah tidak diisi</li></ul></div>
+      <div class="card"><h4>Pencegahan</h4><ul><li>Bead lebih lebar & dangkal</li><li>Consumable & material bersih (S/P rendah)</li><li>Isi kawah</li><li>Kurangi kekangan</li></ul></div>
+      <div class="card"><h4>Peran inspektur</h4><ul><li>Cek parameter sesuai WPS</li><li>Periksa kawah & garis tengah setiap lintasan</li><li>Retak → hentikan, buang, laporkan</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="dingin" data-title="3 · Retak Dingin">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±120 menit</span></div>
+      <h2>Retak dingin (hidrogen): segitiga maut 🔺</h2>
+      <p class="lead">Retak dingin butuh tiga hal sekaligus: hidrogen, struktur mikro yang keras, dan tegangan tarik. Putus satu sisi, risikonya turun drastis. Coba sendiri.</p>
+    </div>
+
+    <div class="two-col reveal" id="segitiga">
+      <div class="svg-panel tr-view"></div>
+      <div class="status-chips tr-out"></div>
+    </div>
+    <div class="sub reveal"><h3>💧 Sumber hidrogen: mana yang iya?</h3><div id="sortir-h" class="sorter"></div></div>
+    <div class="sub reveal">
+      <h3>🧮 Carbon equivalent (CE)</h3>
+      <p class="muted">CE (IIW) = C + Mn/6 + (Cr+Mo+V)/5 + (Ni+Cu)/15. Ambil komposisi dari mill certificate.</p>
+      <div class="sim" id="ce-calc">
+        <div class="ctl-grid"><label>Material<select name="mat"></select></label><label>Tebal (mm)<input type="number" name="t" min="5" max="100" value="20"></label><label>Hidrogen<select name="h"><option value="rendah">rendah (low H, dari oven)</option><option value="tinggi">tinggi</option></select></label></div>
+        <div class="ce-grid"><label>C %<input name="C" type="number" step="0.01"></label><label>Mn %<input name="Mn" type="number" step="0.05"></label><label>Cr %<input name="Cr" type="number" step="0.05"></label><label>Mo %<input name="Mo" type="number" step="0.05"></label><label>V %<input name="V" type="number" step="0.01"></label><label>Ni %<input name="Ni" type="number" step="0.05"></label><label>Cu %<input name="Cu" type="number" step="0.05"></label></div>
+        <div class="ce-out"></div>
+      </div>
+    </div>
+    <div class="callout red reveal"><span class="ico">⏰</span><p><b class="tag">Retak tertunda</b>Karena hidrogen butuh waktu berdifusi, retak dingin bisa muncul berjam-jam sampai beberapa hari setelah las. Untuk baja tertentu, spesifikasi mensyaratkan inspeksi akhir ditunda (mis. AWS D1.1: ≥ 48 jam untuk A514/A517/A709 HPS 100W). Cek spesifikasi proyek.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="lain" data-title="4 · Lamellar & Lainnya">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±60 menit</span></div>
+      <h2>Lamellar tearing, reheat, fatigue 📚</h2>
+      <p class="lead">Tidak semua retak berasal dari logam las.</p>
+    </div>
+
+    <div class="grid c2" data-stagger>
+      <div class="flip" data-k="lam"><div class="flip-inner"><div class="flip-face"><span class="emoji">🪜</span><h4>Lamellar tearing</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Robekan bertingkat di pelat tebal di bawah fillet/T-joint, sejajar permukaan. Penyebab: tegangan arah ketebalan + inklusi pipih (MnS).</p><p class="muted">Cegah: pelat kualitas Z (Z25/Z35, EN 10164), buttering, desain yang mengurangi beban arah ketebalan. Deteksi: UT.</p></div></div></div><div class="flip" data-k="rh"><div class="flip-inner"><div class="flip-face"><span class="emoji">♨️</span><h4>Reheat / stress relief cracking</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Retak di HAZ butir kasar saat PWHT pada baja Cr-Mo-V tertentu.</p><p class="muted">Cegah: ikuti prosedur PWHT, haluskan toe, material & consumable sesuai WPS.</p></div></div></div><div class="flip" data-k="liq"><div class="flip-inner"><div class="flip-face"><span class="emoji">🫠</span><h4>Liquation cracking</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Batas butir di HAZ dekat fusion line sempat mencair sebagian lalu robek saat susut.</p><p class="muted">Sering pada baja austenitik & paduan nikel dengan heat input tinggi.</p></div></div></div><div class="flip" data-k="fat"><div class="flip-inner"><div class="flip-face"><span class="emoji">🔁</span><h4>Fatigue crack</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Muncul saat beroperasi akibat beban berulang, sering dari toe atau ujung las. Permukaannya punya garis-garis seperti pantai (beach marks).</p><p class="muted">Cegah: detail desain baik, toe halus, tanpa undercut. Materi Fractures (Pak SA) membahas lebih dalam.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="kasus" data-title="5 · Detektif Retak">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· ±90 menit</span></div>
+      <h2>Detektif retak 🕵️</h2>
+      <p class="lead">Tujuh berkas kasus. Untuk setiap kasus tentukan: jenis retak, penyebab paling mungkin, dan pencegahannya. Kasus tuntas tanpa salah = poin penuh.</p>
+    </div>
+
+    <div id="detektif" class="reveal"></div>
+    <div class="callout reveal"><span class="ico">🛠️</span><p><b class="tag arc">Prosedur saat menemukan retak</b>Jangan pernah mengelas di atas retak. Tandai & laporkan (NCR) → buang sampai retak hilang (gerinda/gouging, konfirmasi MT/PT) → repair sesuai prosedur yang disetujui → inspeksi ulang (dengan waktu tunda bila perlu) → cari & perbaiki penyebabnya.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="6 · Kuis Akhir">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 06 <span class="jp">· ±40 menit</span></div>
+      <h2>Kuis akhir CR 🎖️</h2>
+      <p class="lead">Lima belas soal. Skor ≥ 80 = badge <b>Crack Hunter</b>. Buat kode skor (tombol XP, diawali <b>CR-</b>).</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="grid c3" style="margin-top:24px" data-stagger>
+      <div class="card"><span class="emoji">📅</span><h4>Asesmen</h4><p>Selasa, 9 Feb 2027, 10.20–12.00 (Bu AU).</p></div>
+      <div class="card"><span class="emoji">➡️</span><h4>Berikutnya</h4><p>Fractures and Different Kinds of Fractures (Pak SA), Senin 25 Jan 2027.</p></div>
+      <div class="card"><span class="emoji">🔗</span><h4>Hubungan</h4><p>Welding Imperfection (Bu AU & Pak HB) membahas retak sebagai salah satu cacat; di sini kita membahas mekanismenya.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · CR Cracking Phenomena in Welded Joints</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Bu AU. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Komposisi material, kasus, dan panduan CE adalah contoh untuk latihan, bukan data sertifikat atau pengganti perhitungan preheat menurut standar (EN 1011-2, AWS D1.1 Annex H). Untuk pekerjaan nyata, ikuti WPS & dokumen resmi.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge CR · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge CR tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

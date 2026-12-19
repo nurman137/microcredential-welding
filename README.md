@@ -246,6 +246,7 @@ Rencana lengkap ada di `docs/rencana-modul-pengajar.md`. Modul memakai mesin Mat
 | FW2 · Fillet Weld Inspection 2 (Fajar, 11–13 Jan 2027) | `modul/fw2/` | `src/modul/fw2/` | `dist/MataLas-FW2.zip` |
 | GW1 · Groove Weld Inspection 1 Plate (Asrafi, 14, 15, 18 Jan 2027) | `modul/gw1/` | `src/modul/gw1/` | `dist/MataLas-GW1.zip` |
 | GW2 · Groove Weld Inspection 2 Pipe (Chandra, 19–21 Jan 2027) | `modul/gw2/` | `src/modul/gw2/` | `dist/MataLas-GW2.zip` |
+| CR · Cracking Phenomena (Bu AU, 22 Jan 2027) | `modul/cr/` | `src/modul/cr/` | `dist/MataLas-CR.zip` |
 
 Build satu modul:
 

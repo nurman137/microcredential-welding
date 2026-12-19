@@ -1,0 +1,8 @@
+/* ===== CR ===== */
+.pt-svg svg .hs.on circle { fill: #49c6f2; }
+.case-file { background: var(--surface-2); border-left: 4px solid var(--hot); border-radius: var(--radius-sm); padding: 14px 16px; margin: 12px 0; line-height: 1.6; }
+#detektif { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.ce-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
+.ce-grid label { display: grid; gap: 3px; font-size: .8rem; font-weight: 600; }
+.ce-grid input { background: var(--bg-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; width: 100%; }
+.sort-item { text-align: left; }
