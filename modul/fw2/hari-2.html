@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari 2 · Bongkar Fillet | MataLas FW2</title>
+<meta name="description" content="Fillet weld break test dan makro etsa. Modul interaktif Fillet Weld Inspection 2.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="fw2-hari-2">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul FW2">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · FW2<small>Hari 2 · Bongkar Fillet</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">FW2 · Hari 2 dari 3 · Selasa, 12 Jan 2027</span>
+      <h1>Bongkar <span class="grad">Fillet</span></h1>
+      <p class="lead">VT hanya melihat permukaan. Root yang tidak menyatu, pori di dalam, retak dari root: semua tersembunyi. Hari ini kita <b>mematahkan</b> dan <b>memotong</b> fillet: fillet weld break test dan makro etsa.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Selasa, 12 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Pengajar: Fajar</span></div>
+      <div class="btn-row"><a class="btn" href="#kenapa">Mulai 🚀</a><a class="btn ghost" href="#patah">Langsung ke Lab Patahan</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="kenapa" data-title="1 · Kenapa Dibongkar?">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±40 menit</span></div>
+      <h2>Yang tidak terlihat saat VT 🙈</h2>
+      <p class="lead">Fillet yang mukanya cantik bisa saja tidak menyatu di root. Karena itu kualifikasi welder dan prosedur memakai uji yang merusak (destructive): uji patah dan makro.</p>
+    </div>
+
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">🔨</span><h4>Fillet weld break test</h4><p>Spesimen fillet dipatahkan, permukaan patahannya diperiksa: fusi ke root, pori, inklusi.</p><p class="muted">Acuan: ISO 9017 (cara uji), AWS D1.1 (kualifikasi welder), ISO 9606-1.</p></div>
+      <div class="card"><span class="emoji">🔬</span><h4>Makro etsa</h4><p>Spesimen dipotong melintang, dipoles, dietsa: terlihat penetrasi, jumlah pass, HAZ, ukuran kaki aktual.</p><p class="muted">Acuan: ISO 17639 (pemeriksaan makro/mikro).</p></div>
+      <div class="card"><span class="emoji">🧾</span><h4>Dipakai kapan?</h4><p>Uji kualifikasi welder & WPS, uji produksi (production test) bila diminta spesifikasi, dan investigasi kegagalan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="patah" data-title="2 · Lab Patahan">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±120 menit</span></div>
+      <h2>Lab fillet weld break test 🔨</h2>
+      <p class="lead">Delapan spesimen acak. Lihat permukaan patahannya, pakai lup untuk membaca ukuran indikasi, lalu putuskan lulus atau gagal.</p>
+    </div>
+
+    <div class="grid c3" data-stagger>
+      <div class="card"><h4>① Fusi ke root</h4><p>Harus lengkap sampai root. Ada bagian halus tidak menyatu = gagal.</p></div>
+      <div class="card"><h4>② Indikasi tunggal</h4><p>Pori/inklusi terbesar ≤ <b>2,4 mm</b> (3/32 in).</p></div>
+      <div class="card"><h4>③ Jumlah</h4><p>Jumlah dimensi terbesar semua indikasi ≤ <b>10 mm</b> per 150 mm.</p></div>
+    </div>
+    <p class="muted" style="font-size:.85rem">Ringkasan kriteria AWS D1.1 untuk kualifikasi welder (tertekuk rata tanpa patah = lulus). ISO 9606-1 memakai kriteria ISO 5817 dengan pengecualian; cek standar edisi yang dipakai.</p>
+    <div class="two-col reveal" id="break-lab" style="margin-top:14px">
+      <div class="svg-panel bt-view"></div>
+      <div class="sim bt-side"></div>
+    </div>
+    <div class="sub reveal">
+      <h3>🛠️ Cara melakukan break test (ringkas)</h3>
+      <div class="flow" data-stagger>
+        <div class="card"><h4>Siapkan</h4><p>Spesimen fillet T-joint, lalu VT dulu. Bila diminta, buat takik di tengah muka las supaya patah di las.</p></div>
+        <div class="card"><h4>Tekan</h4><p>Web ditekan/dipukul ke arah las (root tertarik) sampai patah atau tertekuk rata.</p></div>
+        <div class="card"><h4>Periksa</h4><p>Lihat permukaan patahan dengan lup: fusi root, pori, inklusi. Ukur dan catat.</p></div>
+        <div class="card"><h4>Laporkan</h4><p>Lulus/gagal + foto patahan + ukuran indikasi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="makro-bab" data-title="3 · Makro Etsa">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±120 menit</span></div>
+      <h2>Membaca makro etsa 🔬</h2>
+      <p class="lead">Makro adalah "foto rontgen" versi potongan: geometri las sebenarnya terlihat jelas. Baca grid 1 mm untuk ukuran, cari batas pass, dan temukan cacat.</p>
+    </div>
+
+    <div class="flow" data-stagger>
+      <div class="card"><h4>1 · Potong</h4><p>Melintang tegak lurus las, hindari panas berlebih saat memotong.</p></div>
+      <div class="card"><h4>2 · Gerinda & amplas</h4><p>Bertahap dari kasar ke halus (mis. 80 → 1200).</p></div>
+      <div class="card"><h4>3 · Etsa</h4><p>Larutan etsa (mis. nital) sesuai prosedur lab, sampai pola las muncul.</p></div>
+      <div class="card"><h4>4 · Bilas & foto</h4><p>Bilas, keringkan, foto dengan skala. Ukur kaki, throat, penetrasi.</p></div>
+    </div>
+    <div class="callout red reveal"><span class="ico">⚠️</span><p><b class="tag">K3 lab</b>Larutan etsa bersifat korosif dan mengandung alkohol (mudah terbakar). Pakai sarung tangan tahan kimia, kacamata/face shield, ruang berventilasi, dan ikuti MSDS.</p></div>
+    <div id="makro" class="reveal" style="margin-top:20px"></div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Break test: fusi ke root + ukuran & jumlah indikasi.</li><li>Makro: ukuran kaki/throat aktual, penetrasi, jumlah pass, HAZ, cacat dalam.</li></ul></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="4 · Kuis Hari 2">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±40 menit</span></div>
+      <h2>Kuis Hari 2 🎗️</h2>
+      <p class="lead">Sepuluh soal uji patah & makro.</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Besok · Rabu, 13 Jan</span><h3 style="margin:0">Hari 3 · Welder & Patroli Proyek</h3><p class="muted" style="margin:4px 0 0">Kualifikasi welder fillet, patroli panel P-21 3D, NCR, kuis akhir.</p></div>
+      <a class="btn" href="hari-3.html">Lanjut Hari 3 →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · FW2 Fillet Weld Inspection 2</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Fajar. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Ringkasan AWS D1.1:2020, ISO 5817:2014, ISO 9606-1, ISO 9017 dan ISO 17639 ditulis ulang untuk latihan, bukan teks asli. Panel P-21, spesimen, WPS dan welder adalah contoh fiktif. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge FW2 · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge FW2 tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

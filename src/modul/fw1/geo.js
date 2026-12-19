@@ -75,14 +75,16 @@ export function sectionSVG(g, opt = {}) {
   const fusion = `M${X(g.z1)},${Y(0)} Q${X(g.z1 * 0.55)},${Y(-dip)} ${X(rp[0])},${Y(rp[1])} Q${X(-dip)},${Y(g.z2 * 0.55)} ${X(0)},${Y(g.z2)}`;
   const haz = `M${X(g.z1 + 1.6)},${Y(0)} Q${X(g.z1 * 0.55)},${Y(-dip - 1.8)} ${X(rp[0] - 1.3)},${Y(rp[1] - 1.3)} Q${X(-dip - 1.8)},${Y(g.z2 * 0.55)} ${X(0)},${Y(g.z2 + 1.6)}`;
   const hatch = opt.hatch !== false;
+  const WF = opt.weld ?? '#8b9199'; const PF = opt.plate ?? '#3a4048'; const PL = opt.plateLine ?? '#4a515b';
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Penampang las fillet">
-  <defs><pattern id="hx${opt.id || ''}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#3a4048"/>${hatch ? '<line x1="0" y1="0" x2="0" y2="8" stroke="#4a515b" stroke-width="2"/>' : ''}</pattern></defs>
+  <defs><pattern id="hx${opt.id || ''}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${PF}"/>${hatch ? `<line x1="0" y1="0" x2="0" y2="8" stroke="${PL}" stroke-width="2"/>` : ''}</pattern></defs>
   <rect x="${X(-tw)}" y="${Y(0)}" width="${W - X(-tw)}" height="${tb * S}" fill="url(#hx${opt.id || ''})"/>
   <rect x="${X(-tw)}" y="0" width="${tw * S}" height="${Y(0)}" fill="url(#hx${opt.id || ''})"/>
   ${opt.showHaz ? `<path d="${haz} L${X(0)},${Y(0)} Z" fill="#ff7a1a14" stroke="#ff7a1a55" stroke-dasharray="4 4"/>` : ''}
-  <path d="${fusion} L${face.split(' L').reverse().join(' L')} Z" fill="#8b9199"/>
-  <path d="M${face} L${X(0)},${Y(0)} Z" fill="#8b9199" stroke="#d5dae0" stroke-width="1.6"/>
-  ${pen > 0 ? `<path d="${fusion}" fill="none" stroke="#ffd16699" stroke-width="1.4" stroke-dasharray="5 3"/>` : `<path d="${fusion}" fill="none" stroke="#ffd16655" stroke-width="1.2" stroke-dasharray="5 3"/>`}
+  ${opt.haz ? `<path d="${haz} L${X(0)},${Y(0)} Z" fill="${opt.haz}"/>` : ''}
+  <path d="${fusion} L${face.split(' L').reverse().join(' L')} Z" fill="${WF}"/>
+  <path d="M${face} L${X(0)},${Y(0)} Z" fill="${WF}" stroke="${opt.faceLine ?? '#d5dae0'}" stroke-width="1.6"/>
+  ${opt.noFusion ? '' : pen > 0 ? `<path d="${fusion}" fill="none" stroke="#ffd16699" stroke-width="1.4" stroke-dasharray="5 3"/>` : `<path d="${fusion}" fill="none" stroke="#ffd16655" stroke-width="1.2" stroke-dasharray="5 3"/>`}
   ${opt.extra ? opt.extra({ X, Y, S, pts }) : ''}
 </svg>`;
 }

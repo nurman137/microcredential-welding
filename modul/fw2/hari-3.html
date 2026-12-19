@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari 3 · Welder & Patroli | MataLas FW2</title>
+<meta name="description" content="Kualifikasi welder fillet, patroli panel 3D, NCR. Modul interaktif Fillet Weld Inspection 2.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="fw2-hari-3">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul FW2">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · FW2<small>Hari 3 · Welder & Patroli Proyek</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">FW2 · Hari 3 dari 3 · Rabu, 13 Jan 2027</span>
+      <h1>Welder &amp; <span class="grad">Patroli Proyek</span></h1>
+      <p class="lead">Sebelum las dimulai: <b>apakah welder-nya terkualifikasi?</b> Setelah las selesai: <b>patroli panel</b> 3D dengan las intermittent, putuskan, dan terbitkan <b>NCR</b>. Tutup dengan kuis akhir.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Rabu, 13 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Asesmen: Rabu, 10 Feb 2027</span></div>
+      <div class="btn-row"><a class="btn" href="#welder">Mulai 🚀</a><a class="btn ghost" href="#patroli-bab">Langsung ke patroli P-21</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="welder" data-title="1 · Kualifikasi Welder">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±100 menit</span></div>
+      <h2>Welder ini boleh ngelas di sini? 🪪</h2>
+      <p class="lead">Inspektur wajib mengecek WPQ sebelum welder mulai. Yang paling sering dicek untuk fillet: proses, posisi, material/tebal, dan masa berlaku.</p>
+    </div>
+
+    <div class="table-scroll reveal"><table class="cmp-table"><thead><tr><th>Posisi uji (AWS, pelat)</th><th>ISO 9606-1</th><th>Mencakup fillet posisi (ringkasan AWS)</th></tr></thead><tbody>
+      <tr><td>1F · datar</td><td>PA</td><td>1F</td></tr>
+      <tr><td>2F · horizontal</td><td>PB</td><td>1F, 2F</td></tr>
+      <tr><td>3F · vertikal</td><td>PF (naik) / PG (turun)</td><td>1F, 2F, 3F</td></tr>
+      <tr><td>4F · overhead</td><td>PD</td><td>1F, 2F, 4F</td></tr>
+      <tr><td>3F + 4F</td><td>–</td><td>semua posisi fillet</td></tr>
+    </tbody></table></div>
+    <p class="muted" style="font-size:.85rem">Ringkasan untuk latihan; tabel cakupan ISO 9606-1 berbeda dari AWS. Selalu cek tabel standar & edisi proyek.</p>
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">🧪</span><h4>Uji fillet welder</h4><p>VT, lalu fracture test (break) atau makro sesuai standar.</p></div>
+      <div class="card"><span class="emoji">⏳</span><h4>Kontinuitas</h4><p>Tidak memakai proses itu &gt; 6 bulan → kualifikasi perlu dikonfirmasi/diuji ulang (AWS & ISO, cek edisi).</p></div>
+      <div class="card"><span class="emoji">🔑</span><h4>Variabel esensial</h4><p>Ganti proses (SMAW ↔ FCAW), posisi di luar cakupan, atau kelompok material → perlu kualifikasi lain.</p></div>
+    </div>
+    <div id="welder-rounds" class="reveal" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section class="chapter" id="patroli-bab" data-title="2 · Patroli Panel P-21">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±150 menit</span></div>
+      <h2>Patroli panel P-21 🔦</h2>
+      <p class="lead">Panel 1350 × 900 mm dengan tiga stiffener: S1 intermittent <b>chain</b>, S2 intermittent <b>staggered</b>, S3 <b>menerus</b>. Semua z5, intermittent 100-250, segmen wajib di kedua ujung. Acuan cacat permukaan: <b>ISO 5817 level C</b>. Temukan 9 temuan, putuskan, lalu tulis NCR.</p>
+    </div>
+
+    <div class="callout reveal"><span class="ico">🧾</span><p><b class="tag arc">Gambar P-21 (contoh)</b>S1: fillet z5 dua sisi, intermittent chain 100-250. S2: fillet z5 dua sisi, intermittent staggered 100-250. S3: fillet z5 dua sisi menerus. Semua stiffener: segmen las wajib di kedua ujung. Sisi A = sisi depan (menghadap kamera awal), sisi B = sisi belakang.</p></div>
+    <div id="patroli">
+    <div class="pt-goto reveal"><span class="muted" style="align-self:center">Kamera:</span><button class="toggle" type="button" data-go="S1">S1 · chain</button><button class="toggle" type="button" data-go="S2">S2 · staggered</button><button class="toggle" type="button" data-go="S3">S3 · menerus</button><button class="toggle" type="button" data-go="home">🎯 Semua</button></div>
+    <div class="lab pt-lab">
+      <div class="lab-stages">
+        <div class="lab-hud"><span class="pill pt-hud">⭐ 0</span></div>
+        <div class="lab-stage needs-webgl pt-stage"></div>
+        <div class="lab-hint">drag = putar · scroll/pinch = zoom · klik kanan/2 jari = geser · klik temuan di model</div>
+      </div>
+      <aside class="lab-side pt-panel"></aside>
+    </div>
+    </div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Cek dimensi (segmen, pitch, ujung) DAN cacat permukaan.</li><li>Reject → NCR dengan disposisi tepat: kekurangan las → repair; profil → rework; use-as-is hanya dengan konsesi resmi.</li></ul></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="3 · Kuis Akhir">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±60 menit</span></div>
+      <h2>Kuis akhir FW2 🎖️</h2>
+      <p class="lead">Lima belas soal. Skor ≥ 80 = badge <b>Fillet Inspector 2</b>. Lalu buat kode skor (tombol XP, diawali <b>FW2-</b>) untuk klasemen.</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="grid c3" style="margin-top:24px" data-stagger>
+      <div class="card"><span class="emoji">📅</span><h4>Asesmen fillet</h4><p>Rabu, 10 Feb 2027, 08.40–12.00 (HB/Fajar). Ulangi cek intermittent, lab patahan, makro, dan patroli.</p></div>
+      <div class="card"><span class="emoji">🔗</span><h4>Masih ada FW1</h4><p>Anatomi, simbol, gauge, dan Arena fillet ada di modul FW1.</p></div>
+      <div class="card"><span class="emoji">➡️</span><h4>Berikutnya</h4><p>Groove Weld Inspection 1 (Pak Asrafi), mulai Kamis, 14 Jan 2027.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · FW2 Fillet Weld Inspection 2</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Fajar. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Ringkasan AWS D1.1:2020, ISO 5817:2014, ISO 9606-1, ISO 9017 dan ISO 17639 ditulis ulang untuk latihan, bukan teks asli. Panel P-21, spesimen, WPS dan welder adalah contoh fiktif. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge FW2 · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge FW2 tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

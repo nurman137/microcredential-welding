@@ -1,0 +1,21 @@
+MataLas · FW2 Fillet Weld Inspection 2
+Modul interaktif Microcredential Paket 3 Inspeksi Visual · Politeknik Negeri Batam
+
+CARA PAKAI
+1. Ekstrak zip ini.
+2. Unggah ISI folder MataLas-FW2 ke hosting (cPanel File Manager, Netlify, GitHub Pages, dll.).
+   Tidak perlu PHP atau database: semuanya file statis.
+3. Buka index.html di browser.
+   Tanpa hosting pun bisa: klik ganda index.html di laptop (Chrome/Edge/Firefox).
+
+HALAMAN
+- index.html     : beranda modul, peta 3 hari, catatan untuk pengajar
+- hari-1.html    : Fillet di Struktur Kapal (Sen, 11 Jan 2027)
+- hari-2.html    : Bongkar Fillet: break test & makro (Sel, 12 Jan 2027)
+- hari-3.html    : Welder & Patroli Proyek (Rab, 13 Jan 2027)
+- klasemen.html  : pengajar mengecek kode skor peserta (FW2-...) dan menyusun klasemen
+
+CATATAN
+- XP, badge dan klasemen tersimpan di browser masing-masing perangkat (tidak ada server).
+- Tekan P untuk mode presentasi.
+- Isi teknis berstatus DRAF: mohon diverifikasi pengajar (daftarnya ada di index.html, bagian "Untuk pengajar").

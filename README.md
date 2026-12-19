@@ -243,6 +243,7 @@ Rencana lengkap ada di `docs/rencana-modul-pengajar.md`. Modul memakai mesin Mat
 | Modul | Halaman | JS | Zip |
 |---|---|---|---|
 | FW1 · Fillet Weld Inspection 1 (HB, 6–8 Jan 2027) | `modul/fw1/` | `src/modul/fw1/` | `dist/MataLas-FW1.zip` |
+| FW2 · Fillet Weld Inspection 2 (Fajar, 11–13 Jan 2027) | `modul/fw2/` | `src/modul/fw2/` | `dist/MataLas-FW2.zip` |
 
 Build satu modul:
 

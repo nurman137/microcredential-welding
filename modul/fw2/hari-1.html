@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari 1 · Fillet di Struktur Kapal | MataLas FW2</title>
+<meta name="description" content="Fillet di struktur kapal: anatomi blok, las intermittent, distorsi. Modul interaktif Fillet Weld Inspection 2.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="fw2-hari-1">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul FW2">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · FW2<small>Hari 1 · Fillet di Struktur Kapal</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">FW2 · Hari 1 dari 3 · Senin, 11 Jan 2027</span>
+      <h1>Fillet di <span class="grad">Struktur Kapal</span></h1>
+      <p class="lead">Di FW1 kamu belajar fillet di coupon. Sekarang naik level ke <b>blok kapal</b>: kenali bagian-bagiannya, periksa <b>las intermittent</b> (segmen, pitch, ujung), dan pahami kenapa <b>urutan las</b> menentukan distorsi.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Senin, 11 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Pengajar: Fajar</span></div>
+      <div class="btn-row"><a class="btn" href="#blok">Mulai 🚀</a><a class="btn ghost" href="#intermittent">Langsung ke cek intermittent</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="blok" data-title="1 · Anatomi Blok">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±90 menit</span></div>
+      <h2>Elevasi floor dasar ganda 🚢</h2>
+      <p class="lead">Satu potongan melintang dasar ganda saja sudah berisi puluhan sambungan fillet. Klik angka oranye: apa bagiannya, dan apa yang dicari inspektur di sana.</p>
+    </div>
+
+    <div class="two-col reveal" id="anatomi-blok">
+      <div class="svg-panel ab-svg"></div>
+      <div class="card ab-info"></div>
+    </div>
+    <div class="grid c3" style="margin-top:20px" data-stagger>
+      <div class="card"><span class="emoji">📐</span><h4>Ukuran fillet dari mana?</h4><p>Di kapal, ukuran fillet biasanya ditentukan <b>rules kelas</b> (BKI, dll.) berdasarkan tebal pelat & fungsi sambungan, lalu ditulis di gambar. Inspektur mengecek terhadap gambar yang disetujui.</p></div>
+      <div class="card"><span class="emoji">🔁</span><h4>Menerus atau intermittent?</h4><p>Di daerah tangki, ujung, dan bagian berbeban tinggi biasanya <b>menerus</b>. Di daerah lain boleh <b>intermittent</b> sesuai gambar.</p></div>
+      <div class="card"><span class="emoji">🧷</span><h4>Ujung = titik kritis</h4><p>Ujung stiffener, bracket, scallop, collar plate: las harus tertutup rapi (wrap-around), tanpa crater crack.</p></div>
+    </div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Kenali nama bagian supaya bisa menulis lokasi temuan dengan benar.</li><li>Fokus: ukuran sesuai gambar, ujung tertutup, tidak ada retak di ujung.</li></ul></div>
+  </div>
+</section>
+
+<section class="chapter" id="intermittent" data-title="2 · Cek Intermittent">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±100 menit</span></div>
+      <h2>Las intermittent: segmen, pitch, ujung 📏</h2>
+      <p class="lead">Lima stiffener acak. Klik segmen atau celah untuk "mengukur" dengan meteran. Tandai yang tidak sesuai gambar, lalu tekan Periksa. Hati-hati: tidak semua stiffener punya masalah.</p>
+    </div>
+
+    <div class="reveal" id="cek-intermittent" style="display:grid;gap:14px">
+      <div class="svg-panel it-view"></div>
+      <div class="sim it-side"></div>
+    </div>
+    <div class="grid c3" style="margin-top:20px" data-stagger>
+      <div class="card"><h4>1 · Panjang segmen</h4><p>Setiap segmen ≥ panjang di gambar. Segmen pendek = kekurangan las.</p></div>
+      <div class="card"><h4>2 · Pitch</h4><p>Jarak pusat-ke-pusat ≤ pitch gambar (AWS). Kalau gambar ISO, yang dicek celah (e).</p></div>
+      <div class="card"><h4>3 · Ujung</h4><p>Segmen wajib ada di kedua ujung stiffener (gambar/rules kelas). Ujung tanpa las = sumber retak.</p></div>
+    </div>
+    <div class="callout reveal"><span class="ico">🧮</span><p><b class="tag arc">Cara cepat di lapangan</b>Tandai titik nol di ujung stiffener, lalu ukur posisi awal &amp; akhir tiap segmen dengan meteran. Catat di tabel. Pitch = selisih titik tengah dua segmen berurutan.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="distorsi-bab" data-title="3 · Urutan Las & Distorsi">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±80 menit</span></div>
+      <h2>Urutan las vs distorsi 🌀</h2>
+      <p class="lead">Las menyusut saat dingin dan menarik pelat. Inspektur tidak merancang urutan las, tapi memastikan urutan yang ditetapkan dijalankan dan mengukur hasilnya.</p>
+    </div>
+
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">↔️</span><h4>Seimbang</h4><p>Las dua sisi bergantian atau bersamaan, bukan satu sisi penuh dulu.</p></div>
+      <div class="card"><span class="emoji">⬅️</span><h4>Backstep</h4><p>Segmen pendek dilas berlawanan arah kemajuan, panas tersebar.</p></div>
+      <div class="card"><span class="emoji">🎯</span><h4>Tengah ke luar</h4><p>Panel besar dilas dari tengah ke tepi supaya susut bisa "lari".</p></div>
+    </div>
+    <div id="distorsi" class="reveal" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="4 · Kuis Hari 1">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±40 menit</span></div>
+      <h2>Kuis Hari 1 🎗️</h2>
+      <p class="lead">Sepuluh soal. Skor ≥ 80 = badge "Lulus Hari 1".</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Besok · Selasa, 12 Jan</span><h3 style="margin:0">Hari 2 · Bongkar Fillet</h3><p class="muted" style="margin:4px 0 0">Fillet weld break test & makro etsa: melihat yang tidak terlihat saat VT.</p></div>
+      <a class="btn" href="hari-2.html">Lanjut Hari 2 →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · FW2 Fillet Weld Inspection 2</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Fajar. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Ringkasan AWS D1.1:2020, ISO 5817:2014, ISO 9606-1, ISO 9017 dan ISO 17639 ditulis ulang untuk latihan, bukan teks asli. Panel P-21, spesimen, WPS dan welder adalah contoh fiktif. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge FW2 · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge FW2 tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

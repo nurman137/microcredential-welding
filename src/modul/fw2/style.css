@@ -1,0 +1,9 @@
+/* ===== FW2 ===== */
+b.good, .good { color: var(--ok); }
+b.bad, .bad { color: var(--bad); }
+.ab-svg svg .hs { cursor: pointer; }
+.ab-svg svg .hs.on circle { fill: #49c6f2; }
+.ab-svg svg [data-p] { cursor: pointer; }
+.pt-lab .lab-stage { height: 560px; }
+.pt-goto { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bt-view svg { width: 100%; height: auto; }
