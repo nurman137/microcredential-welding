@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi · Membaca Patahan | MataLas FR</title>
+<meta name="description" content="Patah ulet vs getas, Charpy & suhu transisi, fatigue, titik awal, investigasi kegagalan. Modul interaktif Fractures.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="fr-materi">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul FR">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · FR<small>Fractures · 1 hari</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">FR · 1 hari · Senin, 25 Jan 2027</span>
+      <h1>Membaca <span class="grad">Patahan</span></h1>
+      <p class="lead">Permukaan patahan itu seperti CCTV: merekam bagaimana dan dari mana sebuah komponen patah. Hari ini: <b>ulet vs getas</b>, <b>uji Charpy & suhu transisi</b>, <b>fatigue</b>, cari <b>titik awal</b>, dan langkah investigasi kegagalan.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Senin, 25 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Pengajar: Bu SA</span></div>
+      <div class="btn-row"><a class="btn" href="#kenapa">Mulai 🚀</a><a class="btn ghost" href="#asal">Langsung ke cari titik awal</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="kenapa" data-title="1 · Kenapa Patahan?">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±40 menit</span></div>
+      <h2>Patahan menyimpan cerita 📼</h2>
+      <p class="lead">Ketika struktur gagal, pertanyaan pertama selalu: kenapa? Jawabannya sering tertulis di permukaan patahan, asal tidak dirusak.</p>
+    </div>
+
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">🚢</span><h4>Kapal Liberty (1940-an)</h4><p>Ratusan kapal las retak, beberapa terbelah dua di laut dingin. Pelajaran: baja bisa getas di suhu rendah, sambungan las adalah titik kritis.</p></div>
+      <div class="card"><span class="emoji">🛢️</span><h4>Alexander L. Kielland (1980)</h4><p>Retak fatigue dari las fillet kecil di brace (Misi 1 MataLas). Beban gelombang berulang → patah → rig terbalik.</p></div>
+      <div class="card"><span class="emoji">🔍</span><h4>Peran inspektur</h4><p>Mengenali jenis patahan secara visual, mengamankan bukti, dan melaporkan. Analisis lanjutan dilakukan di lab.</p></div>
+    </div>
+    <div class="grid c2" style="margin-top:16px" data-stagger>
+      <div class="card"><h4>💪 Patah ulet (ductile)</h4><ul><li>Deformasi plastis besar, ada necking</li><li>Permukaan kusam, berserat</li><li>Bibir geser ±45° di tepi</li><li>Menyerap banyak energi, "memberi tanda" sebelum patah</li></ul></div>
+      <div class="card"><h4>🧊 Patah getas (brittle)</h4><ul><li>Hampir tanpa deformasi</li><li>Datar, berkilau/kristalin</li><li>Pola chevron menunjuk titik awal</li><li>Cepat, tiba-tiba, tanpa peringatan</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="tarik-bab" data-title="2 · Uji Tarik Virtual">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±50 menit</span></div>
+      <h2>Tarik sampai patah 🧲</h2>
+      <p class="lead">Pilih material, lalu geser slider untuk menarik spesimen. Bandingkan bentuk kurva, perpanjangan, dan permukaan patahannya.</p>
+    </div>
+
+    <div class="sim reveal" id="tarik">
+      <div class="btn-row" style="margin:0"><button class="toggle" type="button" data-m="ulet" aria-pressed="true">Baja struktur</button><button class="toggle" type="button" data-m="getas" aria-pressed="false">Besi tuang</button><button class="toggle" type="button" data-m="dingin" aria-pressed="false">Baja di −50 °C</button></div>
+      <div class="svg-panel tk-view"></div>
+      <div class="slider-row"><label>Tarik spesimen →</label><input type="range" min="0" max="100" step="1" value="0"></div>
+      <div class="tk-out"></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="charpy-bab" data-title="3 · Charpy & Suhu Transisi">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±90 menit</span></div>
+      <h2>Uji Charpy: kapan baja jadi getas? ❄️</h2>
+      <p class="lead">Spesimen bertakik dipukul bandul. Makin tinggi bandul berayun setelah memukul, makin sedikit energi yang diserap (getas). Uji dua baja di berbagai suhu, lalu tampilkan kurvanya.</p>
+    </div>
+
+    <div class="two-col reveal" id="charpy">
+      <div><div class="svg-panel cp-view"></div><div class="svg-panel cp-chart" style="margin-top:10px"></div></div>
+      <div class="sim">
+        <div class="btn-row" style="margin:0"><button class="toggle" type="button" data-st="A" aria-pressed="true">Baja A (J2)</button><button class="toggle" type="button" data-st="B" aria-pressed="false">Baja B (JR)</button></div>
+        <div class="slider-row"><label>Suhu uji <output>−20 °C</output></label><input type="range" name="T" min="-80" max="60" step="10" value="-20"></div>
+        <div class="btn-row" style="margin:0"><button class="btn small" type="button" data-test>🔨 Uji!</button><button class="btn small ghost" type="button" data-curve>📈 Tampilkan kurva</button></div>
+        <div class="cp-out"></div>
+        <p class="muted" style="font-size:.82rem;margin:0">Angka ilustrasi. Grade baja (JR, J0, J2…) menyatakan syarat energi impak pada suhu tertentu (cek standar material).</p>
+      </div>
+    </div>
+    <div class="callout reveal"><span class="ico">🔗</span><p><b class="tag arc">Hubungan dengan las</b>WPS untuk proyek bersyarat impak membatasi heat input & interpass: heat input terlalu tinggi → butir HAZ kasar → ketangguhan turun. Inspektur mengecek parameter itu selama las.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="fatigue" data-title="4 · Fatigue">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±60 menit</span></div>
+      <h2>Fatigue: retak yang tumbuh pelan-pelan 🔁</h2>
+      <p class="lead">Beban berulang (gelombang, mesin, lalu lintas) bisa mematahkan baja walau tegangannya jauh di bawah kekuatan luluh. Pada sambungan las, fatigue hampir selalu mulai dari toe atau ujung las.</p>
+    </div>
+
+    <div class="flow" data-stagger>
+      <div class="card"><h4>1 · Inisiasi</h4><p>Di konsentrasi tegangan: toe, undercut, ujung bracket, arc strike.</p></div>
+      <div class="card"><h4>2 · Perambatan</h4><p>Retak tumbuh setiap siklus. Meninggalkan <b>beach marks</b>.</p></div>
+      <div class="card"><h4>3 · Patah akhir</h4><p>Sisa penampang tidak kuat lagi → patah mendadak (zona kasar).</p></div>
+    </div>
+    <div class="sub reveal"><h3>🔎 Baca permukaan patahan</h3><div id="baca"></div></div>
+  </div>
+</section>
+
+<section class="chapter" id="asal" data-title="5 · Cari Titik Awal">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· ±60 menit</span></div>
+      <h2>Dari mana patahan dimulai? 🎯</h2>
+      <p class="lead">Lima spesimen. Klik titik awal patahan. Beach marks melingkari titik awal; ujung chevron menunjuk ke arahnya.</p>
+    </div>
+
+    <div class="two-col reveal" id="origin">
+      <div class="svg-panel og-view"></div>
+      <div class="sim og-side"></div>
+    </div>
+    <div class="grid c3" style="margin-top:16px" data-stagger>
+      <div class="flip" data-k="scc"><div class="flip-inner"><div class="flip-face"><span class="emoji">🧪</span><h4>Stress corrosion cracking</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Tegangan tarik + material rentan + lingkungan korosif tertentu (mis. klorida untuk stainless). Retak bercabang.</p></div></div></div>
+      <div class="flip" data-k="creep"><div class="flip-inner"><div class="flip-face"><span class="emoji">🔥</span><h4>Creep</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Mulur di suhu tinggi (boiler, pipa uap) di bawah beban tetap; patah setelah waktu lama.</p></div></div></div>
+      <div class="flip" data-k="he"><div class="flip-inner"><div class="flip-face"><span class="emoji">💧</span><h4>Hydrogen embrittlement</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Hidrogen membuat baja keras jadi getas. Saudara dekat retak dingin las (modul CR, Bu AU).</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="investigasi" data-title="6 · Investigasi Kegagalan">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 06 <span class="jp">· ±60 menit</span></div>
+      <h2>Langkah investigasi kegagalan 🧾</h2>
+      <p class="lead">Susun langkah dari yang pertama. Ingat: bukti paling berharga adalah permukaan patahan yang masih utuh.</p>
+    </div>
+
+    <div id="urutan" class="reveal"></div>
+    <div class="callout red reveal"><span class="ico">🚫</span><p><b class="tag">Jangan!</b>Menyatukan dua bagian patahan untuk "dicek pas", menggosok/menyikat permukaan patahan, membiarkannya berkarat, atau langsung mengelas tanpa investigasi.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="7 · Kuis Akhir">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 07 <span class="jp">· ±40 menit</span></div>
+      <h2>Kuis akhir FR 🎖️</h2>
+      <p class="lead">Lima belas soal. Skor ≥ 80 = badge <b>Fracture Reader</b>. Buat kode skor (tombol XP, diawali <b>FR-</b>).</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="grid c3" style="margin-top:24px" data-stagger>
+      <div class="card"><span class="emoji">📅</span><h4>Asesmen</h4><p>Jumat, 5 Feb 2027, 12.50–14.30 (Bu SA).</p></div>
+      <div class="card"><span class="emoji">➡️</span><h4>Berikutnya</h4><p>Introduction to Corrosion (Pak HW), 26–27 Jan 2027.</p></div>
+      <div class="card"><span class="emoji">🔗</span><h4>Praktik</h4><p>Destructive Testing (Pak SR, 1–4 Feb) membahas uji kekerasan, tekuk, dan makro di lab.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · FR Fractures and Different Kinds of Fractures</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Bu SA. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Kurva tegangan-regangan, data Charpy, dan permukaan patahan adalah ilustrasi untuk latihan, bukan data uji material sebenarnya. Untuk pekerjaan nyata, rujuk standar uji (mis. ISO 148-1, ASTM E23, ISO 6892-1) dan sertifikat material.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge FR · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge FR tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

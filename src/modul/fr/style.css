@@ -1,0 +1,7 @@
+/* ===== FR ===== */
+.og-view svg { cursor: crosshair; max-height: 380px; }
+.urut-done { margin: 0 0 6px; padding-left: 20px; }
+.urut-done li { margin: 4px 0; }
+.urut-pool { display: flex; flex-wrap: wrap; gap: 8px; }
+#urutan { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.pend { transition: transform .9s; }
