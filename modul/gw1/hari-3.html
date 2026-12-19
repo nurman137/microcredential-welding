@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari 3 · Inspeksi Butt | MataLas GW1</title>
+<meta name="description" content="Katalog cacat butt, inspeksi 3D tiga coupon, Arena, laporan VT. Modul interaktif Groove Weld Inspection 1.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="gw1-hari-3">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul GW1">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · GW1<small>Hari 3 · Inspeksi Butt & Keputusan</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn bs-btn" type="button" data-bukusaku title="Ringkasan kriteria AWS & ISO">📘 <span class="hide-sm">Buku Saku</span></button>
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">GW1 · Hari 3 dari 3 · Senin, 18 Jan 2027</span>
+      <h1>Inspeksi Butt &amp; <span class="grad">Keputusan</span></h1>
+      <p class="lead">Las sudah jadi. Periksa <b>dua sisi</b>: muka dan root. Kenali 15 cacat butt, inspeksi <b>tiga coupon 3D</b>, adu cepat di <b>Arena butt</b>, tulis laporan VT, lalu kuis akhir.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Senin, 18 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Asesmen: Kamis, 11 Feb 2027</span></div>
+      <div class="btn-row"><a class="btn" href="#katalog-bab">Mulai 🚀</a><a class="btn ghost" href="#lab">Langsung ke Lab 3D</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="katalog-bab" data-title="1 · Katalog Cacat Butt">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±60 menit</span></div>
+      <h2>Katalog cacat las butt 📚</h2>
+      <p class="lead">Klik kartu untuk detail. Banyak cacat butt ada di sisi root: kalau sisi root bisa diakses, wajib diperiksa juga.</p>
+    </div>
+
+    <div id="katalog" class="reveal"></div>
+    <div class="sub reveal"><h3>⚡ Tebak cacat</h3><div id="tebak-cacat"></div></div>
+  </div>
+</section>
+
+<section class="chapter" id="lab" data-title="2 · Lab Inspeksi 3D">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±100 menit</span></div>
+      <h2>Lab inspeksi 3D: tiga coupon butt ⚖️</h2>
+      <p class="lead">Putar model ke bawah untuk melihat sisi root. Klik cacat, baca hasil ukur, putuskan. Ganti acuan untuk melihat bedanya. Keputusan masuk ke laporan di Bab 4.</p>
+    </div>
+
+    <div id="fw-lab">
+      <div class="spec-switch reveal"><button class="toggle" type="button" data-cp="BW-21" aria-pressed="true">BW-21 · 12 mm</button><button class="toggle" type="button" data-cp="BW-22" aria-pressed="false">BW-22 · 16 mm</button><button class="toggle" type="button" data-cp="BW-23" aria-pressed="false">BW-23 · 10 mm</button></div>
+      <div class="callout reveal"><span class="ico">🧾</span><p><b class="tag arc">Data benda uji</b><span class="fw-data"></span></p></div>
+      <div class="lab">
+        <div class="lab-stages">
+          <div class="lab-hud"><span class="pill">⚖️ <b class="fw-score">0 diputuskan</b></span></div>
+          <div class="lab-stage needs-webgl"></div>
+          <div class="lab-hint">drag = putar (ke bawah untuk sisi root) · scroll/pinch = zoom · klik cacat di model atau daftar</div>
+        </div>
+        <aside class="lab-side">
+          <label class="muted" style="font-size:.8rem;font-weight:700">ACUAN YANG BERLAKU</label>
+          <select class="fw-code"></select>
+          <div class="lab-toggles"><button class="toggle" type="button" data-lab="markers" aria-pressed="false">📍 Tunjukkan semua</button><button class="toggle" type="button" data-lab="reset">🎯 Reset kamera</button></div>
+          <div class="defect-info fw-info"></div>
+          <div class="defect-list"></div>
+        </aside>
+      </div>
+      <div class="fw-result"></div>
+    </div>
+    <div class="callout fun reveal"><span class="ico">🔁</span><p><b class="tag">Coba ini</b>BW-21 reinforcement 3,4 mm: AWS menolak (≤ 3 mm), ISO 5817 C menerima (≤ 3,4 mm untuk lebar muka 16 mm). Temuan root (penetrasi berlebih, root cekung) tidak diberi batas visual oleh AWS untuk pelat: ikuti spesifikasi proyek.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="arena-bab" data-title="3 · Arena Butt">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±50 menit</span></div>
+      <h2>Arena butt: coupon acak tanpa batas 🎲</h2>
+      <p class="lead">Lima coupon butt acak per sesi. XP Arena bisa didapat berulang: latihan terbaik untuk asesmen.</p>
+    </div>
+
+    <div class="arena-setup" id="arena-setup">
+      <label>Sambungan<select id="ar-joint"><option value="butt">Butt groove V</option></select></label>
+      <label>Acuan<select id="ar-code"></select></label>
+      <button class="btn" type="button" id="ar-start">▶ Mulai sesi (5 coupon)</button>
+    </div>
+    <div class="lab arena-lab">
+      <div class="lab-stages">
+        <div class="lab-hud" id="arena-hud" hidden><span class="pill">🎟️ <b class="h-round">1/5</b></span><span class="pill">⭐ <b class="h-score">0</b></span><span class="pill">⏱ <b class="h-time">0:00</b></span></div>
+        <div class="lab-stage needs-webgl" id="arena-stage"></div>
+        <div class="lab-hint">drag = putar · scroll/pinch = zoom · klik cacat untuk menemukan</div>
+      </div>
+      <aside class="lab-side" id="arena-panel"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="lapor" data-title="4 · Laporan VT">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±50 menit</span></div>
+      <h2>Laporan inspeksi visual butt 🗂️</h2>
+      <p class="lead">Terisi otomatis dari keputusanmu di Lab 3D (coupon & acuan yang aktif). Lengkapi identitas, lalu cetak/simpan PDF.</p>
+    </div>
+
+    <div class="report reveal" id="laporan">
+      <div class="form-inline"><label>No. laporan<input type="text" value="VT-GW1-001"></label><label>Inspektur<input type="text" placeholder="nama kamu"></label><label>Tanggal<input type="text" placeholder="hh/bb/tttt"></label><label>Alat ukur<input type="text" placeholder="mis. WG-02, HL-01"></label><label>Sisi diperiksa<input type="text" value="muka + root"></label></div>
+      <p class="rep-head" style="font-size:.9rem"></p>
+      <div class="table-scroll"><table class="worksheet"><thead><tr><th>#</th><th>Lokasi</th><th>Temuan (ISO 6520-1)</th><th>Hasil ukur</th><th>Batas acuan</th><th>Keputusan</th></tr></thead><tbody></tbody></table></div>
+      <p class="rep-concl" style="margin-top:12px"></p>
+      <div class="btn-row"><button class="btn small" type="button" data-print>🖨️ Cetak / simpan PDF</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="5 · Kuis Akhir">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· ±60 menit</span></div>
+      <h2>Kuis akhir GW1 🎖️</h2>
+      <p class="lead">Lima belas soal. Skor ≥ 80 = badge <b>Groove Inspector</b>. Lalu buat kode skor (tombol XP, diawali <b>GW1-</b>).</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="grid c3" style="margin-top:24px" data-stagger>
+      <div class="card"><span class="emoji">📅</span><h4>Asesmen</h4><p>Kamis, 11 Feb 2027, 08.40–12.00 (AF). Ulangi stasiun fit-up, Lab 3D semua acuan, dan Arena.</p></div>
+      <div class="card"><span class="emoji">➡️</span><h4>Berikutnya</h4><p>Groove Weld Inspection 2 · Pipe (Pak Chandra), 19–21 Jan 2027.</p></div>
+      <div class="card"><span class="emoji">📘</span><h4>Buku Saku</h4><p>Ringkasan AWS & ISO 5817 ada di tombol 📘 di atas.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · GW1 Groove Weld Inspection 1 (Plate)</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Asrafi. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Ringkasan AWS D1.1:2020, AWS A2.4, ISO 5817:2014 dan ISO 6520-1 ditulis ulang untuk latihan, bukan teks asli. Coupon, WPS dan welder adalah contoh fiktif. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku.</p>
+  </div>
+</footer>
+
+<div class="drawer wide" id="bukusaku" role="dialog" aria-modal="true" aria-label="Buku Saku kriteria penerimaan">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">📘 Buku Saku · kriteria visual</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="bs-tabs"><button class="bs-tab" type="button" data-k="aws">AWS D1.1</button><button class="bs-tab" type="button" data-k="prof">Profil las</button><button class="bs-tab" type="button" data-k="iso">ISO 5817</button></div>
+    <div class="bs-body"></div>
+    <p class="muted" style="font-size:.78rem;margin-top:10px">Ringkasan untuk latihan, bukan teks asli. Selalu cek edisi resmi yang berlaku.</p>
+  </div>
+</div>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge GW1 · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge GW1 tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

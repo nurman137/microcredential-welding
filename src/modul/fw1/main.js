@@ -9,6 +9,7 @@ import { initArena } from '../../js/arena.js';
 import { initBukuSaku } from '../../js/bukusaku.js';
 import { initKlasemen } from '../../js/klasemen.js';
 import { bootPage, initBins, initRounds, $ } from '../kit.js';
+import { mixOpts } from '../kit.js';
 import { BADGES_FW1, RANKS_FW1, GLOSS_FW1, QUIZ_H1, QUIZ_H2, QUIZ_FINAL } from './data.js';
 import { initPenampang, initAZ, makeAZRounds } from './penampang.js';
 import { JOINT_BINS, JOINT_ITEMS } from './sambungan.js';
@@ -32,13 +33,13 @@ bootPage(({ has3d, page }) => {
     initPenampang($('#lab-penampang'));
     initAZ($('#az-calc'));
     initRounds($('#az-rounds'), { make: makeAZRounds, key: 'fw1-az', badge: 'konverter', title: 'Soal' });
-    initQuiz($('#quiz'), QUIZ_H1, { key: 'fw1-q1', badge: 'h1', title: 'Lulus Hari 1', mission: 'FW1 · Hari 1: Kenalan Sama Fillet', footer: FOOT });
+    initQuiz($('#quiz'), mixOpts(QUIZ_H1), { key: 'fw1-q1', badge: 'h1', title: 'Lulus Hari 1', mission: 'FW1 · Hari 1: Kenalan Sama Fillet', footer: FOOT });
   }
   if (page === 'fw1-hari-2') {
     initBuilder($('#sym-builder'));
     initRounds($('#sym-rounds'), { make: () => makeSymbolRounds(8), key: 'fw1-sym', badge: 'simbol', title: 'Simbol' });
     initGauge($('#gauge-sim'));
-    initQuiz($('#quiz'), QUIZ_H2, { key: 'fw1-q2', badge: 'h2', title: 'Lulus Hari 2', mission: 'FW1 · Hari 2: Simbol & Ukur yang Benar', footer: FOOT });
+    initQuiz($('#quiz'), mixOpts(QUIZ_H2), { key: 'fw1-q2', badge: 'h2', title: 'Lulus Hari 2', mission: 'FW1 · Hari 2: Simbol & Ukur yang Benar', footer: FOOT });
     $('[data-print-ws]')?.addEventListener('click', () => { document.querySelectorAll('.chapter').forEach((c) => c.classList.toggle('print-me', c.id === 'lembar')); window.print(); });
   }
   if (page === 'fw1-hari-3') {
@@ -47,7 +48,7 @@ bootPage(({ has3d, page }) => {
     if (has3d) { initLab($('#fw-lab')); initArena(); }
     initReport($('#laporan'));
     initBukuSaku();
-    initQuiz($('#quiz'), QUIZ_FINAL, { key: 'fw1-final', badge: 'final', title: 'Fillet Inspector', mission: 'FW1 selesai · Fillet Inspector', footer: FOOT });
+    initQuiz($('#quiz'), mixOpts(QUIZ_FINAL), { key: 'fw1-final', badge: 'final', title: 'Fillet Inspector', mission: 'FW1 selesai · Fillet Inspector', footer: FOOT });
     $('[data-print]', $('#laporan'))?.addEventListener('click', () => { document.querySelectorAll('.chapter').forEach((c) => c.classList.toggle('print-me', c.id === 'lapor')); }, { capture: true });
   }
   if (page === 'klasemen') initKlasemen();

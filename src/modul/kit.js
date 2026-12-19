@@ -9,6 +9,11 @@ export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export const fx = (v, d = 1) => String(+(+v).toFixed(d)).replace('.', ',');
 export const pick = (a) => a[Math.floor(Math.random() * a.length)];
+// acak urutan opsi soal pilihan ganda (kunci ikut dipetakan ulang)
+export const mixOpts = (Q) => Q.map((it) => {
+  const idx = shuffle(it.o.map((_, i) => i));
+  return { ...it, o: idx.map((i) => it.o[i]), a: idx.indexOf(it.a) };
+});
 
 export function webglOK() {
   try {
@@ -104,7 +109,7 @@ export function initRounds(root, { make, key, badge: bid, pass = 0.8, title = 'R
   if (!root) return;
   root.classList.add('rounds');
   let R = []; let i = 0; let score = 0; let streak = 0;
-  function start() { R = make(); i = 0; score = 0; streak = 0; render(); }
+  function start() { R = mixOpts(make()); i = 0; score = 0; streak = 0; render(); }
   function render() {
     if (i >= R.length) return result();
     const it = R[i];

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari 2 · Fit-up & Selama Las | MataLas GW1</title>
+<meta name="description" content="Cek fit-up terhadap WPS dan pengawasan selama pengelasan butt. Modul interaktif Groove Weld Inspection 1.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="gw1-hari-2">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul GW1">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · GW1<small>Hari 2 · Fit-up & Selama Pengelasan</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">GW1 · Hari 2 dari 3 · Jumat, 15 Jan 2027</span>
+      <h1>Fit-up &amp; <span class="grad">Selama Las</span></h1>
+      <p class="lead">Kualitas las butt ditentukan sebelum busur menyala. Hari ini kamu jadi penjaga <b>hold point fit-up</b>: ukur sudut, root face, celah, hi-lo terhadap WPS. Lalu awasi <b>selama pengelasan</b>.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Jumat, 15 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Pengajar: Asrafi</span></div>
+      <div class="btn-row"><a class="btn" href="#fitup-bab">Mulai 🚀</a><a class="btn ghost" href="#fitup-bab">Langsung ke stasiun fit-up</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="fitup-bab" data-title="1 · Stasiun Fit-up">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±150 menit</span></div>
+      <h2>Stasiun cek fit-up 📐</h2>
+      <p class="lead">Enam sambungan menunggu dilas. Ukur keempat parameter dengan alat yang tepat, centang yang di luar WPS, lalu putuskan: boleh dilas atau tahan dulu.</p>
+    </div>
+
+    <div class="grid c4" data-stagger>
+      <div class="card"><span class="emoji">📐</span><h4>Bevel protractor</h4><p>Sudut groove/bevel.</p></div>
+      <div class="card"><span class="emoji">📏</span><h4>Mistar / gauge</h4><p>Root face.</p></div>
+      <div class="card"><span class="emoji">🔻</span><h4>Taper gauge</h4><p>Celah root, di beberapa titik sepanjang sambungan.</p></div>
+      <div class="card"><span class="emoji">📊</span><h4>Hi-lo gauge</h4><p>Beda tinggi pelat.</p></div>
+    </div>
+    <div class="two-col reveal" id="fitup" style="margin-top:16px">
+      <div class="svg-panel fu-view"></div>
+      <div class="sim fu-side"></div>
+    </div>
+    <div class="callout reveal"><span class="ico">🧾</span><p><b class="tag arc">Juga dicek saat fit-up</b>Kebersihan kampuh (karat, cat, oli, kerak potong) ±25 mm dari tepi, tack weld (ukuran, jumlah, tidak retak), backing terpasang rapat, run-on/run-off tab, dan nomor heat material sesuai.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="selama-bab" data-title="2 · Selama Pengelasan">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±120 menit</span></div>
+      <h2>Selama pengelasan 🔥</h2>
+      <p class="lead">Inspektur tidak hanya datang di akhir. Selama las berlangsung, yang dipantau: preheat & interpass, parameter, pembersihan antar pass, back gouging, dan distorsi.</p>
+    </div>
+
+    <div class="flow" data-stagger>
+      <div class="card"><h4>Preheat</h4><p>Cek sebelum busur menyala, di jarak yang ditentukan dari kampuh.</p></div>
+      <div class="card"><h4>Root pass</h4><p>Cek visual root (bila bisa) sebelum filling.</p></div>
+      <div class="card"><h4>Back gouging</h4><p>Kampuh X: buang root sisi pertama sampai logam sehat, cek, baru las sisi kedua.</p></div>
+      <div class="card"><h4>Filling & capping</h4><p>Interpass temp, bersihkan slag tiap pass, parameter dalam rentang WPS.</p></div>
+    </div>
+    <div id="selama" class="reveal" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="3 · Kuis Hari 2">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±40 menit</span></div>
+      <h2>Kuis Hari 2 🎗️</h2>
+      <p class="lead">Sepuluh soal fit-up & selama pengelasan.</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Senin, 18 Jan</span><h3 style="margin:0">Hari 3 · Inspeksi Visual Butt & Keputusan</h3><p class="muted" style="margin:4px 0 0">Katalog cacat butt, Lab 3D tiga coupon, Arena butt, laporan VT, kuis akhir.</p></div>
+      <a class="btn" href="hari-3.html">Lanjut Hari 3 →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · GW1 Groove Weld Inspection 1 (Plate)</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Asrafi. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Ringkasan AWS D1.1:2020, AWS A2.4, ISO 5817:2014 dan ISO 6520-1 ditulis ulang untuk latihan, bukan teks asli. Coupon, WPS dan welder adalah contoh fiktif. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge GW1 · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge GW1 tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* ===== GW1 ===== */
+b.good, .good, span.good { color: var(--ok); }
+b.bad, .bad, span.bad { color: var(--bad); }
+.ga-view svg { max-height: 460px; }
+.fu-tools { display: grid; gap: 8px; }
+.fu-row { display: grid; grid-template-columns: 190px 1fr auto auto; gap: 8px; align-items: center; font-size: .9rem; }
+@media (max-width: 700px) { .fu-row { grid-template-columns: 1fr; } }

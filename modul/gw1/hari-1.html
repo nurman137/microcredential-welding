@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari 1 · Anatomi Groove | MataLas GW1</title>
+<meta name="description" content="Jenis kampuh, anatomi groove, simbol groove. Modul interaktif Groove Weld Inspection 1.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="gw1-hari-1">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul GW1">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · GW1<small>Hari 1 · Anatomi Groove</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">GW1 · Hari 1 dari 3 · Kamis, 14 Jan 2027</span>
+      <h1>Anatomi <span class="grad">Groove</span></h1>
+      <p class="lead">Las butt (groove) menyambung pelat lambung, geladak, flens girder. Hari ini: kenali <b>jenis kampuh</b>, bongkar <b>anatomi groove</b> (bevel, root face, celah), dan baca <b>simbol groove</b>.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Kamis, 14 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Pengajar: Asrafi</span></div>
+      <div class="btn-row"><a class="btn" href="#dimana">Mulai 🚀</a><a class="btn ghost" href="#anatomi-bab">Langsung ke Lab Groove</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="dimana" data-title="1 · Groove di Mana?">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±40 menit</span></div>
+      <h2>Las groove: penyambung utama 🔗</h2>
+      <p class="lead">Fillet menempelkan pelat yang bersudut; groove menyambung pelat yang sebidang supaya menjadi satu pelat panjang. Karena itu groove sering menanggung beban utama.</p>
+    </div>
+
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">🚢</span><h4>Kapal</h4><p>Butt & seam pelat lambung, geladak, sekat; sambungan antar blok (erection joint).</p></div>
+      <div class="card"><span class="emoji">🏗️</span><h4>Struktur baja</h4><p>Sambungan flens & web girder, kolom, splice.</p></div>
+      <div class="card"><span class="emoji">🛢️</span><h4>Tangki & bejana</h4><p>Seam memanjang & melingkar (materi pipa: Groove Weld Inspection 2).</p></div>
+    </div>
+    <div class="grid c2" style="margin-top:18px" data-stagger>
+      <div class="card"><h4>CJP · complete joint penetration</h4><p>Las menembus & menyatu penuh seluruh tebal. Paling umum untuk sambungan utama.</p></div>
+      <div class="card"><h4>PJP · partial joint penetration</h4><p>Hanya sebagian tebal; ukuran las efektif tertulis di gambar. Inspektur tidak bisa melihat kedalamannya saat VT: kontrol lewat fit-up & prosedur.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="kampuh-bab" data-title="2 · Jenis Kampuh">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±60 menit</span></div>
+      <h2>V, X, bevel, square, U/J ✂️</h2>
+      <p class="lead">Tap gambar penampang, lalu tap kotaknya (atau drag). Perhatikan: ukuran sudut dan celah boleh beda, jenisnya tetap sama.</p>
+    </div>
+
+    <div id="sortir-kampuh" class="sorter reveal"></div>
+    <div class="tldr reveal"><b>TL;DR</b><ul><li>Pelat tipis → square; menengah → V; tebal → X atau U.</li><li>Bevel/J hanya satu pelat yang dipersiapkan.</li></ul></div>
+  </div>
+</section>
+
+<section class="chapter" id="anatomi-bab" data-title="3 · Anatomi Groove">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±120 menit</span></div>
+      <h2>Lab anatomi groove 🦴</h2>
+      <p class="lead">Pilih jenis kampuh, geser tebal, sudut, root face, celah, dan hi-lo. Klik nama bagian untuk penjelasan. Lihat juga berapa kilogram logam las per meter yang dibutuhkan.</p>
+    </div>
+
+    <div class="two-col reveal" id="lab-groove">
+      <div>
+        <div class="svg-panel ga-view"></div>
+        <div class="part-btns" style="margin-top:10px">
+          <button class="toggle" type="button" data-part="gface">Groove face</button><button class="toggle" type="button" data-part="rface">Root face</button><button class="toggle" type="button" data-part="gap">Celah root</button><button class="toggle" type="button" data-part="angle">Sudut</button><button class="toggle" type="button" data-part="cap">Cap</button><button class="toggle" type="button" data-part="root">Root reinf.</button><button class="toggle" type="button" data-part="toe">Toe</button><button class="toggle" type="button" data-part="fusion">Fusion line</button><button class="toggle" type="button" data-part="haz">HAZ</button><button class="toggle" type="button" data-part="hilo">Hi-lo</button>
+        </div>
+        <div class="card part-info" style="margin-top:10px"></div>
+      </div>
+      <div class="sim">
+        <div class="ctl-grid"><label>Jenis kampuh<select name="kind"><option value="V">Single V</option><option value="X">Double V (X)</option><option value="bevel">Single bevel</option><option value="square">Square (I)</option></select></label><label class="chk"><input type="checkbox" name="weld"> Tampilkan las</label></div>
+        <div class="slider-row"><label>Tebal pelat t <output data-for="t"></output></label><input type="range" name="t" min="4" max="30" step="1" value="12"></div>
+        <div class="slider-row"><label>Sudut groove / bevel <output data-for="ang"></output></label><input type="range" name="ang" min="20" max="80" step="1" value="60"></div>
+        <div class="slider-row"><label>Root face f <output data-for="f"></output></label><input type="range" name="f" min="0" max="5" step="0.5" value="1.5"></div>
+        <div class="slider-row"><label>Celah root g <output data-for="g"></output></label><input type="range" name="g" min="0" max="6" step="0.5" value="2"></div>
+        <div class="slider-row"><label>Hi-lo <output data-for="mis"></output></label><input type="range" name="mis" min="0" max="4" step="0.1" value="0"></div>
+        <div class="ga-read"></div>
+        <button class="btn small ghost" type="button" data-hemat>🧮 Bandingkan V vs X (pelat 20 mm)</button>
+        <div class="hemat-out muted" style="font-size:.9rem"></div>
+      </div>
+    </div>
+    <div class="callout fun reveal"><span class="ico">🤔</span><p><b class="tag">Coba ini</b>Pelat 12 mm: ubah sudut dari 60° ke 45°. Logam las turun banyak, tapi welder makin susah menjangkau dinding & root → risiko lack of fusion. Sudut di WPS adalah kompromi, makanya inspektur mengeceknya saat fit-up.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="simbol-bab" data-title="4 · Simbol Groove">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±80 menit</span></div>
+      <h2>Membaca simbol groove ✍️</h2>
+      <p class="lead">Sama seperti fillet: bawah garis = sisi panah (AWS). Bedanya, simbol groove membawa informasi persiapan: sudut, celah root, dan kadang kedalaman bevel & ukuran las.</p>
+    </div>
+
+    <div class="grid c4" data-stagger>
+      <div class="card"><span class="emoji">V</span><h4>Bentuk simbol</h4><p>V, bevel (⊿, kaki tegak di kiri), square (‖), U, J.</p></div>
+      <div class="card"><span class="emoji">∠</span><h4>Sudut</h4><p>Ditulis <b>di luar</b> simbol (mis. 60°).</p></div>
+      <div class="card"><span class="emoji">↔</span><h4>Celah root</h4><p>Ditulis <b>di dalam</b> simbol (mis. 2).</p></div>
+      <div class="card"><span class="emoji">🏷️</span><h4>Ekor</h4><p>CJP, proses, atau nomor WPS.</p></div>
+    </div>
+    <p class="muted" style="font-size:.85rem">ISO 2553 memakai simbol bentuk yang sama, dengan garis putus-putus untuk sisi lain dan "s" untuk tebal las (penetrasi). Cek standar & gambar proyek.</p>
+    <div id="sym-rounds" class="reveal"></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="5 · Kuis Hari 1">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· ±40 menit</span></div>
+      <h2>Kuis Hari 1 🎗️</h2>
+      <p class="lead">Sepuluh soal. Skor ≥ 80 = badge "Lulus Hari 1".</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Besok · Jumat, 15 Jan</span><h3 style="margin:0">Hari 2 · Fit-up & Selama Pengelasan</h3><p class="muted" style="margin:4px 0 0">Stasiun cek fit-up terhadap WPS, back gouging, preheat, tack, tab.</p></div>
+      <a class="btn" href="hari-2.html">Lanjut Hari 2 →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · GW1 Groove Weld Inspection 1 (Plate)</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Asrafi. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Ringkasan AWS D1.1:2020, AWS A2.4, ISO 5817:2014 dan ISO 6520-1 ditulis ulang untuk latihan, bukan teks asli. Coupon, WPS dan welder adalah contoh fiktif. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge GW1 · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge GW1 tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
