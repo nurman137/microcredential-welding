@@ -154,3 +154,22 @@ export function initTabs(root) {
     btns.forEach((x) => { const p = document.getElementById(x.dataset.tab); if (p) p.hidden = x !== b; });
   }));
 }
+
+// ---------------------------------------------------------
+// Susun langkah dengan urutan benar (klik langkah berikutnya)
+// ---------------------------------------------------------
+export function initOrder(root, steps, { key, badge: bid, maxMiss = 2, done: doneText = 'Urutan lengkap.' } = {}) {
+  if (!root) return;
+  root.classList.add('order-game');
+  let pos = 0; let miss = 0;
+  function render() {
+    root.innerHTML = `<ol class="urut-done">${steps.slice(0, pos).map((t) => `<li>✅ ${t}</li>`).join('')}</ol>
+      ${pos < steps.length ? `<p class="muted" style="margin:8px 0">Klik langkah ke-${pos + 1}:</p><div class="urut-pool">${shuffle(steps.slice(pos)).map((t) => `<button type="button" class="sort-item">${t}</button>`).join('')}</div>`
+    : `<div class="callout ${miss <= maxMiss ? 'ok' : 'red'}"><span class="ico">🧾</span><p><b class="tag">Selesai dengan ${miss} salah</b>${doneText}</p></div><button class="btn small ghost" type="button" data-again>Ulangi ↻</button>`}`;
+    $$('.urut-pool .sort-item', root).forEach((b) => b.onclick = () => {
+      if (b.textContent === steps[pos]) { pos++; if (pos === steps.length) { if (key) award(key, miss <= maxMiss ? 25 : 10, 'urutan langkah'); if (bid && miss <= maxMiss) badge(bid); } render(); } else { miss++; b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 450); }
+    });
+    $('[data-again]', root)?.addEventListener('click', () => { pos = 0; miss = 0; render(); });
+  }
+  render();
+}

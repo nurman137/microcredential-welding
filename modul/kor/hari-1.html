@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari 1 · Dasar Korosi | MataLas KOR</title>
+<meta name="description" content="Sel korosi, deret galvanik, jenis korosi. Modul interaktif Introduction to Corrosion.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="kor-hari-1">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul KOR">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · KOR<small>Hari 1 · Dasar Korosi</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">KOR · Hari 1 dari 2 · Selasa, 26 Jan 2027</span>
+      <h1>Kenapa Baja <span class="grad">Berkarat?</span></h1>
+      <p class="lead">Kapal dan bangunan lepas pantai hidup di air laut, elektrolit paling agresif. Hari ini: <b>sel korosi</b>, <b>deret galvanik</b>, dan <b>8 jenis korosi</b> yang harus dikenali inspektur.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Selasa, 26 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Pengajar: Bu HW</span></div>
+      <div class="btn-row"><a class="btn" href="#sel-bab">Mulai 🚀</a><a class="btn ghost" href="#galv-bab">Langsung ke deret galvanik</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="sel-bab" data-title="1 · Sel Korosi">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±90 menit</span></div>
+      <h2>Korosi = baterai kecil yang tidak diinginkan 🔋</h2>
+      <p class="lead">Korosi basah adalah reaksi elektrokimia: anoda melepas elektron dan larut, katoda menerima elektron. Butuh empat unsur sekaligus. Putus satu, korosi berhenti.</p>
+    </div>
+
+    <div class="two-col reveal" id="sel"><div class="svg-panel sl-view"></div><div class="status-chips sl-out"></div></div>
+    <div class="grid c3" style="margin-top:16px" data-stagger>
+      <div class="card"><h4>Anoda</h4><p class="formula">Fe → Fe²⁺ + 2e⁻</p><p class="muted">logam larut</p></div>
+      <div class="card"><h4>Katoda (air netral)</h4><p class="formula">O₂ + 2H₂O + 4e⁻ → 4OH⁻</p><p class="muted">oksigen tereduksi</p></div>
+      <div class="card"><h4>Karat</h4><p>Fe²⁺ + OH⁻ → Fe(OH)₂ → oksida besi (karat) yang rapuh & tidak melindungi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="galv-bab" data-title="2 · Deret Galvanik">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±90 menit</span></div>
+      <h2>Dua logam bertemu di air laut ⚡</h2>
+      <p class="lead">Pilih dua logam dan atur perbandingan luasnya. Logam yang lebih anodik akan terkorosi lebih cepat, apalagi bila luasnya kecil dibanding katoda.</p>
+    </div>
+
+    <div class="sim reveal" id="galv">
+      <div class="ctl-grid"><label>Logam 1<select name="a"></select></label><label>Logam 2<select name="b"></select></label><label>Luas logam 1 : logam 2 <output>1 : 1</output><input type="range" name="ar" min="1" max="50" step="1" value="1"></label></div>
+      <div class="svg-panel gv-view"></div><div class="gv-out"></div>
+    </div>
+    <div class="callout reveal"><span class="ico">⚓</span><p><b class="tag arc">Di kapal</b>Propeler bronze + lambung baja + air laut = pasangan galvanik. Anoda zinc/aluminium dipasang supaya dialah yang "dikorbankan". Anoda yang habis harus diganti saat docking.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="jenis" data-title="3 · Jenis Korosi">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±120 menit</span></div>
+      <h2>Delapan wajah korosi 🧫</h2>
+      <p class="lead">Balik kartunya, lalu uji diri dengan kasus lapangan.</p>
+    </div>
+
+    <div class="grid c4" data-stagger>
+      <div class="flip" data-k="u"><div class="flip-inner"><div class="flip-face"><span class="emoji">🟫</span><h4>Seragam</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Merata di seluruh permukaan. Mudah diprediksi dengan corrosion allowance.</p></div></div></div><div class="flip" data-k="g"><div class="flip-inner"><div class="flip-face"><span class="emoji">⚡</span><h4>Galvanik</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Dua logam berbeda + elektrolit. Logam anodik terkorosi.</p></div></div></div><div class="flip" data-k="p"><div class="flip-inner"><div class="flip-face"><span class="emoji">🕳️</span><h4>Pitting</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Lubang kecil dalam. Sering pada stainless di klorida.</p></div></div></div><div class="flip" data-k="c"><div class="flip-inner"><div class="flip-face"><span class="emoji">🧩</span><h4>Celah (crevice)</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Di celah sempit: gasket, sambungan lap, las intermittent.</p></div></div></div><div class="flip" data-k="i"><div class="flip-inner"><div class="flip-face"><span class="emoji">🔬</span><h4>Intergranular</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Di batas butir; contoh HAZ stainless tersensitisasi.</p></div></div></div><div class="flip" data-k="s"><div class="flip-inner"><div class="flip-face"><span class="emoji">⚡</span><h4>SCC</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Tegangan tarik + lingkungan tertentu → retak bercabang.</p></div></div></div><div class="flip" data-k="e"><div class="flip-inner"><div class="flip-face"><span class="emoji">🌊</span><h4>Erosi-korosi</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Aliran cepat/berpasir menggerus lapisan pelindung.</p></div></div></div><div class="flip" data-k="m"><div class="flip-inner"><div class="flip-face"><span class="emoji">🦠</span><h4>MIC</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Mikroba (mis. bakteri pereduksi sulfat) mempercepat korosi.</p></div></div></div>
+    </div>
+    <div id="jenis-rounds" class="reveal" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="4 · Kuis Hari 1">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±40 menit</span></div>
+      <h2>Kuis Hari 1 🎗️</h2>
+      <p class="lead">Sepuluh soal dasar korosi.</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Besok · Rabu, 27 Jan</span><h3 style="margin:0">Hari 2 · Korosi, Las & Perlindungan</h3><p class="muted" style="margin:4px 0 0">Titik rawan korosi pada struktur las, coating & DFT, proteksi katodik.</p></div>
+      <a class="btn" href="hari-2.html">Lanjut Hari 2 →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · KOR Introduction to Corrosion &amp; Praktikum Laju Korosi</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Bu HW (teori) &amp; Bu MT (praktikum). Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Deret galvanik, data DFT, dan contoh laju korosi adalah ilustrasi untuk latihan. Untuk pekerjaan & praktikum nyata, rujuk standar (mis. ASTM G1, ASTM G31, ISO 8501-1, ISO 19840) dan spesifikasi proyek/lab.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge KOR · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge KOR tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

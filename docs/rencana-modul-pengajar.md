@@ -30,7 +30,7 @@ Tujuannya membuat materi bergaya **MataLas** untuk kelas-kelas Paket 3 yang belu
 |---|---|---|---|---|---|
 | 5 | CR | Cracking Phenomena in Welded Joints | Bu AU | Jum, 22 Jan 2027 | `MataLas-CR.zip` |
 | 6 | FR | Fractures and Different Kinds of Fractures | Bu SA | Sen, 25 Jan 2027 | `MataLas-FR.zip` |
-| 7 | KOR | Introduction to Corrosion + Praktikum Laju Korosi | HW + MT | 26–28 Jan & 4 Feb 2027 | `MataLas-KOR.zip` |
+| 7 | KOR | Introduction to Corrosion + Praktikum Laju Korosi | Bu HW + Bu MT | 26–28 Jan & 4 Feb 2027 | `MataLas-KOR.zip` |
 | 8 | WEAR | Wear & Protective Layers | Bu SA | 28–29 Jan 2027 | `MataLas-WEAR.zip` |
 | 9 | SS | Stainless & Heat Resistant Steels | EB | 29 Jan – 1 Feb 2027 | `MataLas-SS.zip` |
 | 10 | DT | Destructive Testing (hardness, bending, macro) | SR | 1–4 Feb 2027 | `MataLas-DT.zip` |
@@ -39,8 +39,8 @@ Tujuannya membuat materi bergaya **MataLas** untuk kelas-kelas Paket 3 yang belu
 
 | # | Kode | Materi | Pengajar | Asesmen | Zip |
 |---|---|---|---|---|---|
-| 11 | MAT | Materials & Welding Consumable Inspection | HW | Sen, 8 Feb 2027 | `MataLas-MAT.zip` |
-| 12 | TD | Terms & Definitions | MT | Sel, 9 Feb 2027 | `MataLas-TD.zip` |
+| 11 | MAT | Materials & Welding Consumable Inspection | Bu HW | Sen, 8 Feb 2027 | `MataLas-MAT.zip` |
+| 12 | TD | Terms & Definitions | Bu MT | Sel, 9 Feb 2027 | `MataLas-TD.zip` |
 | 13 | WI | Welding Imperfection 1–2 | Bu AU / HB | Sel, 9 Feb 2027 | `MataLas-WI.zip` |
 
 Bahasa Inggris Dunia Kerja (AU) tidak dibuatkan modul karena di luar ranah teknis.

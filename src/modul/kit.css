@@ -82,3 +82,8 @@
   .worksheet th { background: #eee; }
   .worksheet input, .worksheet select { color: #000; }
 }
+.order-game { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.order-game .urut-done { margin: 0 0 6px; padding-left: 20px; }
+.order-game .urut-done li { margin: 4px 0; }
+.order-game .urut-pool { display: flex; flex-wrap: wrap; gap: 8px; }
+.order-game .sort-item { text-align: left; }

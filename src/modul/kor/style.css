@@ -1,0 +1,8 @@
+/* ===== KOR ===== */
+b.good, .good, td.good { color: var(--ok) !important; }
+b.bad, .bad, td.bad { color: var(--bad) !important; }
+.sl-view svg, .gv-view svg { max-height: 320px; }
+.hn-view svg { max-height: 420px; }
+#lembar-data .worksheet input { min-width: 56px; }
+#lembar-data .worksheet td:nth-child(n+10) { font-family: var(--font-display); font-weight: 700; color: var(--arc); white-space: nowrap; }
+#lembar-data .worksheet select { min-width: 120px; }

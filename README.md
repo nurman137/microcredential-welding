@@ -248,6 +248,7 @@ Rencana lengkap ada di `docs/rencana-modul-pengajar.md`. Modul memakai mesin Mat
 | GW2 · Groove Weld Inspection 2 Pipe (Chandra, 19–21 Jan 2027) | `modul/gw2/` | `src/modul/gw2/` | `dist/MataLas-GW2.zip` |
 | CR · Cracking Phenomena (Bu AU, 22 Jan 2027) | `modul/cr/` | `src/modul/cr/` | `dist/MataLas-CR.zip` |
 | FR · Fractures (Bu SA, 25 Jan 2027) | `modul/fr/` | `src/modul/fr/` | `dist/MataLas-FR.zip` |
+| KOR · Korosi + Praktikum Laju Korosi (Bu HW, Bu MT, 26–28 Jan & 4 Feb 2027) | `modul/kor/` | `src/modul/kor/` | `dist/MataLas-KOR.zip` |
 
 Build satu modul:
 

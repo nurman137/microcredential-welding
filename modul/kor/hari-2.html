@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari 2 · Korosi, Las & Perlindungan | MataLas KOR</title>
+<meta name="description" content="Titik rawan korosi pada las, coating & DFT, proteksi katodik. Modul interaktif Introduction to Corrosion.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="kor-hari-2">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul KOR">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · KOR<small>Hari 2 · Korosi, Las & Perlindungan</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">KOR · Hari 2 dari 2 · Rabu, 27 Jan 2027</span>
+      <h1>Korosi, Las &amp; <span class="grad">Perlindungan</span></h1>
+      <p class="lead">Sambungan las sering jadi titik awal korosi: spatter, celah, heat tint, beda logam. Hari ini: <b>berburu titik rawan</b>, <b>coating & DFT</b>, dan <b>proteksi katodik</b>.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Rabu, 27 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Pengajar: Bu HW</span></div>
+      <div class="btn-row"><a class="btn" href="#las">Mulai 🚀</a><a class="btn ghost" href="#cat">Langsung ke DFT</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="las" data-title="1 · Korosi & Las">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±90 menit</span></div>
+      <h2>Kenapa las sering berkarat duluan? 🔥</h2>
+      <p class="lead">Las mengubah komposisi, struktur mikro, dan bentuk permukaan. Semua itu bisa jadi pemicu korosi bila tidak dikontrol.</p>
+    </div>
+
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">⚡</span><h4>Beda logam</h4><p>Logam las yang lebih anodik dari logam induk terkorosi lebih dulu (korosi preferensial). Consumable harus cocok.</p></div>
+      <div class="card"><span class="emoji">🌈</span><h4>Heat tint stainless</h4><p>Oksida berwarna mengurangi ketahanan korosi. Dibersihkan (brushing/pickling) sesuai spesifikasi.</p></div>
+      <div class="card"><span class="emoji">🔬</span><h4>Sensitisasi</h4><p>HAZ stainless 304 bisa korosi intergranular. Pakai grade L atau stabil (modul SS, Pak EB).</p></div>
+      <div class="card"><span class="emoji">🧩</span><h4>Celah</h4><p>Las intermittent, lack of fusion di permukaan, sambungan lap tidak tertutup → korosi celah.</p></div>
+      <div class="card"><span class="emoji">✨</span><h4>Spatter & slag</h4><p>Cat tidak menempel baik di atasnya. Wajib dibersihkan sebelum blasting & painting.</p></div>
+      <div class="card"><span class="emoji">🪒</span><h4>Undercut & tepi tajam</h4><p>Cat menipis di sudut tajam. Las dirapikan, tepi dibulatkan (mis. R ≥ 2 mm, cek spesifikasi cat).</p></div>
+    </div>
+    <div class="sub reveal"><h3>🔦 Berburu titik rawan korosi</h3><div class="two-col" id="hunt"><div class="svg-panel hn-view"></div><div class="card hn-info"></div></div></div>
+  </div>
+</section>
+
+<section class="chapter" id="cat" data-title="2 · Coating & DFT">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±120 menit</span></div>
+      <h2>Coating: perisai pertama 🎨</h2>
+      <p class="lead">Coating gagal kebanyakan karena persiapan permukaan, bukan catnya. Inspektur mengecek kebersihan (mis. Sa 2½), profil, kondisi lingkungan (titik embun), lalu tebal cat kering (DFT).</p>
+    </div>
+
+    <div class="flow" data-stagger>
+      <div class="card"><h4>Persiapan</h4><p>Las dirapikan, spatter dibuang, tepi dibulatkan, lalu blasting (mis. Sa 2½, ISO 8501-1).</p></div>
+      <div class="card"><h4>Kondisi</h4><p>Suhu pelat ≥ titik embun + 3 °C, kelembapan sesuai data sheet cat.</p></div>
+      <div class="card"><h4>Aplikasi</h4><p>Ikuti data sheet: jumlah lapis, waktu antar lapis, WFT.</p></div>
+      <div class="card"><h4>Inspeksi</h4><p>DFT per area, cacat cat (pinhole, run, dry spray), adhesi bila diminta.</p></div>
+    </div>
+    <div class="two-col reveal" id="dft" style="margin-top:16px"><div class="svg-panel df-view"></div><div class="sim df-side"></div></div>
+  </div>
+</section>
+
+<section class="chapter" id="cp" data-title="3 · Proteksi Katodik">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±60 menit</span></div>
+      <h2>Proteksi katodik & desain 🛡️</h2>
+      <p class="lead">Bila coating rusak, proteksi katodik menjadi pertahanan kedua: struktur dijadikan katoda.</p>
+    </div>
+
+    <div class="grid c2" data-stagger>
+      <div class="card"><span class="emoji">🧱</span><h4>Anoda korban</h4><p>Zinc/aluminium dilas atau dibaut ke lambung/struktur. Sambungan anoda harus kontak listrik baik dan tidak dicat.</p></div>
+      <div class="card"><span class="emoji">🔌</span><h4>Arus paksa (ICCP)</h4><p>Sumber DC + anoda inert + elektroda referensi. Untuk kapal besar & struktur besar.</p></div>
+      <div class="card"><span class="emoji">📐</span><h4>Desain</h4><p>Hindari celah & jebakan air, drain hole, las menerus di area basah, isolasi logam berbeda.</p></div>
+      <div class="card"><span class="emoji">📏</span><h4>Corrosion allowance</h4><p>Tebal tambahan yang direncanakan untuk "dimakan" korosi selama umur desain.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="4 · Kuis Hari 2">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±40 menit</span></div>
+      <h2>Kuis Hari 2 🎗️</h2>
+      <p class="lead">Sepuluh soal korosi & perlindungan.</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Kamis, 28 Jan & Kamis, 4 Feb · W1</span><h3 style="margin:0">Praktikum Laju Korosi (Bu MT)</h3><p class="muted" style="margin:4px 0 0">Prosedur, kalkulator laju korosi, lembar data siap cetak.</p></div>
+      <a class="btn" href="praktikum.html">Ke Praktikum →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · KOR Introduction to Corrosion &amp; Praktikum Laju Korosi</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Bu HW (teori) &amp; Bu MT (praktikum). Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Deret galvanik, data DFT, dan contoh laju korosi adalah ilustrasi untuk latihan. Untuk pekerjaan & praktikum nyata, rujuk standar (mis. ASTM G1, ASTM G31, ISO 8501-1, ISO 19840) dan spesifikasi proyek/lab.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge KOR · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge KOR tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

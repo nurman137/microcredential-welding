@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praktikum Laju Korosi | MataLas KOR</title>
+<meta name="description" content="Prosedur, kalkulator, dan lembar data praktikum laju korosi metode kehilangan berat.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="kor-praktikum">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul KOR">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · KOR<small>Praktikum Laju Korosi · W1</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">KOR · Praktikum · W1</span>
+      <h1>Praktikum <span class="grad">Laju Korosi</span></h1>
+      <p class="lead">Berapa milimeter baja hilang per tahun? Kita ukur dengan <b>metode kehilangan berat</b>: timbang coupon, celup, tunggu, bersihkan, timbang lagi, hitung.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 4 + 4 JP</span><span class="chip">Kamis, 28 Jan 2027 (08.40–12.00)</span><span class="chip">Kamis, 4 Feb 2027 (12.50–16.10)</span><span class="chip">Pengajar: Bu MT</span></div>
+      <div class="btn-row"><a class="btn" href="#prosedur-bab">Mulai 🚀</a><a class="btn ghost" href="#lembar">Langsung ke lembar data</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="prosedur-bab" data-title="1 · Prosedur">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· sesi 1</span></div>
+      <h2>Susun prosedur praktikum 🧪</h2>
+      <p class="lead">Sesi 1 (28 Jan): menyiapkan & mencelup coupon. Sesi 2 (4 Feb): mengangkat, membersihkan, menimbang, menghitung. Susun langkahnya.</p>
+    </div>
+
+    <div class="grid c4" data-stagger>
+      <div class="card"><span class="emoji">⚖️</span><h4>Timbangan analitik</h4><p>Resolusi ±0,1 mg.</p></div>
+      <div class="card"><span class="emoji">📏</span><h4>Jangka sorong</h4><p>Dimensi coupon (luas permukaan).</p></div>
+      <div class="card"><span class="emoji">🧂</span><h4>Larutan uji</h4><p>Mis. NaCl 3,5% (meniru air laut), sesuai instruksi lab.</p></div>
+      <div class="card"><span class="emoji">🧤</span><h4>K3</h4><p>Sarung tangan, kacamata, jas lab, buang limbah sesuai aturan.</p></div>
+    </div>
+    <div id="prosedur" class="reveal" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<section class="chapter" id="kalk-bab" data-title="2 · Kalkulator">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· sesi 2</span></div>
+      <h2>Kalkulator laju korosi 🧮</h2>
+      <p class="lead">CR (mm/tahun) = 8,76 × 10⁴ × W / (A × T × D). W = kehilangan berat (g), A = luas (cm²), T = waktu (jam), D = densitas (g/cm³).</p>
+    </div>
+
+    <div class="two-col reveal" id="kalk">
+      <div class="sim">
+        <div class="ctl-grid"><label>Material<select name="mat"></select></label><label>Panjang p (mm)<input type="number" name="p" value="50" step="0.1"></label><label>Lebar l (mm)<input type="number" name="l" value="25" step="0.1"></label><label>Tebal t (mm)<input type="number" name="t" value="3" step="0.1"></label><label>Ø lubang gantung (mm)<input type="number" name="d" value="0" step="0.1"></label><label>Massa awal W₀ (g)<input type="number" name="w0" value="29.4500" step="0.0001"></label><label>Massa akhir W₁ (g)<input type="number" name="w1" value="29.4000" step="0.0001"></label><label>Waktu (jam)<input type="number" name="jam" value="168" step="1"></label></div>
+      </div>
+      <div class="lk-out"></div>
+    </div>
+    <p class="muted reveal" style="font-size:.85rem">Contoh awal: kehilangan 50 mg dalam 168 jam (7 hari). Coba ganti material ke aluminium: densitas berbeda, laju berbeda.</p>
+  </div>
+</section>
+
+<section class="chapter" id="lembar" data-title="3 · Lembar Data">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· sesi 1 & 2</span></div>
+      <h2>Lembar data praktikum 📝</h2>
+      <p class="lead">Isi selama praktikum. Kolom kanan terhitung otomatis. Salin ke Excel/Google Sheets atau cetak untuk laporan.</p>
+    </div>
+
+    <div id="lembar-data" class="reveal">
+      <div class="form-inline"><label>Kelompok<input type="text" placeholder="nama kelompok"></label><label>Larutan<input type="text" value="NaCl 3,5%"></label><label>Tgl celup<input type="text" placeholder="28/01/2027 jam .."></label><label>Tgl angkat<input type="text" placeholder="04/02/2027 jam .."></label></div>
+      <div class="table-scroll"><table class="worksheet"><thead><tr><th>Kode</th><th>Material</th><th>p</th><th>l</th><th>t</th><th>Ø lubang</th><th>W₀ (g)</th><th>W₁ (g)</th><th>jam</th><th>A (cm²)</th><th>W (mg)</th><th>mm/th</th><th>Kategori</th></tr></thead><tbody></tbody></table></div>
+      <div class="btn-row"><button class="btn small ghost" type="button" data-add>+ Tambah baris</button><button class="btn small ghost" type="button" data-csv>📋 Salin CSV</button><button class="btn small" type="button" data-print>🖨️ Cetak</button></div>
+      <p class="muted lb-msg" style="font-size:.85rem"></p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="4 · Kuis Praktikum">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±30 menit</span></div>
+      <h2>Kuis praktikum 🎖️</h2>
+      <p class="lead">Sepuluh soal. Skor ≥ 80 = badge <b>Corrosion Aware</b>. Buat kode skor (tombol XP, diawali <b>KOR-</b>).</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="grid c3" style="margin-top:24px" data-stagger>
+      <div class="card"><span class="emoji">📅</span><h4>Asesmen teori</h4><p>Jumat, 5 Feb 2027, 08.40–10.20 (Bu HW).</p></div>
+      <div class="card"><span class="emoji">🧪</span><h4>Asesmen praktikum</h4><p>Rabu, 10 Feb 2027, 12.50–16.10, W1 (Bu MT).</p></div>
+      <div class="card"><span class="emoji">➡️</span><h4>Berikutnya</h4><p>Wear & Protective Layers (Bu SA), 28–29 Jan 2027.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · KOR Introduction to Corrosion &amp; Praktikum Laju Korosi</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Bu HW (teori) &amp; Bu MT (praktikum). Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Deret galvanik, data DFT, dan contoh laju korosi adalah ilustrasi untuk latihan. Untuk pekerjaan & praktikum nyata, rujuk standar (mis. ASTM G1, ASTM G31, ISO 8501-1, ISO 19840) dan spesifikasi proyek/lab.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge KOR · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge KOR tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+MataLas · KOR Introduction to Corrosion + Praktikum Laju Korosi
+Modul interaktif Microcredential Paket 3 Inspeksi Visual · Politeknik Negeri Batam
+
+CARA PAKAI
+1. Ekstrak zip ini.
+2. Unggah ISI folder MataLas-KOR ke hosting (cPanel File Manager, Netlify, GitHub Pages, dll.).
+   Tidak perlu PHP atau database: semuanya file statis.
+3. Buka index.html di browser.
+   Tanpa hosting pun bisa: klik ganda index.html di laptop (Chrome/Edge/Firefox).
+
+HALAMAN
+- index.html     : beranda modul, peta 3 hari, catatan untuk pengajar
+- hari-1.html    : Dasar Korosi (Sel, 26 Jan 2027, Bu HW)
+- hari-2.html    : Korosi, Las & Perlindungan (Rab, 27 Jan 2027, Bu HW)
+- praktikum.html : Praktikum Laju Korosi (28 Jan & 4 Feb 2027, W1, Bu MT)
+- klasemen.html  : pengajar mengecek kode skor peserta (KOR-...) dan menyusun klasemen
+
+CATATAN
+- XP, badge dan klasemen tersimpan di browser masing-masing perangkat (tidak ada server).
+- Tekan P untuk mode presentasi.
+- Isi teknis berstatus DRAF: mohon diverifikasi pengajar (daftarnya ada di index.html, bagian "Untuk pengajar").
