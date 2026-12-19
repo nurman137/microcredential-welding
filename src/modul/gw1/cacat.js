@@ -41,10 +41,10 @@ export const DEFECTS = [
   ...FW_DEFECTS.filter((d) => ['crt', 'spt', 'arc'].includes(d.id)),
 ];
 
-export function initCatalog(root) {
+export function initCatalog(root, LIST = DEFECTS) {
   if (!root) return;
   const seen = new Set();
-  root.innerHTML = `<div class="defect-cards">${DEFECTS.map((d) => `<button type="button" class="dcard" data-d="${d.id}" aria-expanded="false">${d.svg()}<span class="iso">ISO 6520-1 · ${d.iso}</span><b>${d.name}</b><span class="vis">${d.vis ? '👁️ Terlihat saat VT' : '🙈 Tidak terlihat saat VT'}</span></button>`).join('')}</div>`;
+  root.innerHTML = `<div class="defect-cards">${LIST.map((d) => `<button type="button" class="dcard" data-d="${d.id}" aria-expanded="false">${d.svg()}<span class="iso">ISO 6520-1 · ${d.iso}</span><b>${d.name}</b><span class="vis">${d.vis ? '👁️ Terlihat saat VT' : '🙈 Tidak terlihat saat VT'}</span></button>`).join('')}</div>`;
   const grid = $('.defect-cards', root);
   grid.addEventListener('click', (e) => {
     const b = e.target.closest('.dcard'); if (!b) return;
@@ -53,19 +53,19 @@ export function initCatalog(root) {
     $$('.dcard-detail', grid).forEach((x) => x.remove());
     if (open) return;
     b.setAttribute('aria-expanded', 'true');
-    const d = DEFECTS.find((x) => x.id === b.dataset.d);
+    const d = LIST.find((x) => x.id === b.dataset.d);
     let last = b; $$('.dcard', grid).forEach((c) => { if (c.offsetTop === b.offsetTop) last = c; });
     const det = document.createElement('div'); det.className = 'dcard-detail';
     det.innerHTML = `<h3 style="margin:0">${d.name} <span class="muted" style="font-size:.85rem">· ${d.en} · ISO 6520-1 no. ${d.iso}</span></h3><dl><dt>Apa itu?</dt><dd>${d.what}</dd><dt>Penyebab umum</dt><dd>${d.cause}</dd><dt>Cara inspektur mengecek</dt><dd>${d.check}</dd><dt>Diterima?</dt><dd>${d.accept}</dd></dl>`;
     last.after(det);
     seen.add(d.id); award(`gcat-${d.id}`, 4, '', true);
-    if (seen.size === DEFECTS.length) badge('katalog');
+    if (seen.size === LIST.length) badge('katalog');
   });
 }
 
-export function makeDefectRounds(n = 10) {
-  return shuffle(DEFECTS).slice(0, n).map((d) => {
-    const o = shuffle([d.name, ...shuffle(DEFECTS.filter((x) => x.id !== d.id)).slice(0, 3).map((x) => x.name)]);
+export function makeDefectRounds(n = 10, LIST = DEFECTS) {
+  return shuffle(LIST).slice(0, n).map((d) => {
+    const o = shuffle([d.name, ...shuffle(LIST.filter((x) => x.id !== d.id)).slice(0, 3).map((x) => x.name)]);
     return { q: `Cacat apa ini?<div class="svg-panel" style="margin-top:10px;max-width:360px">${d.svg()}</div>`, o, a: o.indexOf(d.name), why: `<b>${d.name}</b> (ISO 6520-1 no. ${d.iso}). ${d.what}` };
   });
 }

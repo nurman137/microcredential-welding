@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari 1 · Pipa 101 & Posisi | MataLas GW2</title>
+<meta name="description" content="NPS & schedule, sambungan pipa, posisi uji, posisi jam. Modul interaktif Groove Weld Inspection 2.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="gw2-hari-1">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul GW2">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · GW2<small>Hari 1 · Pipa 101 & Posisi</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">GW2 · Hari 1 dari 3 · Selasa, 19 Jan 2027</span>
+      <h1>Pipa 101 &amp; <span class="grad">Posisi</span></h1>
+      <p class="lead">Pipa itu bundar, jadi semua serba beda: ukurannya pakai <b>NPS & schedule</b>, posisi las berubah sepanjang keliling, dan lokasi temuan ditulis dengan <b>posisi jam</b>. Hari ini kita kuasai bahasanya.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Selasa, 19 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Pengajar: Chandra</span></div>
+      <div class="btn-row"><a class="btn" href="#ukuran">Mulai 🚀</a><a class="btn ghost" href="#jam">Langsung ke posisi jam</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="ukuran" data-title="1 · NPS & Schedule">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±60 menit</span></div>
+      <h2>Ukuran pipa: NPS & schedule 📏</h2>
+      <p class="lead">Inspektur harus tahu tebal dinding (Tw) karena banyak kriteria pipa dihitung dari Tw. Pilih NPS & schedule.</p>
+    </div>
+
+    <div class="two-col reveal" id="pipe-calc">
+      <div class="svg-panel pc-view"></div>
+      <div class="sim"><div class="ctl-grid"><label>Ukuran<select name="nps"></select></label><label>Schedule<select name="sch"><option value="s40">Sch 40</option><option value="s80">Sch 80</option><option value="s160">Sch 160</option></select></label></div><div class="pc-out"></div>
+      <p class="muted" style="font-size:.82rem;margin:0">Data ringkas ASME B36.10M (cek tabel resmi). Berat ≈ (OD − Tw) × Tw × 0,02466 kg/m.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="sambungan" data-title="2 · Sambungan Pipa">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±50 menit</span></div>
+      <h2>Sambungan pada sistem pipa 🔩</h2>
+      <p class="lead">Tidak semua las pipa itu girth weld. Sortir gambar ke kotak yang tepat.</p>
+    </div>
+
+    <div id="sortir-pipa" class="sorter reveal"></div>
+  </div>
+</section>
+
+<section class="chapter" id="posisi" data-title="3 · Posisi Uji Pipa">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±100 menit</span></div>
+      <h2>1G, 2G, 5G, 6G 🧭</h2>
+      <p class="lead">Satu girth weld 5G melewati posisi datar (atas), vertikal (samping), dan overhead (bawah) sekaligus. Karena itu kualifikasi welder pipa sangat menentukan.</p>
+    </div>
+
+    <div class="table-scroll reveal"><table class="cmp-table"><thead><tr><th>Uji (groove pipa)</th><th>Posisi pipa</th><th>Mencakup groove (ringkasan ASME IX)</th></tr></thead><tbody>
+      <tr><td>1G</td><td>Sumbu mendatar, pipa diputar</td><td>Datar</td></tr>
+      <tr><td>2G</td><td>Sumbu tegak</td><td>Datar, horizontal</td></tr>
+      <tr><td>5G</td><td>Sumbu mendatar, pipa diam</td><td>Datar, vertikal, overhead</td></tr>
+      <tr><td>6G</td><td>Sumbu miring 45°, diam</td><td>Semua posisi</td></tr>
+      <tr><td>2G + 5G</td><td>Dua uji</td><td>Semua posisi</td></tr>
+    </tbody></table></div>
+    <p class="muted" style="font-size:.85rem">Ringkasan QW-461.9 ASME IX; AWS D1.1 & API 1104 punya tabel sendiri. 6GR = 6G dengan ring penghalang (untuk sambungan T-K-Y, AWS).</p>
+    <div id="pos-rounds" class="reveal" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<section class="chapter" id="jam" data-title="4 · Posisi Jam">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±100 menit</span></div>
+      <h2>Menulis lokasi di pipa: posisi jam 🕓</h2>
+      <p class="lead">Sepakati dulu arah pandang (umumnya searah aliran) dan titik nol (jam 12 = puncak pipa). Lalu jam bisa diubah ke jarak keliling dengan meteran.</p>
+    </div>
+
+    <div class="two-col reveal" id="clock-calc">
+      <div class="svg-panel ck-view"></div>
+      <div class="sim"><div class="slider-row"><label>Posisi jam</label><input type="range" name="h" min="0" max="12" step="0.5" value="4"></div><div class="ctl-grid"><label>OD (mm)<select name="od"><option>114.3</option><option selected>168.3</option><option>219.1</option><option>323.9</option></select></label></div><div class="ck-out"></div></div>
+    </div>
+    <div id="clock-rounds" class="reveal" style="margin-top:16px"></div>
+    <div class="callout red reveal"><span class="ico">🚩</span><p><b class="tag">Jebakan</b>Jam 3 dilihat dari hulu sama dengan jam 9 dilihat dari hilir! Tulis selalu arah pandang di laporan, dan beri tanda titik nol (jam 12) di pipa dengan marker.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="5 · Kuis Hari 1">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· ±40 menit</span></div>
+      <h2>Kuis Hari 1 🎗️</h2>
+      <p class="lead">Sepuluh soal pipa, posisi, dan jam.</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Besok · Rabu, 20 Jan</span><h3 style="margin:0">Hari 2 · Fit-up Pipa & Root dari Dalam</h3><p class="muted" style="margin:4px 0 0">Putar pipa untuk meratakan hi-lo, borescope root, purging.</p></div>
+      <a class="btn" href="hari-2.html">Lanjut Hari 2 →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · GW2 Groove Weld Inspection 2 (Pipe)</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Chandra. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Ringkasan AWS D1.1:2020, ASME B31.3, API 1104, ASME IX, ASME B36.10 / B16.25, ISO 5817:2014 dan ISO 6520-1 ditulis ulang untuk latihan, bukan teks asli. Coupon, WPS dan welder adalah contoh fiktif. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge GW2 · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge GW2 tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

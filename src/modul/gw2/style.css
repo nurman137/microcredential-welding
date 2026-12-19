@@ -1,0 +1,5 @@
+/* ===== GW2 ===== */
+b.good, .good, td.good, span.good { color: var(--ok) !important; }
+b.bad, .bad, td.bad, span.bad { color: var(--bad) !important; }
+.pc-view svg, .ck-view svg, .hl-view svg { max-height: 340px; }
+.bs-view svg { max-height: 420px; }

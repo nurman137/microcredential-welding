@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari 3 · Inspeksi Girth Weld | MataLas GW2</title>
+<meta name="description" content="Cacat pipa, inspeksi 3D tiga coupon pipa, Arena, laporan VT. Modul interaktif Groove Weld Inspection 2.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="gw2-hari-3">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul GW2">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · GW2<small>Hari 3 · Inspeksi Girth Weld & Keputusan</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn bs-btn" type="button" data-bukusaku title="Ringkasan kriteria AWS & ISO">📘 <span class="hide-sm">Buku Saku</span></button>
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">GW2 · Hari 3 dari 3 · Kamis, 21 Jan 2027</span>
+      <h1>Inspeksi <span class="grad">Girth Weld</span></h1>
+      <p class="lead">Satu cacat, tiga acuan: <b>ASME B31.3</b> (plant piping), <b>API 1104</b> (pipeline), <b>ISO 5817</b>. Inspeksi tiga coupon pipa 3D (cap & root), adu cepat di Arena pipa, tulis laporan dengan posisi jam.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Kamis, 21 Jan 2027</span><span class="chip">08.40–16.10 · 107A</span><span class="chip">Asesmen: Kamis, 11 Feb 2027</span></div>
+      <div class="btn-row"><a class="btn" href="#katalog-bab">Mulai 🚀</a><a class="btn ghost" href="#lab">Langsung ke Lab 3D</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="katalog-bab" data-title="1 · Cacat Khas Pipa">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±60 menit</span></div>
+      <h2>Katalog cacat girth weld 📚</h2>
+      <p class="lead">Sebagian besar sama dengan butt pelat, ditambah yang khas pipa: oksidasi root dan tie-in.</p>
+    </div>
+
+    <div id="katalog" class="reveal"></div>
+    <div class="sub reveal"><h3>⚡ Tebak cacat</h3><div id="tebak-cacat"></div></div>
+  </div>
+</section>
+
+<section class="chapter" id="lab" data-title="2 · Lab Inspeksi 3D">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±120 menit</span></div>
+      <h2>Lab inspeksi 3D: tiga coupon pipa ⚖️</h2>
+      <p class="lead">Pipa dipotong sebagian supaya root terlihat. Ganti acuan dan lihat bedanya: IP 30 mm diterima B31.3 tapi ditolak API 1104.</p>
+    </div>
+    <div id="fw-lab">
+      <div class="spec-switch reveal"><button class="toggle" type="button" data-cp="PG-21" aria-pressed="true">PG-21 · B31.3</button><button class="toggle" type="button" data-cp="PG-22" aria-pressed="false">PG-22 · pipeline</button><button class="toggle" type="button" data-cp="PG-23" aria-pressed="false">PG-23 · ISO</button></div>
+      <div class="callout reveal"><span class="ico">🧾</span><p><b class="tag arc">Data benda uji</b><span class="fw-data"></span></p></div>
+      <div class="lab">
+        <div class="lab-stages">
+          <div class="lab-hud"><span class="pill">⚖️ <b class="fw-score">0 diputuskan</b></span></div>
+          <div class="lab-stage needs-webgl"></div>
+          <div class="lab-hint">drag = putar (lihat root lewat potongan pipa) · scroll/pinch = zoom · klik cacat di model atau daftar</div>
+        </div>
+        <aside class="lab-side">
+          <label class="muted" style="font-size:.8rem;font-weight:700">ACUAN YANG BERLAKU</label>
+          <select class="fw-code"></select>
+          <div class="lab-toggles"><button class="toggle" type="button" data-lab="markers" aria-pressed="false">📍 Tunjukkan semua</button><button class="toggle" type="button" data-lab="reset">🎯 Reset kamera</button></div>
+          <div class="defect-info fw-info"></div>
+          <div class="defect-list"></div>
+        </aside>
+      </div>
+      <div class="fw-result"></div>
+    </div>
+
+    <div class="callout reveal"><span class="ico">📘</span><p><b class="tag arc">Perlu diingat</b>Misi 4 MataLas (Pak NP) sudah memperkenalkan B31.3 & API 1104. Di sini fokusnya praktik: membaca lokasi jam, memeriksa root, dan konsisten dengan acuan proyek. Angka kriteria ringkasan latihan, cek dokumen resmi.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="arena-bab" data-title="3 · Arena Pipa">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±50 menit</span></div>
+      <h2>Arena pipa: coupon acak tanpa batas 🎲</h2>
+      <p class="lead">Lima coupon pipa acak per sesi, acuan bisa dipilih.</p>
+    </div>
+
+    <div class="arena-setup" id="arena-setup">
+      <label>Sambungan<select id="ar-joint"><option value="pipe">Girth weld pipa</option></select></label>
+      <label>Acuan<select id="ar-code"></select></label>
+      <button class="btn" type="button" id="ar-start">▶ Mulai sesi (5 coupon)</button>
+    </div>
+    <div class="lab arena-lab">
+      <div class="lab-stages">
+        <div class="lab-hud" id="arena-hud" hidden><span class="pill">🎟️ <b class="h-round">1/5</b></span><span class="pill">⭐ <b class="h-score">0</b></span><span class="pill">⏱ <b class="h-time">0:00</b></span></div>
+        <div class="lab-stage needs-webgl" id="arena-stage"></div>
+        <div class="lab-hint">drag = putar · scroll/pinch = zoom · klik cacat untuk menemukan</div>
+      </div>
+      <aside class="lab-side" id="arena-panel"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="lapor" data-title="4 · Laporan VT">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±50 menit</span></div>
+      <h2>Laporan VT girth weld 🗂️</h2>
+      <p class="lead">Terisi otomatis dari Lab 3D. Lengkapi arah pandang & titik nol.</p>
+    </div>
+
+    <div class="report reveal" id="laporan">
+      <div class="form-inline"><label>No. laporan<input type="text" value="VT-GW2-001"></label><label>Inspektur<input type="text" placeholder="nama kamu"></label><label>Tanggal<input type="text" placeholder="hh/bb/tttt"></label><label>Arah pandang<input type="text" value="searah aliran"></label><label>Titik nol<input type="text" value="jam 12 = puncak pipa"></label></div>
+      <p class="rep-head" style="font-size:.9rem"></p>
+      <div class="table-scroll"><table class="worksheet"><thead><tr><th>#</th><th>Lokasi (jam, sisi)</th><th>Temuan (ISO 6520-1)</th><th>Hasil ukur</th><th>Batas acuan</th><th>Keputusan</th></tr></thead><tbody></tbody></table></div>
+      <p class="rep-concl" style="margin-top:12px"></p>
+      <div class="btn-row"><button class="btn small" type="button" data-print>🖨️ Cetak / simpan PDF</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="5 · Kuis Akhir">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· ±60 menit</span></div>
+      <h2>Kuis akhir GW2 🎖️</h2>
+      <p class="lead">Lima belas soal. Skor ≥ 80 = badge <b>Pipe Inspector</b>. Buat kode skor (diawali <b>GW2-</b>).</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="grid c3" style="margin-top:24px" data-stagger>
+      <div class="card"><span class="emoji">📅</span><h4>Asesmen</h4><p>Kamis, 11 Feb 2027, 12.50–16.10 (CD).</p></div>
+      <div class="card"><span class="emoji">➡️</span><h4>Berikutnya</h4><p>Cracking Phenomena in Welded Joints (Pak AU), Jumat 22 Jan 2027.</p></div>
+      <div class="card"><span class="emoji">📘</span><h4>Buku Saku</h4><p>Ringkasan B31.3, API 1104 & ISO 5817 di tombol 📘.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · GW2 Groove Weld Inspection 2 (Pipe)</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Chandra. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Ringkasan AWS D1.1:2020, ASME B31.3, API 1104, ASME IX, ASME B36.10 / B16.25, ISO 5817:2014 dan ISO 6520-1 ditulis ulang untuk latihan, bukan teks asli. Coupon, WPS dan welder adalah contoh fiktif. Untuk pekerjaan nyata, selalu rujuk dokumen resmi edisi yang berlaku.</p>
+  </div>
+</footer>
+
+<div class="drawer wide" id="bukusaku" role="dialog" aria-modal="true" aria-label="Buku Saku kriteria penerimaan">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">📘 Buku Saku · kriteria visual</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="bs-tabs"><button class="bs-tab" type="button" data-k="b313">ASME B31.3</button><button class="bs-tab" type="button" data-k="api">API 1104</button><button class="bs-tab" type="button" data-k="iso">ISO 5817</button></div>
+    <div class="bs-body"></div>
+    <p class="muted" style="font-size:.78rem;margin-top:10px">Ringkasan untuk latihan, bukan teks asli. Selalu cek edisi resmi yang berlaku.</p>
+  </div>
+</div>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge GW2 · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge GW2 tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
