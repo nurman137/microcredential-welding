@@ -1,0 +1,560 @@
+[
+ {
+  "course": "RR",
+  "title": "Latihan · Role & Responsibilities (Misi 1)",
+  "questions": [
+   {
+    "text": "Tugas utama seorang welding inspector adalah…",
+    "options": [
+     "Mengelas bagian yang sulit",
+     "Memastikan pekerjaan las sesuai persyaratan (gambar, WPS, code, spesifikasi)",
+     "Membuat desain sambungan",
+     "Mengatur jadwal produksi"
+    ],
+    "answer": 1,
+    "explanation": "Inspektur memverifikasi kesesuaian pekerjaan dengan persyaratan, lalu melaporkannya."
+   },
+   {
+    "text": "Mana yang paling tepat tentang QC?",
+    "options": [
+     "QC = sistem untuk mencegah masalah mutu",
+     "QC = kegiatan memeriksa produk apakah sesuai persyaratan",
+     "QC = tim pemasaran",
+     "QC dan QA sama persis"
+    ],
+    "answer": 1,
+    "explanation": "QA fokus ke sistem & pencegahan. QC fokus ke pemeriksaan produk/pekerjaan."
+   },
+   {
+    "text": "Di ITP, \"Hold point\" artinya…",
+    "options": [
+     "Boleh lanjut kapan saja",
+     "Cukup cek dokumen",
+     "Pekerjaan WAJIB berhenti sampai inspeksi dilakukan & di-release",
+     "Klien diundang, tapi kalau tidak datang boleh lanjut"
+    ],
+    "answer": 2,
+    "explanation": "Opsi terakhir itu definisi witness point. Hold = stop sampai release."
+   },
+   {
+    "text": "Mengecek sertifikat kualifikasi welder (WPQ) dilakukan pada tahap…",
+    "options": [
+     "Before welding",
+     "During welding",
+     "After welding",
+     "Tidak perlu"
+    ],
+    "answer": 0,
+    "explanation": "Welder yang tidak terkualifikasi tidak boleh mulai ngelas, jadi dicek sebelum pengelasan."
+   },
+   {
+    "text": "Mengukur interpass temperature dilakukan pada tahap…",
+    "options": [
+     "Before welding",
+     "During welding",
+     "After welding",
+     "Saat painting"
+    ],
+    "answer": 1,
+    "explanation": "Interpass diukur di antara lapisan las, berarti selama proses pengelasan."
+   },
+   {
+    "text": "Tegangan & arus tetap, tapi travel speed DIPERLAMBAT. Heat input jadi…",
+    "options": [
+     "Turun",
+     "Tetap",
+     "Naik",
+     "Nol"
+    ],
+    "answer": 2,
+    "explanation": "HI = (V × I × 60)/(1000 × v). v di penyebut, jadi v makin kecil → HI makin besar."
+   },
+   {
+    "text": "Menurut ISO 17637, iluminasi minimum permukaan untuk inspeksi visual adalah…",
+    "options": [
+     "50 lx",
+     "150 lx",
+     "350 lx",
+     "2000 lx"
+    ],
+    "answer": 2,
+    "explanation": "Minimum 350 lx, disarankan 500 lx."
+   },
+   {
+    "text": "Pada proyek AWS D1.1, elektroda E7018 tergeletak di udara terbuka 6 jam. Yang benar…",
+    "options": [
+     "Langsung pakai, kan masih bagus",
+     "Tidak boleh dipakai langsung: batas paparan E70XX 4 jam, harus dikeringkan ulang (redry) sesuai ketentuan",
+     "Dicelup air dulu",
+     "Boleh asal arus dinaikkan"
+    ],
+    "answer": 1,
+    "explanation": "Elektroda low hydrogen yang lewat batas paparan menyerap uap air → risiko retak hidrogen."
+   },
+   {
+    "text": "ISO 5817 membagi tingkat mutu (quality level) las menjadi…",
+    "options": [
+     "1, 2, 3",
+     "A, B, C, D, E",
+     "B, C, D",
+     "Gold, Silver, Bronze"
+    ],
+    "answer": 2,
+    "explanation": "B = paling ketat, C = menengah, D = paling longgar. Detailnya di Misi 3."
+   },
+   {
+    "text": "Supervisor minta kamu tanda tangan laporan visual yang belum kamu periksa karena kejar target. Kamu…",
+    "options": [
+     "Tanda tangan, demi tim",
+     "Tolak dengan sopan, periksa dulu, laporkan sesuai fakta & bantu cari solusi cepat",
+     "Abaikan chat-nya",
+     "Minta teman yang tanda tangan"
+    ],
+    "answer": 1,
+    "explanation": "Integritas + komunikasi: tegas di aturan, ramah di cara."
+   }
+  ]
+ },
+ {
+  "course": "CSA",
+  "title": "Latihan · Codes & Standards (Misi 2)",
+  "questions": [
+   {
+    "text": "Dalam code, kata \"shall\" berarti…",
+    "options": [
+     "Disarankan",
+     "Wajib",
+     "Boleh",
+     "Contoh"
+    ],
+    "answer": 1,
+    "explanation": "shall = wajib, should = disarankan, may = boleh."
+   },
+   {
+    "text": "Sebuah standard (mis. ISO 5817) menjadi WAJIB di proyek ketika…",
+    "options": [
+     "Diterbitkan ISO",
+     "Dirujuk oleh kontrak, spesifikasi, code, atau regulasi",
+     "Instruktur bilang begitu",
+     "Selalu wajib otomatis"
+    ],
+    "answer": 1,
+    "explanation": "Standard bersifat sukarela sampai dirujuk oleh dokumen yang mengikat."
+   },
+   {
+    "text": "Annex \"informative\" pada sebuah standar adalah…",
+    "options": [
+     "Wajib dipenuhi",
+     "Informasi tambahan, tidak wajib",
+     "Daftar isi",
+     "Bagian yang sudah dihapus"
+    ],
+    "answer": 1,
+    "explanation": "Annex normatif = wajib. Annex informatif = panduan/informasi."
+   },
+   {
+    "text": "AWS D1.1 terutama dipakai untuk…",
+    "options": [
+     "Bejana tekan",
+     "Pipeline",
+     "Struktur baja",
+     "Tangki"
+    ],
+    "answer": 2,
+    "explanation": "Structural Welding Code — Steel."
+   },
+   {
+    "text": "ISO 6520-1 berisi…",
+    "options": [
+     "Klasifikasi & penomoran cacat las",
+     "Batas penerimaan cacat",
+     "Kualifikasi welder",
+     "Prosedur NDT"
+    ],
+    "answer": 0,
+    "explanation": "ISO 6520-1 = \"kamus\" cacat bernomor. Batasnya ada di ISO 5817."
+   },
+   {
+    "text": "Untuk pipeline transmisi minyak/gas, code yang umum dipakai adalah…",
+    "options": [
+     "API 1104",
+     "AWS D1.1",
+     "ISO 5817",
+     "API 650"
+    ],
+    "answer": 0,
+    "explanation": "API 1104: Welding of Pipelines and Related Facilities."
+   },
+   {
+    "text": "Kamu pegang AWS D1.1 edisi 2015, kontrak menyebut D1.1:2020. Yang dipakai…",
+    "options": [
+     "Edisi 2015, kan sama saja",
+     "Edisi 2020 sesuai kontrak",
+     "Bebas pilih",
+     "Edisi terbaru yang ada di internet"
+    ],
+    "answer": 1,
+    "explanation": "Edisi beda bisa beda isi & nomor tabel. Pakai yang disebut kontrak."
+   },
+   {
+    "text": "Gambar menulis fillet 8 mm, tapi WPS-nya untuk fillet 6 mm. Inspektur sebaiknya…",
+    "options": [
+     "Pilih yang lebih kecil",
+     "Pilih yang lebih besar",
+     "Ajukan Technical Query (TQ) ke engineer/klien",
+     "Diamkan saja"
+    ],
+    "answer": 2,
+    "explanation": "Konflik dokumen tidak diputuskan sendiri: minta klarifikasi resmi."
+   },
+   {
+    "text": "ISO 5817 level mana yang paling ketat?",
+    "options": [
+     "D",
+     "C",
+     "B",
+     "A"
+    ],
+    "answer": 2,
+    "explanation": "B paling ketat, D paling longgar."
+   },
+   {
+    "text": "Pada pembangunan kapal kelas BKI, pihak yang menyaksikan & menyetujui tahap penting adalah…",
+    "options": [
+     "Surveyor BKI",
+     "Pemasok elektroda",
+     "Bagian keuangan",
+     "Welder senior"
+    ],
+    "answer": 0,
+    "explanation": "Surveyor kelas memeriksa sesuai rules BKI."
+   }
+  ]
+ },
+ {
+  "course": "CSA",
+  "title": "Latihan · Acceptance Criteria (Misi 3)",
+  "questions": [
+   {
+    "text": "Urutan alur kerja inspeksi yang benar adalah…",
+    "options": [
+     "Decide → Measure → Report",
+     "Detect → Identify → Measure → Compare → Decide → Report",
+     "Measure → Detect → Decide",
+     "Report → Decide → Measure"
+    ],
+    "answer": 1,
+    "explanation": "Temukan, kenali, ukur, bandingkan dengan code, putuskan, lalu laporkan."
+   },
+   {
+    "text": "AWS D1.1: retak 0,5 mm di permukaan las. Keputusanmu…",
+    "options": [
+     "Accept, terlalu kecil",
+     "Reject, crack tidak diterima berapa pun ukurannya",
+     "Accept jika beban statis",
+     "Tunggu 48 jam"
+    ],
+    "answer": 1,
+    "explanation": "Crack = reject di AWS D1.1 dan ISO 5817 semua level."
+   },
+   {
+    "text": "AWS D1.1 statis, plat 12 mm: undercut 1,2 mm dengan akumulasi 30 mm per 300 mm. Hasilnya…",
+    "options": [
+     "Reject, karena > 1 mm",
+     "Accept, masuk pengecualian (≤ 2 mm, akumulasi ≤ 50 mm per 300 mm)",
+     "Reject, karena plat < 25 mm",
+     "Tidak diatur"
+    ],
+    "answer": 1,
+    "explanation": "Baca kalimat pengecualiannya sampai habis!"
+   },
+   {
+    "text": "ISO 5817, plat t = 8 mm, level C. Batas undercut adalah…",
+    "options": [
+     "0,8 mm",
+     "0,5 mm",
+     "0,4 mm",
+     "1,6 mm"
+    ],
+    "answer": 1,
+    "explanation": "0,1·t = 0,8 mm, tapi maksimum 0,5 mm. Jadi 0,5 mm."
+   },
+   {
+    "text": "AWS D1.1: fillet dengan lebar muka 10 mm. Convexity maksimum…",
+    "options": [
+     "2 mm",
+     "3 mm",
+     "5 mm",
+     "1 mm"
+    ],
+    "answer": 1,
+    "explanation": "8 mm < W < 25 mm → 3 mm."
+   },
+   {
+    "text": "Alat paling tepat untuk mengukur kedalaman undercut adalah…",
+    "options": [
+     "Meteran gulung",
+     "Bridge cam / undercut gauge",
+     "Tang ampere",
+     "Thermocrayon"
+    ],
+    "answer": 1,
+    "explanation": "Bridge cam gauge punya jarum pengukur kedalaman."
+   },
+   {
+    "text": "Siapa yang menentukan level ISO 5817 (B/C/D) yang berlaku?",
+    "options": [
+     "ISO 5817 sendiri",
+     "Inspektur bebas memilih",
+     "Desainer / standar aplikasi / spesifikasi proyek",
+     "Welder"
+    ],
+    "answer": 2,
+    "explanation": "ISO 5817 menyediakan level; pemilihannya oleh dokumen proyek."
+   },
+   {
+    "text": "Sambungan FW-07: semua cacat masuk batas KECUALI satu crack. Hasil sambungan…",
+    "options": [
+     "ACCEPT, mayoritas OK",
+     "REJECT, crack wajib diperbaiki lalu diinspeksi ulang",
+     "ACCEPT bersyarat tanpa repair",
+     "Tergantung mood"
+    ],
+    "answer": 1,
+    "explanation": "Satu temuan reject sudah cukup membuat sambungan reject."
+   },
+   {
+    "text": "Undercut 0,8 mm di plat 10 mm: AWS statis ACCEPT, ISO level C REJECT. Kenapa beda?",
+    "options": [
+     "Salah satu code keliru",
+     "Tiap code/level punya batas berbeda sesuai tujuan & tingkat risiko",
+     "Alat ukurnya beda",
+     "ISO lebih tua"
+    ],
+    "answer": 1,
+    "explanation": "Makanya inspektur wajib tahu code & level apa yang berlaku."
+   },
+   {
+    "text": "Setelah cacat direpair, langkah inspektur berikutnya…",
+    "options": [
+     "Langsung tanda tangan",
+     "Inspeksi ulang dengan metode yang sama (atau lebih) dan catat hasilnya",
+     "Abaikan",
+     "Minta welder tanda tangan"
+    ],
+    "answer": 1,
+    "explanation": "Repair harus diverifikasi dan terdokumentasi."
+   }
+  ]
+ },
+ {
+  "course": "CSA",
+  "title": "Latihan · ASME & API (Misi 4)",
+  "questions": [
+   {
+    "text": "ASME Section IX berisi…",
+    "options": [
+     "Kriteria visual las pipa",
+     "Kualifikasi prosedur las (WPS/PQR) dan welder",
+     "Desain bejana tekan",
+     "Spesifikasi pipa"
+    ],
+    "answer": 1,
+    "explanation": "Section IX = kualifikasi. Kriteria penerimaan ada di code konstruksinya (VIII, B31.3, dll.)."
+   },
+   {
+    "text": "Perpipaan proses di kilang atau fasilitas offshore topside umumnya memakai…",
+    "options": [
+     "ASME B31.3",
+     "ASME B31.1",
+     "API 650",
+     "AWS D1.1"
+    ],
+    "answer": 0,
+    "explanation": "B31.3 = Process Piping."
+   },
+   {
+    "text": "Pada ASME B31.3 Normal Fluid Service, Tw = 7,1 mm. Batas undercut adalah…",
+    "options": [
+     "0,5 mm",
+     "1 mm",
+     "1,8 mm",
+     "0,25 mm"
+    ],
+    "answer": 1,
+    "explanation": "Yang lebih kecil dari 1 mm dan Tw/4 (1,78 mm) → 1 mm."
+   },
+   {
+    "text": "Pada B31.3 Normal Fluid Service, Tw = 7,1 mm. Tinggi reinforcement maksimum…",
+    "options": [
+     "1,5 mm",
+     "3 mm",
+     "4 mm",
+     "5 mm"
+    ],
+    "answer": 1,
+    "explanation": "Tw 6–13 mm → 3 mm."
+   },
+   {
+    "text": "Pada bejana tekan ASME VIII, las nozzle ke shell termasuk kategori…",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "answer": 3,
+    "explanation": "Kategori D = sambungan nozzle/komunikasi ke shell atau head."
+   },
+   {
+    "text": "ASME VIII UW-35: batas undercut untuk shell 12 mm adalah…",
+    "options": [
+     "1,2 mm",
+     "0,8 mm",
+     "0,5 mm",
+     "2 mm"
+    ],
+    "answer": 1,
+    "explanation": "Yang lebih kecil dari 0,8 mm dan 10% t (1,2 mm) → 0,8 mm."
+   },
+   {
+    "text": "API 1104 terutama dipakai untuk…",
+    "options": [
+     "Struktur gedung",
+     "Pengelasan pipeline dan fasilitas terkait",
+     "Bejana tekan",
+     "Kapal"
+    ],
+    "answer": 1,
+    "explanation": "API 1104: Welding of Pipelines and Related Facilities."
+   },
+   {
+    "text": "Salah satu uji khas kualifikasi prosedur & welder di API 1104 yang tidak ada di ASME IX adalah…",
+    "options": [
+     "Tensile",
+     "Nick-break test",
+     "Hardness",
+     "Charpy"
+    ],
+    "answer": 1,
+    "explanation": "Nick-break = patahkan spesimen untuk melihat permukaan patahan (porositas, slag, fusi)."
+   },
+   {
+    "text": "Menurut API 1104, crater crack dangkal 3 mm…",
+    "options": [
+     "Selalu ditolak",
+     "Masih dapat diterima (≤ 4 mm)",
+     "Harus di-RT",
+     "Tidak diatur"
+    ],
+    "answer": 1,
+    "explanation": "Crater/star crack dangkal ≤ 4 mm masih diterima di API 1104, beda dengan AWS/ASME."
+   },
+   {
+    "text": "Mana yang BENAR tentang WPS prakualifikasi (prequalified)?",
+    "options": [
+     "Ada di AWS D1.1; ASME IX dan API 1104 umumnya mensyaratkan uji kualifikasi prosedur",
+     "Ada di semua code",
+     "Hanya di API 1104",
+     "Tidak ada di code mana pun"
+    ],
+    "answer": 0,
+    "explanation": "AWS D1.1 punya prequalified WPS; ASME IX & API 1104 mensyaratkan PQR (ASME IX juga mengenal SWPS dari AWS B2.1)."
+   }
+  ]
+ },
+ {
+  "course": "CSA",
+  "title": "Latihan · Patroli Galangan (Misi 5)",
+  "questions": [
+   {
+    "text": "Saat patroli inspeksi blok, urutan kerja yang paling tepat adalah…",
+    "options": [
+     "Putuskan dulu, cari belakangan",
+     "Susuri semua las secara sistematis per area, catat temuan, lalu nilai terhadap spesifikasi",
+     "Hanya periksa las yang terlihat jelek dari jauh",
+     "Tunggu laporan welder"
+    ],
+    "answer": 1,
+    "explanation": "Sistematis per area mencegah ada las yang terlewat."
+   },
+   {
+    "text": "Spesifikasi proyek: ISO 5817 level C. Undercut 0,8 mm pada web 12 mm. Keputusan?",
+    "options": [
+     "Accept",
+     "Reject: batas 0,1·t = 1,2 mm tapi maks 0,5 mm",
+     "Accept bersyarat",
+     "Tidak diatur"
+    ],
+    "answer": 1,
+    "explanation": "Batas level C dibatasi maksimum 0,5 mm."
+   },
+   {
+    "text": "Disposisi NCR \"use-as-is\" untuk cacat yang tidak memenuhi spesifikasi…",
+    "options": [
+     "Bebas dipilih inspektur",
+     "Perlu persetujuan resmi engineer/klien (dan kelas), bukan keputusan inspektur sendiri",
+     "Selalu dilarang di semua proyek",
+     "Sama dengan repair"
+    ],
+    "answer": 1,
+    "explanation": "Use-as-is = konsesi, harus disetujui pihak berwenang dan didokumentasikan."
+   },
+   {
+    "text": "Setelah repair crack, inspeksi ulang menemukan porositas baru. Langkahmu…",
+    "options": [
+     "Diamkan, kan crack sudah hilang",
+     "Nilai porositas itu terhadap kriteria; kalau lewat batas, NCR/repair lagi lalu inspeksi ulang",
+     "Langsung tutup NCR",
+     "Minta welder tanda tangan"
+    ],
+    "answer": 1,
+    "explanation": "Repair bisa menimbulkan cacat baru; inspeksi ulang harus sama teliti."
+   },
+   {
+    "text": "Arc strike di pelat dasar (ISO 5817 level C). Disposisi yang tepat…",
+    "options": [
+     "Use-as-is",
+     "Rework: gerinda halus lalu cek MT/PT",
+     "Las tambahan di atasnya",
+     "Cat saja"
+    ],
+    "answer": 1,
+    "explanation": "Arc strike tidak diizinkan di level C; dibersihkan & diperiksa retak."
+   },
+   {
+    "text": "Reinforcement seam bilga 3,8 mm, lebar muka 18 mm, ISO 5817 level C. Keputusan?",
+    "options": [
+     "Accept: batas 4 mm",
+     "Reject: batas 1 + 0,15 × 18 = 3,7 mm",
+     "Accept: AWS boleh 3 mm",
+     "Tidak diatur"
+    ],
+    "answer": 1,
+    "explanation": "Selisih 0,1 mm tetap lewat batas. Itulah pentingnya mengukur teliti."
+   },
+   {
+    "text": "Dokumen akhir yang dikumpulkan sebagai bukti mutu blok disebut…",
+    "options": [
+     "Dossier / quality record",
+     "Gambar kerja",
+     "Daftar belanja",
+     "Jadwal produksi"
+    ],
+    "answer": 0,
+    "explanation": "Dossier berisi laporan inspeksi, NCR yang sudah closed, sertifikat, dsb."
+   },
+   {
+    "text": "Mengapa NCR harus \"closed\" sebelum dossier diserahkan?",
+    "options": [
+     "Formalitas saja",
+     "Membuktikan setiap ketidaksesuaian sudah ditindaklanjuti & diverifikasi",
+     "Supaya welder dapat bonus",
+     "Tidak perlu"
+    ],
+    "answer": 1,
+    "explanation": "NCR terbuka = masalah belum selesai."
+   }
+  ]
+ }
+]

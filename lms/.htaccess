@@ -1,0 +1,10 @@
+# MataLas Kelas
+DirectoryIndex index.php
+Options -Indexes
+<IfModule mod_php.c>
+  php_value upload_max_filesize 12M
+  php_value post_max_size 14M
+</IfModule>
+<FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm|json|md)$">
+  Require all denied
+</FilesMatch>

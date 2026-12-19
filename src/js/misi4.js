@@ -173,7 +173,7 @@ function initNasib5(root) {
 }
 
 // ---------- kuis ----------
-const QUIZ4 = [
+export const QUIZ4 = [
   { q: 'ASME Section IX berisi…', o: ['Kriteria visual las pipa', 'Kualifikasi prosedur las (WPS/PQR) dan welder', 'Desain bejana tekan', 'Spesifikasi pipa'], a: 1, why: 'Section IX = kualifikasi. Kriteria penerimaan ada di code konstruksinya (VIII, B31.3, dll.).' },
   { q: 'Perpipaan proses di kilang atau fasilitas offshore topside umumnya memakai…', o: ['ASME B31.3', 'ASME B31.1', 'API 650', 'AWS D1.1'], a: 0, why: 'B31.3 = Process Piping.' },
   { q: 'Pada ASME B31.3 Normal Fluid Service, Tw = 7,1 mm. Batas undercut adalah…', o: ['0,5 mm', '1 mm', '1,8 mm', '0,25 mm'], a: 1, why: 'Yang lebih kecil dari 1 mm dan Tw/4 (1,78 mm) → 1 mm.' },

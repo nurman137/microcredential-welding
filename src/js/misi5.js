@@ -302,7 +302,7 @@ export function initPatrol() {
 }
 
 // ---------- kuis Misi 5 ----------
-const QUIZ5 = [
+export const QUIZ5 = [
   { q: 'Saat patroli inspeksi blok, urutan kerja yang paling tepat adalah…', o: ['Putuskan dulu, cari belakangan', 'Susuri semua las secara sistematis per area, catat temuan, lalu nilai terhadap spesifikasi', 'Hanya periksa las yang terlihat jelek dari jauh', 'Tunggu laporan welder'], a: 1, why: 'Sistematis per area mencegah ada las yang terlewat.' },
   { q: 'Spesifikasi proyek: ISO 5817 level C. Undercut 0,8 mm pada web 12 mm. Keputusan?', o: ['Accept', 'Reject: batas 0,1·t = 1,2 mm tapi maks 0,5 mm', 'Accept bersyarat', 'Tidak diatur'], a: 1, why: 'Batas level C dibatasi maksimum 0,5 mm.' },
   { q: 'Disposisi NCR "use-as-is" untuk cacat yang tidak memenuhi spesifikasi…', o: ['Bebas dipilih inspektur', 'Perlu persetujuan resmi engineer/klien (dan kelas), bukan keputusan inspektur sendiri', 'Selalu dilarang di semua proyek', 'Sama dengan repair'], a: 1, why: 'Use-as-is = konsesi, harus disetujui pihak berwenang dan didokumentasikan.' },

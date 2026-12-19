@@ -378,7 +378,7 @@ function initReport(root) {
 }
 
 // ---------- Kuis Misi 3 ----------
-const QUIZ3 = [
+export const QUIZ3 = [
   { q: 'Urutan alur kerja inspeksi yang benar adalah…', o: ['Decide → Measure → Report', 'Detect → Identify → Measure → Compare → Decide → Report', 'Measure → Detect → Decide', 'Report → Decide → Measure'], a: 1, why: 'Temukan, kenali, ukur, bandingkan dengan code, putuskan, lalu laporkan.' },
   { q: 'AWS D1.1: retak 0,5 mm di permukaan las. Keputusanmu…', o: ['Accept, terlalu kecil', 'Reject, crack tidak diterima berapa pun ukurannya', 'Accept jika beban statis', 'Tunggu 48 jam'], a: 1, why: 'Crack = reject di AWS D1.1 dan ISO 5817 semua level.' },
   { q: 'AWS D1.1 statis, plat 12 mm: undercut 1,2 mm dengan akumulasi 30 mm per 300 mm. Hasilnya…', o: ['Reject, karena > 1 mm', 'Accept, masuk pengecualian (≤ 2 mm, akumulasi ≤ 50 mm per 300 mm)', 'Reject, karena plat < 25 mm', 'Tidak diatur'], a: 1, why: 'Baca kalimat pengecualiannya sampai habis!' },

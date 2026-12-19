@@ -1,0 +1,763 @@
+{
+ "program": "Microcredential Paket 3 · Inspeksi Visual",
+ "teachers": [
+  {
+   "code": "AU",
+   "name": "AU"
+  },
+  {
+   "code": "HW",
+   "name": "HW"
+  },
+  {
+   "code": "NP",
+   "name": "NP Nurman Pamungkas"
+  },
+  {
+   "code": "MT",
+   "name": "MT"
+  },
+  {
+   "code": "HB",
+   "name": "HB"
+  },
+  {
+   "code": "FJ",
+   "name": "Fajar"
+  },
+  {
+   "code": "AF",
+   "name": "Asrafi"
+  },
+  {
+   "code": "CD",
+   "name": "Chandra"
+  },
+  {
+   "code": "SA",
+   "name": "SA"
+  },
+  {
+   "code": "EB",
+   "name": "EB"
+  },
+  {
+   "code": "SR",
+   "name": "SR"
+  }
+ ],
+ "courses": [
+  {
+   "code": "BING",
+   "title": "Bahasa Inggris Dunia Kerja",
+   "teachers": [
+    "AU"
+   ],
+   "sort": 1
+  },
+  {
+   "code": "MAT",
+   "title": "Materials and Welding Consumable Inspection",
+   "teachers": [
+    "HW"
+   ],
+   "sort": 2
+  },
+  {
+   "code": "RR",
+   "title": "Role and Responsibilities of a Welding Inspector",
+   "teachers": [
+    "NP"
+   ],
+   "sort": 3
+  },
+  {
+   "code": "TD",
+   "title": "Terms and Definitions",
+   "teachers": [
+    "MT"
+   ],
+   "sort": 4
+  },
+  {
+   "code": "WI",
+   "title": "Welding Imperfection",
+   "teachers": [
+    "AU",
+    "HB"
+   ],
+   "sort": 5
+  },
+  {
+   "code": "CSA",
+   "title": "Codes, Standards and Acceptance Criteria",
+   "teachers": [
+    "NP"
+   ],
+   "sort": 6
+  },
+  {
+   "code": "FW",
+   "title": "Fillet Weld Inspection",
+   "teachers": [
+    "HB",
+    "FJ"
+   ],
+   "sort": 7
+  },
+  {
+   "code": "GW1",
+   "title": "Groove Weld Inspection 1 (Plate)",
+   "teachers": [
+    "AF"
+   ],
+   "sort": 8
+  },
+  {
+   "code": "GW2",
+   "title": "Groove Weld Inspection 2 (Pipe)",
+   "teachers": [
+    "CD"
+   ],
+   "sort": 9
+  },
+  {
+   "code": "CR",
+   "title": "Cracking Phenomena in Welded Joints",
+   "teachers": [
+    "AU"
+   ],
+   "sort": 10
+  },
+  {
+   "code": "FR",
+   "title": "Fractures and Different Kinds of Fractures",
+   "teachers": [
+    "SA"
+   ],
+   "sort": 11
+  },
+  {
+   "code": "KOR",
+   "title": "Introduction to Corrosion",
+   "teachers": [
+    "HW"
+   ],
+   "sort": 12
+  },
+  {
+   "code": "PKOR",
+   "title": "Praktikum Laju Korosi",
+   "teachers": [
+    "MT"
+   ],
+   "sort": 13
+  },
+  {
+   "code": "WEAR",
+   "title": "Introduction to Wear and Protective Layers",
+   "teachers": [
+    "SA"
+   ],
+   "sort": 14
+  },
+  {
+   "code": "SS",
+   "title": "Stainless and Heat Resistant Steels",
+   "teachers": [
+    "EB"
+   ],
+   "sort": 15
+  },
+  {
+   "code": "DT",
+   "title": "Destructive Testing of Materials and Welded Joints",
+   "teachers": [
+    "SR"
+   ],
+   "sort": 16
+  }
+ ],
+ "sessions": [
+  {
+   "date": "2026-12-07",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "BING",
+   "title": "Bahasa Inggris Dunia Kerja (AU)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2026-12-08",
+   "start": "08:40",
+   "end": "12:00",
+   "course": "BING",
+   "title": "Bahasa Inggris Dunia Kerja (AU)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 4
+  },
+  {
+   "date": "2026-12-08",
+   "start": "12:50",
+   "end": "16:10",
+   "course": "MAT",
+   "title": "Materials and Welding Consumable Inspection (HW)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 4
+  },
+  {
+   "date": "2026-12-09",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "MAT",
+   "title": "Materials and Welding Consumable Inspection (HW)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2026-12-10",
+   "start": "08:40",
+   "end": "12:00",
+   "course": "MAT",
+   "title": "Materials and Welding Consumable Inspection (HW)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 4
+  },
+  {
+   "date": "2026-12-10",
+   "start": "12:50",
+   "end": "16:10",
+   "course": "RR",
+   "title": "Role and responsibilities of a welding inspector (NP)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 4
+  },
+  {
+   "date": "2026-12-11",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "RR",
+   "title": "Role and responsibilities of a welding inspector (NP)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2026-12-14",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "TD",
+   "title": "Terms and Defenitions (MT)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2026-12-15",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "WI",
+   "title": "Welding Imperfection 1 (AU)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2026-12-16",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "WI",
+   "title": "Welding Imperfection 1 (AU)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2026-12-17",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "WI",
+   "title": "Welding Imperfection 2 (HB)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2026-12-18",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "WI",
+   "title": "Welding Imperfection 2 (HB)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-04",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "CSA",
+   "title": "Codes, Standards and acceptance criteria (Nurman)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-05",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "CSA",
+   "title": "Codes, Standards and acceptance criteria (Nurman)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-06",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "FW",
+   "title": "Fillet Weld inspection 1 (HB)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-07",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "FW",
+   "title": "Fillet Weld inspection 1 (HB)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-08",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "FW",
+   "title": "Fillet Weld inspection 1 (HB)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-11",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "FW",
+   "title": "Fillet Weld inspection 2 (Fajar)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-12",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "FW",
+   "title": "Fillet Weld inspection 2 (Fajar)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-13",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "FW",
+   "title": "Fillet Weld inspection 2 (Fajar)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-14",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "GW1",
+   "title": "Groove Weld Inspection 1 (Plate) (Asrafi)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-15",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "GW1",
+   "title": "Groove Weld Inspection 1 (Plate) (Asrafi)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-18",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "GW1",
+   "title": "Groove Weld Inspection 1 (Plate) (Asrafi)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-19",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "GW2",
+   "title": "Groove Weld Inspection 2 (Pipe) (Chandra)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-20",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "GW2",
+   "title": "Groove Weld Inspection 2 (Pipe) (Chandra)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-21",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "GW2",
+   "title": "Groove Weld Inspection 2 (Pipe) (Chandra)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-22",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "CR",
+   "title": "Cracking phenomena in welded joints (AU)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-25",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "FR",
+   "title": "Fractures and different kinds of fractures (SA)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-26",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "KOR",
+   "title": "Introduction to corrosion (HW)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-27",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "KOR",
+   "title": "Introduction to corrosion (HW)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 8
+  },
+  {
+   "date": "2027-01-28",
+   "start": "08:40",
+   "end": "12:00",
+   "course": "PKOR",
+   "title": "Praktikum Laju korosi (MT)",
+   "room": "W1",
+   "kind": "praktik",
+   "jp": 4
+  },
+  {
+   "date": "2027-01-28",
+   "start": "12:50",
+   "end": "16:10",
+   "course": "WEAR",
+   "title": "Introduction to wear and protective layers (SA)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 4
+  },
+  {
+   "date": "2027-01-29",
+   "start": "08:40",
+   "end": "12:00",
+   "course": "WEAR",
+   "title": "Introduction to wear and protective layers (SA)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 4
+  },
+  {
+   "date": "2027-01-29",
+   "start": "12:50",
+   "end": "16:10",
+   "course": "SS",
+   "title": "Stainless and heat resistant steels (EB)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-01",
+   "start": "08:40",
+   "end": "12:00",
+   "course": "SS",
+   "title": "Stainless and heat resistant steels (EB)",
+   "room": "107A",
+   "kind": "teori",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-01",
+   "start": "12:50",
+   "end": "16:10",
+   "course": "DT",
+   "title": "Destructive testing of materials and welded joints (Hardness) (SR)",
+   "room": "W1",
+   "kind": "praktik",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-02",
+   "start": "08:40",
+   "end": "12:00",
+   "course": "DT",
+   "title": "Destructive testing of materials and welded joints (Hardness) (SR)",
+   "room": "W1",
+   "kind": "praktik",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-02",
+   "start": "12:50",
+   "end": "16:10",
+   "course": "DT",
+   "title": "Destructive testing of materials and welded joints (Bending) (SR)",
+   "room": "W1",
+   "kind": "praktik",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-03",
+   "start": "08:40",
+   "end": "12:00",
+   "course": "DT",
+   "title": "Destructive testing of materials and welded joints (Bending) (SR)",
+   "room": "W1",
+   "kind": "praktik",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-03",
+   "start": "12:50",
+   "end": "16:10",
+   "course": "DT",
+   "title": "Destructive testing of materials and welded joints (Macro) (SR)",
+   "room": "W1",
+   "kind": "praktik",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-04",
+   "start": "08:40",
+   "end": "12:00",
+   "course": "DT",
+   "title": "Destructive testing of materials and welded joints (Macro) (SR)",
+   "room": "W1",
+   "kind": "praktik",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-04",
+   "start": "12:50",
+   "end": "16:10",
+   "course": "PKOR",
+   "title": "Praktikum Laju korosi (MT)",
+   "room": "W1",
+   "kind": "praktik",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-05",
+   "start": "08:40",
+   "end": "10:20",
+   "course": "KOR",
+   "title": "Asesmen Corrosion (HW)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 2
+  },
+  {
+   "date": "2027-02-05",
+   "start": "10:20",
+   "end": "12:00",
+   "course": "WEAR",
+   "title": "Asesmen Wear and protective layers (SA)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 2
+  },
+  {
+   "date": "2027-02-05",
+   "start": "12:50",
+   "end": "14:30",
+   "course": "FR",
+   "title": "Asesmen Fracture (SA)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 2
+  },
+  {
+   "date": "2027-02-05",
+   "start": "14:30",
+   "end": "16:10",
+   "course": "SS",
+   "title": "Asesmen Stainless and Heat Resistant steel (EB)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 2
+  },
+  {
+   "date": "2027-02-08",
+   "start": "08:40",
+   "end": "10:20",
+   "course": "BING",
+   "title": "Asesmen Bahasa Inggris Dunia Kerja (AU)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 2
+  },
+  {
+   "date": "2027-02-08",
+   "start": "10:20",
+   "end": "12:00",
+   "course": "MAT",
+   "title": "Asesmen Materials and Welding Consumable Inspection (HW)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 2
+  },
+  {
+   "date": "2027-02-08",
+   "start": "12:50",
+   "end": "14:30",
+   "course": "RR",
+   "title": "Asesmen Role and responsibilities of a welding inspector (NP)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 2
+  },
+  {
+   "date": "2027-02-08",
+   "start": "14:30",
+   "end": "16:10",
+   "course": "CSA",
+   "title": "Asesmen acceptance criteria (NP)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 2
+  },
+  {
+   "date": "2027-02-09",
+   "start": "08:40",
+   "end": "10:20",
+   "course": "TD",
+   "title": "Asesmen Terms and Defenitions (MT)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 2
+  },
+  {
+   "date": "2027-02-09",
+   "start": "10:20",
+   "end": "12:00",
+   "course": "CR",
+   "title": "Asesmen Cracking phenomena in welded joints (AU)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 2
+  },
+  {
+   "date": "2027-02-09",
+   "start": "12:50",
+   "end": "16:10",
+   "course": "WI",
+   "title": "Asesmen Welding Imperfection (HB/AU)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-10",
+   "start": "08:40",
+   "end": "12:00",
+   "course": "FW",
+   "title": "Asesmen Fillet Weld inspection 1 (HB/FJ)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-10",
+   "start": "12:50",
+   "end": "16:10",
+   "course": "PKOR",
+   "title": "Asesmen Praktikum Korosi (MT)",
+   "room": "W1",
+   "kind": "asesmen",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-11",
+   "start": "08:40",
+   "end": "12:00",
+   "course": "GW1",
+   "title": "Asesmen Groove Weld Inspection 1 (Plate) (AF)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-11",
+   "start": "12:50",
+   "end": "16:10",
+   "course": "GW2",
+   "title": "Asesmen Groove Weld Inspection 2 (Pipe) (CD)",
+   "room": "107A",
+   "kind": "asesmen",
+   "jp": 4
+  },
+  {
+   "date": "2027-02-12",
+   "start": "08:40",
+   "end": "16:10",
+   "course": "DT",
+   "title": "Asesmen Destructive Testing of Materials and welded joints (SR)",
+   "room": "W1",
+   "kind": "asesmen",
+   "jp": 8
+  }
+ ]
+}
