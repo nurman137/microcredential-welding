@@ -252,6 +252,11 @@ Rencana lengkap ada di `docs/rencana-modul-pengajar.md`. Modul memakai mesin Mat
 | WEAR · Wear & Protective Layers (Bu SA, 28–29 Jan 2027) | `modul/wear/` | `src/modul/wear/` | `dist/MataLas-WEAR.zip` |
 | SS · Stainless & Heat Resistant Steels (Pak EB, 29 Jan & 1 Feb 2027) | `modul/ss/` | `src/modul/ss/` | `dist/MataLas-SS.zip` |
 | DT · Destructive Testing (Pak SR, 1–4 Feb 2027) | `modul/dt/` | `src/modul/dt/` | `dist/MataLas-DT.zip` |
+| MAT · Review Materials & Consumable (Bu HW, asesmen 8 Feb 2027) | `modul/mat/` | `src/modul/mat/` | `dist/MataLas-MAT.zip` |
+| TD · Review Terms & Definitions (Bu MT, asesmen 9 Feb 2027) | `modul/td/` | `src/modul/td/` | `dist/MataLas-TD.zip` |
+| WI · Review Welding Imperfection (Bu AU & Pak HB, asesmen 9 Feb 2027) | `modul/wi/` | `src/modul/wi/` | `dist/MataLas-WI.zip` |
+
+Build semua modul sekaligus: `npm run modul -- all`.
 
 Build satu modul:
 

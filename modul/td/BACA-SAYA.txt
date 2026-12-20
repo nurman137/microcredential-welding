@@ -1,0 +1,19 @@
+MataLas · TD Terms and Definitions (review asesmen)
+Modul interaktif Microcredential Paket 3 Inspeksi Visual · Politeknik Negeri Batam
+
+CARA PAKAI
+1. Ekstrak zip ini.
+2. Unggah ISI folder MataLas-TD ke hosting (cPanel File Manager, Netlify, GitHub Pages, dll.).
+   Tidak perlu PHP atau database: semuanya file statis.
+3. Buka index.html di browser.
+   Tanpa hosting pun bisa: klik ganda index.html di laptop (Chrome/Edge/Firefox).
+
+HALAMAN
+- index.html     : beranda modul, isi, catatan untuk pengajar
+- review.html    : bahan review & simulasi asesmen (Sel 9 Feb 2027, 08.40–10.20)
+- klasemen.html  : pengajar mengecek kode skor peserta (TD-...) dan menyusun klasemen
+
+CATATAN
+- XP, badge dan klasemen tersimpan di browser masing-masing perangkat (tidak ada server).
+- Tekan P untuk mode presentasi.
+- Isi teknis berstatus DRAF: mohon diverifikasi pengajar (daftarnya ada di index.html, bagian "Untuk pengajar").

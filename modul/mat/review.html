@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Materials and Welding Consumable Inspection | MataLas MAT</title>
+<meta name="description" content="Review asesmen Materials and Welding Consumable Inspection.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="mat-review">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul MAT">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · MAT<small>Review MAT · Material & Consumable</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">MAT · Review asesmen · Sen 8 Feb 2027, 10.20–12.00</span>
+      <h1>Material &amp; <span class="grad">Consumable</span></h1>
+      <p class="lead">Review cepat sebelum asesmen: membaca <b>mill certificate</b>, <b>kode consumable</b>, dan aturan <b>penyimpanan elektroda</b>. Kartu hafalan, permainan pasangan, dan latihan soal acak.</p>
+      <div class="tag-row"><span class="chip p3">🧠 Review</span><span class="chip">kelas 8–10 Des 2026</span><span class="chip">Asesmen: Sen 8 Feb 2027, 10.20–12.00</span><span class="chip">Pengajar: Bu HW</span></div>
+      <div class="btn-row"><a class="btn" href="#ringkas">Mulai review 🚀</a><a class="btn ghost" href="#kuis">Simulasi asesmen</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="ringkas" data-title="1 · Ringkasan">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±20 menit</span></div>
+      <h2>Ringkasan inspeksi material & consumable 📋</h2>
+      <p class="lead">Dua hal yang dicek inspektur sebelum las dimulai: material yang benar & consumable yang benar.</p>
+    </div>
+
+    <div class="grid c2" data-stagger>
+      <div class="card"><h4>🧱 Material</h4><ul><li>Sertifikat (EN 10204 3.1/3.2) sesuai pesanan & standar</li><li>Heat number cocok dengan penandaan, transfer marking saat dipotong</li><li>Dimensi & toleransi tebal</li><li>Cacat permukaan/tepi: laminasi, scab, karat berat</li><li>Penyimpanan terpisah (stainless vs baja karbon)</li></ul></div>
+      <div class="card"><h4>🔥 Consumable</h4><ul><li>Klasifikasi sesuai WPS (AWS/ISO)</li><li>Nomor batch & sertifikat</li><li>Kemasan utuh, tanggal produksi</li><li>Penyimpanan: oven, holding oven, quiver; redrying sesuai pabrik</li><li>Gas pelindung sesuai WPS</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="kartu" data-title="2 · Kartu Hafalan">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±30 menit</span></div>
+      <h2>Kartu hafalan 🧠</h2>
+      <p class="lead">Klik kartu untuk membalik. Tandai yang sudah hafal; pilih "Belum hafal" untuk mengulang yang tersisa.</p>
+    </div>
+<div id="flash" class="reveal" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="chapter" id="pasangan" data-title="3 · Pasangan Kode">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±20 menit</span></div>
+      <h2>Permainan pasangan 🧩</h2>
+      <p class="lead">Cocokkan kode/istilah dengan artinya. Setiap main baru, pasangannya diacak.</p>
+    </div>
+<div id="pairs" class="reveal"></div>
+  </div>
+</section>
+
+<section class="chapter" id="kode" data-title="4 · Kode Consumable">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±30 menit</span></div>
+      <h2>Membaca klasifikasi consumable 🔤</h2>
+      <p class="lead">E7018, ER70S-6, E71T-1C, E7018-1 H4R, E8018-B2…</p>
+    </div>
+<div id="klas" class="reveal"></div>
+  </div>
+</section>
+
+<section class="chapter" id="sertifikat" data-title="5 · Mill Certificate">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· ±40 menit</span></div>
+      <h2>Membaca mill certificate 📄</h2>
+      <p class="lead">Sertifikat fiktif acak: cek heat number, sifat tarik, impak, dan CEV terhadap syarat latihan.</p>
+    </div>
+<div id="cert" class="reveal"></div>
+  </div>
+</section>
+
+<section class="chapter" id="simpan-bab" data-title="6 · Penyimpanan">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 06 <span class="jp">· ±20 menit</span></div>
+      <h2>Penyimpanan consumable 🔥</h2>
+      <p class="lead">Kasus gudang & lapangan.</p>
+    </div>
+<div id="simpan" class="reveal"></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="7 · Simulasi Asesmen">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 07 <span class="jp">· ±30 menit</span></div>
+      <h2>Simulasi asesmen 🎖️</h2>
+      <p class="lead">Lima belas soal acak urutan opsinya. Skor ≥ 80 = siap. Buat kode skor (tombol XP, diawali <b>MAT-</b>) untuk klasemen.</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · MAT Materials and Welding Consumable Inspection</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Bu HW. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Modul review untuk persiapan asesmen: ringkasan, kartu hafalan, dan latihan soal. Isi disusun dari praktik umum; materi kelas dan dokumen resmi tetap menjadi acuan utama.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge MAT · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge MAT tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

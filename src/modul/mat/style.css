@@ -1,0 +1,6 @@
+/* ===== MAT ===== */
+.cert-doc { background: #f3f1ea; color: #1d1a16; border-radius: 8px; padding: 12px; margin-top: 10px; font-size: .85rem; }
+.cert-doc .worksheet th, .cert-doc .worksheet td { border-color: #b9b4aa; color: #1d1a16; }
+.cert-doc .worksheet th { background: #e3dfd3; }
+.cd-head { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.code-big { font-family: var(--font-display); font-size: 1.8rem; color: var(--hot); }

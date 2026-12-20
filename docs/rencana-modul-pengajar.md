@@ -8,7 +8,7 @@ Tujuannya membuat materi bergaya **MataLas** untuk kelas-kelas Paket 3 yang belu
 
 **Satu materi = satu zip.** Setiap zip berisi web statis yang berdiri sendiri, jadi bisa langsung diunggah ke hosting mana pun tanpa PHP atau database.
 
-> Status dokumen: rencana kerja, disusun 19 Des 2026.
+> Status dokumen: disusun 19 Des 2026. Per 20 Des 2026 ke-13 modul sudah dibuat (draf, perlu verifikasi pengajar).
 > Isi teknis setiap modul adalah **draf** dan wajib diperiksa oleh pengajar kelas yang bersangkutan sebelum dipakai.
 
 ---

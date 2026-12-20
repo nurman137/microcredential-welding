@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Welding Imperfection | MataLas WI</title>
+<meta name="description" content="Review asesmen Welding Imperfection.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="wi-review">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul WI">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · WI<small>Review WI · Cacat Las</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="icon-btn bs-btn" type="button" data-bukusaku title="Ringkasan kriteria AWS & ISO">📘 <span class="hide-sm">Buku Saku</span></button>
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">WI · Review asesmen · Sel 9 Feb 2027, 12.50–16.10</span>
+      <h1>Kenali <span class="grad">Cacat Las</span></h1>
+      <p class="lead">Review lengkap cacat las: <b>enam grup ISO 6520-1</b>, katalog fillet & butt, <b>penyebab</b>, dan latihan memutuskan di <b>Arena 3D</b> (fillet, butt, pipa).</p>
+      <div class="tag-row"><span class="chip p3">🧠 Review</span><span class="chip">kelas 15–18 Des 2026</span><span class="chip">Asesmen: Sel 9 Feb 2027, 12.50–16.10</span><span class="chip">Pengajar: Bu AU &amp; Pak HB</span></div>
+      <div class="btn-row"><a class="btn" href="#ringkas">Mulai review 🚀</a><a class="btn ghost" href="#kuis">Simulasi asesmen</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="ringkas" data-title="1 · Enam Grup ISO">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±30 menit</span></div>
+      <h2>ISO 6520-1: enam grup 🗂️</h2>
+      <p class="lead">Setiap imperfection punya nomor. Digit pertama = grupnya.</p>
+    </div>
+
+    <div class="grid c3" data-stagger>
+      <div class="card"><h4>100 · Retak</h4><p>Memanjang, melintang, kawah, bercabang. Tidak diterima (kecuali crater crack di ISO D).</p></div>
+      <div class="card"><h4>200 · Rongga</h4><p>Pori, wormhole, shrinkage cavity.</p></div>
+      <div class="card"><h4>300 · Inklusi padat</h4><p>Slag, fluks, oksida, tungsten.</p></div>
+      <div class="card"><h4>400 · Kurang fusi & penetrasi</h4><p>Lack of fusion (dinding, antar pass, root), root tidak tembus.</p></div>
+      <div class="card"><h4>500 · Bentuk & dimensi</h4><p>Undercut, reinforcement, konveksitas, overlap, misalignment, underfill, burn-through, throat.</p></div>
+      <div class="card"><h4>600 · Lain-lain</h4><p>Arc strike, spatter, bekas gerinda, tack yang buruk.</p></div>
+    </div>
+    <div id="grup" class="sorter reveal" style="margin-top:18px"></div>
+  </div>
+</section>
+
+<section class="chapter" id="kartu" data-title="2 · Kartu Nomor">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±20 menit</span></div>
+      <h2>Hafalkan nomornya 🧠</h2>
+      <p class="lead">Nomor ISO 6520-1 ↔ nama cacat.</p>
+    </div>
+<div id="flash" class="reveal" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="chapter" id="katalog-bab" data-title="3 · Katalog">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±40 menit</span></div>
+      <h2>Katalog cacat fillet & butt 📚</h2>
+      <p class="lead">Klik kartu untuk detail: penyebab, cara cek, diterima atau tidak.</p>
+    </div>
+<div id="katalog" class="reveal"></div><div class="sub reveal"><h3>⚡ Tebak cacat</h3><div id="tebak"></div></div>
+  </div>
+</section>
+
+<section class="chapter" id="sebab-bab" data-title="4 · Penyebab">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±30 menit</span></div>
+      <h2>Dari penyebab ke cacat 🧪</h2>
+      <p class="lead">Baca penyebabnya, tebak cacat yang paling mungkin muncul.</p>
+    </div>
+<div id="sebab" class="reveal"></div>
+  </div>
+</section>
+
+<section class="chapter" id="arena-bab" data-title="5 · Arena 3D">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· ±60 menit</span></div>
+      <h2>Arena: coupon acak 🎲</h2>
+      <p class="lead">Fillet, butt, atau pipa dengan acuan acak. XP bisa diulang terus.</p>
+    </div>
+
+    <div class="arena-setup" id="arena-setup">
+      <label>Sambungan<select id="ar-joint"><option value="mix">Campur (acak)</option><option value="fillet">Fillet T-joint</option><option value="butt">Butt groove V</option><option value="pipe">Girth weld pipa</option></select></label>
+      <label>Acuan<select id="ar-code"></select></label>
+      <button class="btn" type="button" id="ar-start">▶ Mulai sesi (5 coupon)</button>
+    </div>
+    <div class="lab arena-lab">
+      <div class="lab-stages">
+        <div class="lab-hud" id="arena-hud" hidden><span class="pill">🎟️ <b class="h-round">1/5</b></span><span class="pill">⭐ <b class="h-score">0</b></span><span class="pill">⏱ <b class="h-time">0:00</b></span></div>
+        <div class="lab-stage needs-webgl" id="arena-stage"></div>
+        <div class="lab-hint">drag = putar · scroll/pinch = zoom · klik cacat untuk menemukan</div>
+      </div>
+      <aside class="lab-side" id="arena-panel"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="6 · Simulasi Asesmen">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 06 <span class="jp">· ±30 menit</span></div>
+      <h2>Simulasi asesmen 🎖️</h2>
+      <p class="lead">Lima belas soal acak urutan opsinya. Skor ≥ 80 = siap. Buat kode skor (tombol XP, diawali <b>WI-</b>) untuk klasemen.</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · WI Welding Imperfection</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Bu AU &amp; Pak HB. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Modul review untuk persiapan asesmen: ringkasan, kartu hafalan, dan latihan soal. Isi disusun dari praktik umum; materi kelas dan dokumen resmi tetap menjadi acuan utama.</p>
+  </div>
+</footer>
+
+<div class="drawer wide" id="bukusaku" role="dialog" aria-modal="true" aria-label="Buku Saku kriteria penerimaan">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">📘 Buku Saku · kriteria visual</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="bs-tabs"><button class="bs-tab" type="button" data-k="b313">ASME B31.3</button><button class="bs-tab" type="button" data-k="api">API 1104</button><button class="bs-tab" type="button" data-k="iso">ISO 5817</button></div>
+    <div class="bs-body"></div>
+    <p class="muted" style="font-size:.78rem;margin-top:10px">Ringkasan untuk latihan, bukan teks asli. Selalu cek edisi resmi yang berlaku.</p>
+  </div>
+</div>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge WI · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge WI tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

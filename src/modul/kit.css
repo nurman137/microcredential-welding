@@ -87,3 +87,21 @@
 .order-game .urut-done li { margin: 4px 0; }
 .order-game .urut-pool { display: flex; flex-wrap: wrap; gap: 8px; }
 .order-game .sort-item { text-align: left; }
+/* review */
+.flash-deck { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.fd-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.fd-top select { background: var(--bg-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; }
+.fd-card { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 220px; padding: 26px; border-radius: var(--radius); border: 1px solid var(--arc); background: linear-gradient(160deg, #1b2c3a, var(--surface)); color: var(--text); font: inherit; cursor: pointer; text-align: center; }
+.fd-card.back { border-color: var(--hot); background: linear-gradient(160deg, #3a2614, var(--surface)); }
+.fd-f { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; }
+.fd-b { font-size: 1.05rem; line-height: 1.6; max-width: 640px; }
+.fd-tag { position: absolute; top: 12px; left: 14px; font-size: .75rem; color: var(--muted); }
+.fd-hint { position: absolute; bottom: 10px; right: 14px; font-size: .75rem; color: var(--muted); }
+.pairs { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.pr-top { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+.pr-top .btn { margin-left: auto; }
+.pr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+.pr-tile { min-height: 88px; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; font-size: .88rem; cursor: pointer; }
+.pr-tile.open { border-color: var(--arc); background: #1b2c3a; }
+.pr-tile.open.b { border-color: var(--hot); background: #3a2614; }
+.pr-tile.done { border-color: var(--ok); background: var(--ok-soft); opacity: .85; }
