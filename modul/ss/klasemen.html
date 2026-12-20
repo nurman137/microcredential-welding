@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klasemen | MataLas SS</title>
+<meta name="description" content="Klasemen XP modul SS.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="klasemen">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul SS">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · SS<small>Halaman pengajar</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+<main>
+<section class="chapter" id="klasemen" data-title="Klasemen">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div class="chapter-num">Halaman pengajar</div>
+      <h2>Cek kode skor &amp; klasemen SS 🏆</h2>
+      <p class="lead">Peserta membuat kode skor dari tombol XP (pojok kanan atas). Masukkan nama persis seperti yang mereka ketik dan kodenya (diawali <b>SS-</b>). Kode yang valid otomatis masuk ke tabel di perangkat ini.</p>
+    </div>
+    <div class="card">
+      <div class="k-form">
+        <label>Nama peserta<input name="kname" type="text" maxlength="40" placeholder="nama lengkap"></label>
+        <label>Kode skor<input name="kcode" type="text" placeholder="SS-XXX-X-XX-XXXXX" autocapitalize="characters"></label>
+        <button class="btn" type="button" data-check>Cek kode</button>
+      </div>
+      <div class="k-out" style="margin-top:12px" aria-live="polite"></div>
+    </div>
+    <div class="sub" style="margin-top:30px">
+      <h3>Klasemen</h3>
+      <div class="table-scroll"><table class="cert-table"><thead><tr><th>#</th><th>Nama</th><th>XP</th><th>Badge</th><th>Pangkat</th><th>Tanggal kode</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="btn-row"><button class="btn small ghost" type="button" data-csv>📋 Salin sebagai CSV</button><button class="btn small ghost" type="button" data-clear>Kosongkan</button></div>
+      <p class="muted" style="font-size:.85rem;margin-top:12px">Kode memuat XP, jumlah badge, dan tanggal pembuatan, dikunci dengan nama peserta. Kode yang diubah atau dipakai dengan nama lain akan ditolak. Kode modul lain tidak berlaku di sini. Data klasemen hanya tersimpan di browser perangkat ini.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · SS Stainless and Heat Resistant Steels</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: EB. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Diagram Schaeffler di modul ini disederhanakan untuk ilustrasi; komposisi, suhu preheat/PWHT, dan batas heat tint adalah contoh. Untuk pekerjaan nyata, gunakan diagram resmi (Schaeffler/DeLong/WRC-1992), WPS, data sheet consumable, dan spesifikasi proyek.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge SS · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge SS tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
