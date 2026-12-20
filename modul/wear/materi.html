@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi · Aus & Lapisan Pelindung | MataLas WEAR</title>
+<meta name="description" content="Mekanisme aus, persamaan Archard, lapisan pelindung, hardfacing & dilusi, inspeksi hardfacing.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="wear-materi">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul WEAR">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · WEAR<small>Wear & Protective Layers · 8 JP</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">WEAR · Kamis 28 Jan (siang) & Jumat 29 Jan (pagi)</span>
+      <h1>Aus &amp; <span class="grad">Lapisan Pelindung</span></h1>
+      <p class="lead">Komponen tidak selalu patah atau berkarat: banyak yang <b>habis tergerus</b>. Kenali mekanisme aus, hitung keausannya, lalu pilih <b>lapisan pelindung</b> dan pahami cara <b>menginspeksi hardfacing</b>.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Kam 28 Jan 12.50–16.10</span><span class="chip">Jum 29 Jan 08.40–12.00</span><span class="chip">Pengajar: Bu SA</span></div>
+      <div class="btn-row"><a class="btn" href="#mekanisme">Mulai 🚀</a><a class="btn ghost" href="#hardfacing">Langsung ke lab dilusi</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="mekanisme" data-title="1 · Mekanisme Aus">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· sesi 1 · ±80 menit</span></div>
+      <h2>Tujuh cara permukaan "habis" ⚙️</h2>
+      <p class="lead">Keausan selalu soal dua permukaan (atau partikel) yang bergerak relatif. Mekanismenya menentukan solusinya.</p>
+    </div>
+
+    <div class="grid c4" data-stagger>
+      <div class="flip" data-k="ab"><div class="flip-inner"><div class="flip-face"><span class="emoji">🪨</span><h4>Abrasi</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Partikel/permukaan keras menggores. Bucket, chute, hopper.</p></div></div></div><div class="flip" data-k="ad"><div class="flip-inner"><div class="flip-face"><span class="emoji">🧲</span><h4>Adhesi (galling)</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Logam menempel lalu sobek tanpa pelumas. Poros & bushing.</p></div></div></div><div class="flip" data-k="er"><div class="flip-inner"><div class="flip-face"><span class="emoji">💨</span><h4>Erosi</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Tumbukan partikel atau aliran cepat. Pipa keruk, sudu kipas.</p></div></div></div><div class="flip" data-k="kv"><div class="flip-inner"><div class="flip-face"><span class="emoji">🫧</span><h4>Kavitasi</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Gelembung uap pecah dan mencabik. Propeler, impeler.</p></div></div></div><div class="flip" data-k="fa"><div class="flip-inner"><div class="flip-face"><span class="emoji">🔁</span><h4>Kelelahan permukaan</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Pitting & spalling setelah jutaan siklus kontak. Roda gigi, rel.</p></div></div></div><div class="flip" data-k="fr"><div class="flip-inner"><div class="flip-face"><span class="emoji">📳</span><h4>Fretting</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Getaran halus di sambungan pas. Serbuk oksida kemerahan.</p></div></div></div><div class="flip" data-k="kr"><div class="flip-inner"><div class="flip-face"><span class="emoji">🧪</span><h4>Aus korosif</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Lapisan korosi terus tergosok lepas, logam baru terkorosi lagi.</p></div></div></div><div class="flip" data-k="mx"><div class="flip-inner"><div class="flip-face"><span class="emoji">🔀</span><h4>Kombinasi</h4><span class="hint">klik untuk balik ↻</span></div><div class="flip-face flip-back"><p>Di lapangan sering campuran: abrasi + tumbukan, erosi + korosi.</p></div></div></div>
+    </div>
+    <div id="mek" class="reveal" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section class="chapter" id="hitung" data-title="2 · Hitung Keausan">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· sesi 1 · ±60 menit</span></div>
+      <h2>Persamaan Archard: kenapa keras itu penting 📐</h2>
+      <p class="lead">Model sederhana: volume aus V = K × F × s / H. Gaya (F) dan jarak gesek (s) menambah aus; kekerasan (H) mengurangi. Bandingkan lima material dengan beban yang sama.</p>
+    </div>
+
+    <div class="sim reveal" id="archard">
+      <div class="ctl-grid"><label>Material<select name="mat"></select></label><label>Koefisien K<select name="K"><option value="0.0005">kecil (aus ringan)</option><option value="0.002" selected>sedang (abrasi)</option><option value="0.008">besar (abrasi berat)</option></select></label></div>
+      <div class="slider-row"><label>Gaya F <output data-for="F"></output></label><input type="range" name="F" min="100" max="5000" step="100" value="1000"></div>
+      <div class="slider-row"><label>Jarak gesek s <output data-for="s"></output></label><input type="range" name="s" min="1" max="100" step="1" value="10"></div>
+      <div class="ar-out"></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="lapisan" data-title="3 · Lapisan Pelindung">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· sesi 1 · ±60 menit</span></div>
+      <h2>Pilihan lapisan pelindung 🛡️</h2>
+      <p class="lead">Tidak ada lapisan yang terbaik untuk semua hal. Pilih menurut mekanisme aus, tebal yang dibutuhkan, bentuk komponen, dan apakah boleh kena panas las.</p>
+    </div>
+
+    <div class="table-scroll reveal"><table class="cmp-table"><thead><tr><th>Teknik</th><th>Tebal tipikal</th><th>Panas ke komponen</th><th>Cocok untuk</th></tr></thead><tbody>
+      <tr><td>Hardfacing las (SMAW, FCAW, SAW, PTA)</td><td>2–20 mm</td><td>tinggi (dilusi, HAZ)</td><td>abrasi berat, tumbukan, bangun ulang</td></tr>
+      <tr><td>Weld overlay / cladding (stainless, paduan Ni)</td><td>2–6 mm</td><td>tinggi</td><td>korosi (+ aus), bejana, katup</td></tr>
+      <tr><td>Thermal spray (HVOF, plasma, arc)</td><td>0,1–1 mm</td><td>rendah</td><td>lapisan tipis keras/presisi, erosi</td></tr>
+      <tr><td>Pengerasan permukaan (induksi, nitriding, karburasi)</td><td>0,1–3 mm</td><td>proses termal/kimia</td><td>roda gigi, poros, produksi massal</td></tr>
+      <tr><td>Pelat tahan aus Q&amp;T (400–500 HB)</td><td>pelat utuh</td><td>– (perlu WPS khusus saat dilas)</td><td>liner, bak truk, chute</td></tr>
+    </tbody></table></div>
+    <p class="muted" style="font-size:.85rem">Angka tebal adalah kisaran umum untuk ilustrasi.</p>
+    <div id="sol" class="reveal" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<section class="chapter" id="hardfacing" data-title="4 · Hardfacing & Dilusi">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· sesi 2 · ±90 menit</span></div>
+      <h2>Hardfacing: kenapa butuh beberapa lapis? 🧪</h2>
+      <p class="lead">Lapisan pertama bercampur dengan logam induk (dilusi), jadi kekerasannya turun. Pilih proses las dan jumlah lapisan sampai permukaan mencapai target.</p>
+    </div>
+
+    <div class="two-col reveal" id="dilusi">
+      <div class="svg-panel dl-view"></div>
+      <div class="sim"><div class="ctl-grid"><label>Proses<select name="proc"></select></label></div><div class="slider-row"><label>Jumlah lapisan <output>1 lapis</output></label><input type="range" name="n" min="1" max="4" step="1" value="1"></div><div class="dl-out"></div>
+      <p class="muted" style="font-size:.82rem;margin:0">Tantangan: temukan jumlah lapisan minimum untuk dua proses berbeda.</p></div>
+    </div>
+    <div class="grid c3" style="margin-top:16px" data-stagger>
+      <div class="card"><span class="emoji">🔥</span><h4>Sebelum</h4><p>Bersihkan, buang lapisan lama yang retak, preheat sesuai logam induk (C tinggi = preheat lebih tinggi), siapkan buffer layer bila perlu.</p></div>
+      <div class="card"><span class="emoji">🧱</span><h4>Selama</h4><p>Parameter & interpass sesuai prosedur, urutan bead, jumlah lapisan.</p></div>
+      <div class="card"><span class="emoji">🔍</span><h4>Sesudah</h4><p>VT, PT (retak ke logam induk), kekerasan (HRC/HV), tebal, spalling. Check crack dinilai sesuai spesifikasi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="inspeksi" data-title="5 · Inspeksi Hardfacing">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 05 <span class="jp">· sesi 2 · ±60 menit</span></div>
+      <h2>Temuan hardfacing: accept atau reject? 🔍</h2>
+      <p class="lead">Delapan temuan nyata yang sering muncul pada hardfacing dan overlay.</p>
+    </div>
+
+    <div id="temuan" class="reveal"></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="6 · Kuis Akhir">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 06 <span class="jp">· sesi 2 · ±30 menit</span></div>
+      <h2>Kuis akhir WEAR 🎖️</h2>
+      <p class="lead">Lima belas soal. Skor ≥ 80 = badge <b>Wear Fighter</b>. Buat kode skor (tombol XP, diawali <b>WR-</b>).</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="grid c3" style="margin-top:24px" data-stagger>
+      <div class="card"><span class="emoji">📅</span><h4>Asesmen</h4><p>Jumat, 5 Feb 2027, 10.20–12.00 (Bu SA).</p></div>
+      <div class="card"><span class="emoji">➡️</span><h4>Berikutnya</h4><p>Stainless &amp; Heat Resistant Steels (Pak EB), Jumat siang 29 Jan 2027.</p></div>
+      <div class="card"><span class="emoji">🔗</span><h4>Hubungan</h4><p>Kavitasi & aus korosif bertemu modul Korosi (Bu HW); retak hardfacing bertemu modul CR (Bu AU).</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · WEAR Introduction to Wear and Protective Layers</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Bu SA. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Nilai kekerasan, koefisien aus, dan dilusi adalah ilustrasi untuk latihan. Untuk pekerjaan nyata, ikuti WPS hardfacing/overlay, data sheet consumable, dan spesifikasi proyek.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge WEAR · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge WEAR tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* ===== WEAR ===== */
+.bars { display: grid; gap: 6px; margin-top: 10px; }
+.bar-row { display: grid; grid-template-columns: 190px 1fr 70px; gap: 8px; align-items: center; font-size: .85rem; }
+.bar-row i { display: block; height: 12px; border-radius: 6px; background: var(--hot); }
+.bar-row.on span { color: var(--arc); font-weight: 700; }
+.bar-row b { font-family: var(--font-display); text-align: right; }
+.dl-view svg { max-height: 300px; }
