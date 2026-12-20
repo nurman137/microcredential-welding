@@ -1,0 +1,4 @@
+/* ===== DT ===== */
+.vk-view svg { max-height: 380px; }
+.bd-view svg { max-height: 380px; }
+.tv-view svg { width: 100%; height: auto; }

@@ -32,8 +32,8 @@ Tujuannya membuat materi bergaya **MataLas** untuk kelas-kelas Paket 3 yang belu
 | 6 | FR | Fractures and Different Kinds of Fractures | Bu SA | Sen, 25 Jan 2027 | `MataLas-FR.zip` |
 | 7 | KOR | Introduction to Corrosion + Praktikum Laju Korosi | Bu HW + Bu MT | 26–28 Jan & 4 Feb 2027 | `MataLas-KOR.zip` |
 | 8 | WEAR | Wear & Protective Layers | Bu SA | 28–29 Jan 2027 | `MataLas-WEAR.zip` |
-| 9 | SS | Stainless & Heat Resistant Steels | EB | 29 Jan – 1 Feb 2027 | `MataLas-SS.zip` |
-| 10 | DT | Destructive Testing (hardness, bending, macro) | SR | 1–4 Feb 2027 | `MataLas-DT.zip` |
+| 9 | SS | Stainless & Heat Resistant Steels | Pak EB | 29 Jan – 1 Feb 2027 | `MataLas-SS.zip` |
+| 10 | DT | Destructive Testing (hardness, bending, macro) | Pak SR | 1–4 Feb 2027 | `MataLas-DT.zip` |
 
 ### Gelombang 3 · Review untuk asesmen 8–9 Feb (modul ringkas)
 

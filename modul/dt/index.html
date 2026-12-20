@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destructive Testing | MataLas DT</title>
+<meta name="description" content="Modul interaktif Destructive Testing of Materials and Welded Joints: kekerasan, tekuk, makro.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="dt-index">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul DT">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · DT<small>Destructive Testing · Paket 3</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">Paket 3 · Inspeksi Visual · Modul DT</span>
+      <h1>Destructive <span class="grad">Testing</span></h1>
+      <p class="lead">Enam sesi praktik di W1: <b>kekerasan</b>, <b>tekuk</b>, dan <b>makro</b>. Inspektur memang tidak selalu mengoperasikan mesin, tapi wajib bisa menyaksikan uji dan membaca hasilnya.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 24 JP</span><span class="chip">1–4 Feb 2027</span><span class="chip">Workshop W1</span><span class="chip">Pengajar: Pak SR</span></div>
+      <div class="btn-row"><a class="btn" href="kekerasan.html">Mulai 🚀</a><a class="btn ghost" href="#isi">Lihat isi</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="isi" data-title="Isi modul">
+  <div class="wrap">
+    <div class="chapter-head reveal"><div class="chapter-num">Peta modul</div><h2>Tiga uji, enam sesi 🗺️</h2></div>
+    <div class="missions" data-stagger>
+      <a class="mission active" href="kekerasan.html"><span class="m-num">01</span><span class="status live">● Sen 1 Feb siang · Sel 2 Feb pagi</span><h3>Uji Kekerasan</h3><p class="muted">Skala HV/HB/HRC, <b>mikroskop Vickers</b> virtual, <b>survei kekerasan las</b> vs batas, kuis.</p><div class="meta"><span class="chip p3">8 JP</span></div></a>
+      <a class="mission active" href="tekuk.html"><span class="m-num">02</span><span class="status live">● Sel 2 Feb siang · Rab 3 Feb pagi</span><h3>Uji Tekuk</h3><p class="muted">Face/root/side bend, susun langkah, pilih mandrel, <b>mesin tekuk virtual</b> (8 spesimen), kuis.</p><div class="meta"><span class="chip p3">8 JP</span></div></a>
+      <a class="mission active" href="makro.html"><span class="m-num">03</span><span class="status live">● Rab 3 Feb siang · Kam 4 Feb pagi</span><h3>Uji Makro</h3><p class="muted">Persiapan makro, <b>baca makro butt & fillet</b>, laporan uji (cetak), kuis akhir.</p><div class="meta"><span class="chip p3">8 JP</span></div></a>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="pengajar" data-title="Untuk pengajar">
+  <div class="wrap">
+    <div class="chapter-head reveal"><div class="chapter-num">Untuk pengajar</div><h2>Catatan untuk Pak SR 🧑‍🏫</h2></div>
+    <div class="teacher-box reveal">
+      <p style="margin-top:0"><b>Status: draf.</b> Mohon diperiksa, terutama:</p>
+      <ul class="verify-list">
+        <li>Contoh batas kekerasan (maks 380 HV10 untuk kualifikasi prosedur grup 1 tanpa PWHT; ±250 HV10 untuk sour service) dan posisi indentasi survei.</li>
+        <li>Aturan latihan uji tekuk: t ≥ 10 mm → side bend; mandrel ±4 × tebal spesimen; bukaan > 3 mm = gagal; retak sudut tidak dinilai kecuali dari cacat las. Sesuaikan dengan standar yang dipakai (ISO 5173/15614-1 atau ASME IX).</li>
+        <li>Langkah persiapan makro & larutan etsa sesuai prosedur lab W1.</li>
+        <li>Form laporan uji bisa disesuaikan dengan format kampus.</li>
+      </ul>
+      <div class="btn-row" style="margin-bottom:0"><a class="btn small" href="klasemen.html">🏆 Halaman klasemen</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · DT Destructive Testing of Materials and Welded Joints</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Pak SR. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Batas kekerasan, kriteria tekuk, dan aturan pemilihan spesimen di modul ini adalah ringkasan/contoh untuk latihan. Untuk pekerjaan nyata, rujuk standar (mis. ISO 9015-1, ISO 5173, ISO 17639, ISO 15614-1, ASME IX) dan spesifikasi proyek.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge DT · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge DT tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uji Tekuk | MataLas DT</title>
+<meta name="description" content="Face, root, side bend; mandrel; simulasi bend test. Modul interaktif Destructive Testing.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="dt-tekuk">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul DT">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · DT<small>Uji Tekuk · W1</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">DT · Sesi 3–4 · Selasa 2 Feb (siang) & Rabu 3 Feb (pagi) · W1</span>
+      <h1>Uji <span class="grad">Tekuk</span></h1>
+      <p class="lead">Tekuk sampai 180°: kalau ada lack of fusion atau inklusi, permukaan yang tertarik akan "membuka". Hari ini: siapkan spesimen, pilih mandrel, tekuk, lalu nilai.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Sel 2 Feb 12.50–16.10</span><span class="chip">Rab 3 Feb 08.40–12.00</span><span class="chip">Pengajar: Pak SR</span></div>
+      <div class="btn-row"><a class="btn" href="#jenis">Mulai 🚀</a><a class="btn ghost" href="#sim">Langsung ke simulasi tekuk</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="jenis" data-title="1 · Jenis Uji Tekuk">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±60 menit</span></div>
+      <h2>Face, root, side bend 🌀</h2>
+      <p class="lead">Sisi yang berada di luar lengkungan adalah sisi yang tertarik dan diperiksa.</p>
+    </div>
+
+    <div class="grid c3" data-stagger>
+      <div class="card"><span class="emoji">⬆️</span><h4>Face bend</h4><p>Muka las (cap) di luar. Memeriksa fusi di sisi muka & lapisan atas.</p></div>
+      <div class="card"><span class="emoji">⬇️</span><h4>Root bend</h4><p>Root di luar. Memeriksa penetrasi & fusi root.</p></div>
+      <div class="card"><span class="emoji">↔️</span><h4>Side bend</h4><p>Penampang melintang seluruh tebal las. Untuk pelat tebal.</p></div>
+    </div>
+    <div class="sub reveal"><h3>🧾 Susun langkah persiapan & uji</h3><div id="tekuk-steps"></div></div>
+    <div class="sub reveal"><h3>🌀 Pilih spesimen & mandrel</h3><div id="mandrel"></div></div>
+  </div>
+</section>
+
+<section class="chapter" id="sim" data-title="2 · Simulasi Bend Test">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±150 menit</span></div>
+      <h2>Mesin tekuk virtual 🔨</h2>
+      <p class="lead">Delapan spesimen. Tekuk, lalu periksa permukaan cembung. Aturan latihan: bukaan > 3 mm = gagal; retak di sudut spesimen tidak dinilai kecuali berasal dari cacat las.</p>
+    </div>
+
+    <div class="two-col reveal" id="bend"><div class="svg-panel bd-view"></div><div class="sim bd-side"></div></div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="3 · Kuis Tekuk">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±30 menit</span></div>
+      <h2>Kuis uji tekuk 🎗️</h2>
+      <p class="lead">Delapan soal.</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="next-mission reveal">
+      <div><span class="kicker">Rabu 3 Feb (siang) – Kamis 4 Feb (pagi)</span><h3 style="margin:0">Uji Makro</h3><p class="muted" style="margin:4px 0 0">Persiapan makro, membaca makro butt & fillet, laporan uji, kuis akhir.</p></div>
+      <a class="btn" href="makro.html">Ke Uji Makro →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · DT Destructive Testing of Materials and Welded Joints</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Pak SR. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Batas kekerasan, kriteria tekuk, dan aturan pemilihan spesimen di modul ini adalah ringkasan/contoh untuk latihan. Untuk pekerjaan nyata, rujuk standar (mis. ISO 9015-1, ISO 5173, ISO 17639, ISO 15614-1, ASME IX) dan spesifikasi proyek.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge DT · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge DT tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

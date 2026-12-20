@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uji Makro | MataLas DT</title>
+<meta name="description" content="Persiapan makro, membaca makro butt & fillet, laporan uji merusak, kuis akhir.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="dt-makro">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Beranda modul DT">
+    <img class="brand-mark" src="assets/img/favicon.svg" alt="">
+    <span>MataLas · DT<small>Uji Makro & Laporan · W1</small></span>
+  </a>
+  <span class="spacer"></span>
+  
+  <button class="icon-btn hide-sm" type="button" data-present aria-pressed="false" title="Mode presentasi (tombol P)">📽️ Presentasi</button>
+  <button class="pill xp-pill" type="button" title="Lihat badge, pangkat & kode skor">⚡ <span class="xp-num">0</span> XP · 🏅 <span class="b-count">0</span></button>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
+<nav class="chapter-nav" aria-label="Daftar bab"></nav>
+<span class="pill present-badge">📽️ Mode presentasi · ← → pindah · P keluar</span>
+
+<section class="hero">
+  <div class="hero-canvas needs-webgl" id="hero-3d" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="kicker">DT · Sesi 5–6 · Rabu 3 Feb (siang) & Kamis 4 Feb (pagi) · W1</span>
+      <h1>Uji <span class="grad">Makro</span></h1>
+      <p class="lead">Potong, poles, etsa: penampang las bercerita tentang penetrasi, jumlah pass, HAZ, dan cacat di dalamnya. Ditutup dengan laporan uji dan kuis akhir modul DT.</p>
+      <div class="tag-row"><span class="chip p3">⏱ 8 JP</span><span class="chip">Rab 3 Feb 12.50–16.10</span><span class="chip">Kam 4 Feb 08.40–12.00</span><span class="chip">Asesmen: Jum 12 Feb 2027</span></div>
+      <div class="btn-row"><a class="btn" href="#prep">Mulai 🚀</a><a class="btn ghost" href="#baca">Langsung ke baca makro</a></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll<i></i></div>
+</section>
+<main>
+<section class="chapter" id="prep" data-title="1 · Persiapan Makro">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 01 <span class="jp">· ±60 menit</span></div>
+      <h2>Membuat spesimen makro 🧪</h2>
+      <p class="lead">Susun langkahnya. Hasil etsa yang jelas dimulai dari pemotongan dan pengamplasan yang benar.</p>
+    </div>
+
+    <div id="makro-steps" class="reveal"></div>
+    <div class="callout red reveal"><span class="ico">⚠️</span><p><b class="tag">K3 lab</b>Larutan etsa korosif & mudah terbakar. Sarung tangan tahan kimia, kacamata/face shield, ventilasi, ikuti MSDS; buang limbah sesuai aturan.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="baca" data-title="2 · Baca Makro">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 02 <span class="jp">· ±150 menit</span></div>
+      <h2>Membaca makro butt & fillet 🔎</h2>
+      <p class="lead">Ronde acak campuran makro butt (jumlah pass, cacat) dan fillet (ukuran kaki, cacat). Gunakan skala yang ada di gambar.</p>
+    </div>
+
+    <div id="makro-rounds" class="reveal"></div>
+  </div>
+</section>
+
+<section class="chapter" id="laporan" data-title="3 · Laporan Uji">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 03 <span class="jp">· ±60 menit</span></div>
+      <h2>Laporan uji merusak 🗂️</h2>
+      <p class="lead">Isi selama praktikum, lalu cetak. Format ringkas untuk satu coupon.</p>
+    </div>
+
+    <div class="report reveal">
+      <div class="form-inline"><label>No. coupon<input type="text" placeholder="mis. C-01"></label><label>WPS / pWPS<input type="text"></label><label>Welder<input type="text"></label><label>Material & tebal<input type="text"></label><label>Tanggal<input type="text"></label></div>
+      <div class="table-scroll"><table class="worksheet"><thead><tr><th>Uji</th><th>Spesimen</th><th>Hasil</th><th>Kriteria</th><th>Lulus/Gagal</th></tr></thead><tbody>
+        <tr><td>Kekerasan HV10</td><td><input></td><td><input></td><td><input value="maks ... HV10"></td><td><select><option></option><option>Lulus</option><option>Gagal</option></select></td></tr><tr><td>Face bend 1</td><td><input></td><td><input></td><td><input value=""></td><td><select><option></option><option>Lulus</option><option>Gagal</option></select></td></tr><tr><td>Face bend 2</td><td><input></td><td><input></td><td><input value=""></td><td><select><option></option><option>Lulus</option><option>Gagal</option></select></td></tr><tr><td>Root bend 1</td><td><input></td><td><input></td><td><input value=""></td><td><select><option></option><option>Lulus</option><option>Gagal</option></select></td></tr><tr><td>Root bend 2</td><td><input></td><td><input></td><td><input value=""></td><td><select><option></option><option>Lulus</option><option>Gagal</option></select></td></tr><tr><td>Makro</td><td><input></td><td><input></td><td><input value=""></td><td><select><option></option><option>Lulus</option><option>Gagal</option></select></td></tr>
+      </tbody></table></div>
+      <div class="form-inline" style="margin-top:12px"><label>Kesimpulan<input type="text" style="min-width:320px"></label><label>Disaksikan (inspektur)<input type="text"></label></div>
+      <div class="btn-row"><button class="btn small" type="button" data-print>🖨️ Cetak</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="kuis" data-title="4 · Kuis Akhir">
+  <div class="wrap">
+    <div class="chapter-head reveal">
+      <div class="chapter-num">Bab 04 <span class="jp">· ±40 menit</span></div>
+      <h2>Kuis akhir DT 🎖️</h2>
+      <p class="lead">Lima belas soal dari kekerasan, tekuk, dan makro. Skor ≥ 80 = badge <b>DT Inspector</b>. Buat kode skor (tombol XP, diawali <b>DT-</b>).</p>
+    </div>
+    <div class="quiz reveal" id="quiz"><div class="quiz-card"></div></div>
+    <div class="grid c3" style="margin-top:24px" data-stagger>
+      <div class="card"><span class="emoji">📅</span><h4>Asesmen</h4><p>Jumat, 12 Feb 2027, 08.40–16.10, W1 (Pak SR).</p></div>
+      <div class="card"><span class="emoji">🔗</span><h4>Hubungan</h4><p>Break test & makro fillet juga dibahas di FW2; patahan di modul FR (Bu SA).</p></div>
+      <div class="card"><span class="emoji">🏁</span><h4>Selesai</h4><p>Ini modul teknis terakhir Paket 3 sebelum minggu asesmen.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p><b>MataLas · DT Destructive Testing of Materials and Welded Joints</b> · Program Microcredential D4 Teknologi Rekayasa Pengelasan dan Fabrikasi, Paket 3 Inspeksi Visual · Politeknik Negeri Batam.</p>
+    <p>Pengajar kelas: Pak SR. Materi interaktif ini <b>draf</b> yang disusun dari praktik umum inspeksi visual dan perlu diperiksa pengajar sebelum dipakai.</p>
+    <p>Batas kekerasan, kriteria tekuk, dan aturan pemilihan spesimen di modul ini adalah ringkasan/contoh untuk latihan. Untuk pekerjaan nyata, rujuk standar (mis. ISO 9015-1, ISO 5173, ISO 17639, ISO 15614-1, ASME IX) dan spesifikasi proyek.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="badge-drawer" role="dialog" aria-modal="true" aria-label="Koleksi badge">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏅 Koleksi badge DT · <span class="d-xp">0</span> XP</h3><button class="icon-btn" type="button" data-close>✕</button></div>
+    <div class="badge-grid"></div>
+    <p class="muted" style="font-size:.8rem;margin-top:14px">XP &amp; badge DT tersimpan di browser perangkat ini, terpisah dari modul lain. <button class="icon-btn" type="button" data-reset style="font-size:.75rem">reset</button></p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

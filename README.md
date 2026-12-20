@@ -250,7 +250,8 @@ Rencana lengkap ada di `docs/rencana-modul-pengajar.md`. Modul memakai mesin Mat
 | FR · Fractures (Bu SA, 25 Jan 2027) | `modul/fr/` | `src/modul/fr/` | `dist/MataLas-FR.zip` |
 | KOR · Korosi + Praktikum Laju Korosi (Bu HW, Bu MT, 26–28 Jan & 4 Feb 2027) | `modul/kor/` | `src/modul/kor/` | `dist/MataLas-KOR.zip` |
 | WEAR · Wear & Protective Layers (Bu SA, 28–29 Jan 2027) | `modul/wear/` | `src/modul/wear/` | `dist/MataLas-WEAR.zip` |
-| SS · Stainless & Heat Resistant Steels (EB, 29 Jan & 1 Feb 2027) | `modul/ss/` | `src/modul/ss/` | `dist/MataLas-SS.zip` |
+| SS · Stainless & Heat Resistant Steels (Pak EB, 29 Jan & 1 Feb 2027) | `modul/ss/` | `src/modul/ss/` | `dist/MataLas-SS.zip` |
+| DT · Destructive Testing (Pak SR, 1–4 Feb 2027) | `modul/dt/` | `src/modul/dt/` | `dist/MataLas-DT.zip` |
 
 Build satu modul:
 

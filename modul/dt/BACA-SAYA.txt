@@ -1,0 +1,21 @@
+MataLas · DT Destructive Testing of Materials and Welded Joints
+Modul interaktif Microcredential Paket 3 Inspeksi Visual · Politeknik Negeri Batam
+
+CARA PAKAI
+1. Ekstrak zip ini.
+2. Unggah ISI folder MataLas-DT ke hosting (cPanel File Manager, Netlify, GitHub Pages, dll.).
+   Tidak perlu PHP atau database: semuanya file statis.
+3. Buka index.html di browser.
+   Tanpa hosting pun bisa: klik ganda index.html di laptop (Chrome/Edge/Firefox).
+
+HALAMAN
+- index.html     : beranda modul, peta 3 jenis uji, catatan untuk pengajar
+- kekerasan.html : Uji Kekerasan (Sen 1 Feb siang & Sel 2 Feb pagi 2027)
+- tekuk.html     : Uji Tekuk (Sel 2 Feb siang & Rab 3 Feb pagi 2027)
+- makro.html     : Uji Makro, laporan uji & kuis akhir (Rab 3 Feb siang & Kam 4 Feb pagi 2027)
+- klasemen.html  : pengajar mengecek kode skor peserta (DT-...) dan menyusun klasemen
+
+CATATAN
+- XP, badge dan klasemen tersimpan di browser masing-masing perangkat (tidak ada server).
+- Tekan P untuk mode presentasi.
+- Isi teknis berstatus DRAF: mohon diverifikasi pengajar (daftarnya ada di index.html, bagian "Untuk pengajar").
